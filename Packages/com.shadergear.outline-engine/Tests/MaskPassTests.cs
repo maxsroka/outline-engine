@@ -23,7 +23,6 @@ public class MaskPassTests
     public void ShaderExists()
     {
         var shader = Resources.Load<Shader>("OutlineEngine/MaskPass");
-
         Assert.NotNull(shader);
     }
 }
