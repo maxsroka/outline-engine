@@ -59,6 +59,10 @@ namespace SHADERGEAR.OutlineEngine
                 textureDescription.clearColor = new Color(-1, -1, 0, 0);
                 var textureA = renderGraph.CreateTexture(textureDescription);
 
+                // create context data
+                var outlineData = frameData.GetOrCreate<OutlineData>();
+                outlineData.texture = textureA;
+
                 // create filtering settings
                 var renderQueueRange = RenderQueueRange.all;
                 var filteringSettings = new FilteringSettings(renderQueueRange: renderQueueRange, renderingLayerMask: renderingLayerMask);
@@ -82,8 +86,6 @@ namespace SHADERGEAR.OutlineEngine
 
                 // set up render function
                 builder.SetRenderFunc<PassData>((passData, context) => ExecutePass(passData, context));
-
-                resourceData.cameraColor = textureA;
             }
         }
 

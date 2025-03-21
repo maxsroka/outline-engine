@@ -9,7 +9,7 @@ public class MaskPassTests
     [Test]
     public void CreatingDoesNotThrow()
     {
-        var maskPass = new MaskPass(RenderPassEvent.BeforeRenderingPostProcessing, 1 << LayerMask.NameToLayer("Default"), CompareFunction.LessEqual);
+        new MaskPass(RenderPassEvent.BeforeRenderingPostProcessing, 1 << LayerMask.NameToLayer("Default"), CompareFunction.LessEqual);
     }
 
     [Test]
