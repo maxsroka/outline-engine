@@ -1,0 +1,37 @@
+using NUnit.Framework;
+using SHADERGEAR.OutlineEngine;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+
+public class RendererFeatureTests
+{
+    [Test]
+    public void CreatingInstanceDoesNotThrow()
+    {
+        OutlineEngine.CreateInstance<OutlineEngine>();
+    }
+
+    [Test]
+    public void CreatingResourcesDoesNotThrow()
+    {
+        var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
+        outlineEngine.Create();
+    }
+    
+    [Test]
+    public void DisposingResourcesDoesNotThrow()
+    {
+        var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
+        outlineEngine.Create();
+        outlineEngine.Dispose();
+    }
+
+    [Test]
+    public void DestroyingInstanceDoesNotThrow()
+    {
+        var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
+        OutlineEngine.DestroyImmediate(outlineEngine);
+    }
+}
