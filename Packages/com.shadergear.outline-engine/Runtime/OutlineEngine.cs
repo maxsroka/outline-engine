@@ -85,6 +85,8 @@ namespace SHADERGEAR.OutlineEngine
 
         public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)
         {
+            if (!IsValidCameraType(renderingData.cameraData.cameraType)) return;
+
             renderer.EnqueuePass(maskPass);
             renderer.EnqueuePass(jumpPass);
             renderer.EnqueuePass(outlinePass);
