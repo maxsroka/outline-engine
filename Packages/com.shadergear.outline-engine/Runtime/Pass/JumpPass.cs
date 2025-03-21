@@ -68,8 +68,6 @@ namespace SHADERGEAR.OutlineEngine
 
                 // set up context data
                 outlineData.texture = steps % 2 == 0 ? textureA : textureB;
-
-                frameData.Get<UniversalResourceData>().cameraColor = steps % 2 == 0 ? textureA : textureB;
             }
         }
 
