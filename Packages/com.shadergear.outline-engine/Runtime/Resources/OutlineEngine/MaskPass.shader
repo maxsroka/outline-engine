@@ -9,6 +9,13 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/MaskPass"
         Tags { "RenderPipeline" = "UniversalPipeline" }
         ZTest [_ZTest]
 
+        Stencil
+        {
+            Ref 1
+            Comp Always
+            Pass Replace
+        }
+
         Pass
         {
             HLSLPROGRAM
