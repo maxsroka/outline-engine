@@ -34,4 +34,13 @@ public class RendererFeatureTests
         var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
         OutlineEngine.DestroyImmediate(outlineEngine);
     }
+
+    [Test]
+    public void CannotSetWidthBelow1()
+    {
+        var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
+        outlineEngine.Width = 0;
+
+        Assert.AreEqual(outlineEngine.Width, 1);
+    }
 }
