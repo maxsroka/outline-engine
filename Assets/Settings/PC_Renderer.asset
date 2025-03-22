@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: OutlineEngine
   m_EditorClassIdentifier: 
   m_Active: 1
-  width: 1
+  width: 42
   <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
   <Layers>k__BackingField:
     serializedVersion: 0
     m_Bits: 1
-  <Occlusion>k__BackingField: 0
+  <Occlusion>k__BackingField: 2
   <OcclusionLayers>k__BackingField:
     serializedVersion: 0
     m_Bits: 254
