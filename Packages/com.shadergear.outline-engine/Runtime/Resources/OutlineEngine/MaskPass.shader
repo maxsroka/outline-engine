@@ -1,52 +1,89 @@
 Shader "Hidden/SHADERGEAR/OutlineEngine/MaskPass"
 {
-    Properties
+    HLSLINCLUDE
+    #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+
+    struct Attributes
     {
-        [Enum(UnityEngine.Rendering.CompareFunction)] _ZTest("ZTest", Integer) = 0
+        float4 positionOS : POSITION;
+    };
+    
+    struct Varyings
+    {
+        float4 positionCS : SV_POSITION;
+    };
+    
+    Varyings vert(Attributes IN)
+    {
+        Varyings OUT;
+        OUT.positionCS = TransformObjectToHClip(IN.positionOS.xyz);
+        return OUT;
     }
+    
+    float4 frag(Varyings IN) : SV_Target
+    {
+        float2 uv = IN.positionCS.xy / _ScreenParams.xy;
+        return float4(uv, 0, 0);
+    }
+    ENDHLSL
+
     SubShader
     {
         Tags { "RenderPipeline" = "UniversalPipeline" }
-        ZTest [_ZTest]
-
-        Stencil
+        
+        Pass 
         {
-            Ref 1
-            Comp Always
-            Pass Replace
-        }
-
-        Pass
-        {
+            Name "RenderEverything"
+            ZTest Always
+            
+            Stencil
+            {
+                Ref 1
+                Comp Always
+                Pass Replace
+            }
+            
             HLSLPROGRAM
-            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-
             #pragma vertex vert
             #pragma fragment frag
-
-            struct Attributes
+            ENDHLSL
+        }
+        
+        Pass 
+        { 
+            Name "RenderNotOccluded"
+            ZTest Always
+            
+            Stencil
             {
-                float4 positionOS : POSITION;
-            };
+                Ref 1
+                Comp Always
+                Pass Replace
+            }
+            
+            HLSLPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            ENDHLSL
+        }
+        
+        Pass 
+        { 
+            Name "RenderOccluded"
+            ZTest Greater
 
-            struct Varyings
+            Stencil
             {
-                float4 positionCS : SV_POSITION;
-            };
-
-            Varyings vert(Attributes IN)
-            {
-                Varyings OUT;
-                OUT.positionCS = TransformObjectToHClip(IN.positionOS.xyz);
-                return OUT;
+                Ref 0
+                Comp Always
+                Pass Replace
             }
 
-            float4 frag(Varyings IN) : SV_Target
-            {
-                float2 uv = IN.positionCS.xy / _ScreenParams.xy;
-                return float4(uv, 0, 0);
-            }
+            HLSLPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
             ENDHLSL
         }
     }
+
 }

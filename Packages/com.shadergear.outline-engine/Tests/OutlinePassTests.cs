@@ -9,13 +9,13 @@ public class OutlinePassTests
     [Test]
     public void CreatingDoesNotThrow()
     {
-        new OutlinePass(RenderPassEvent.BeforeRenderingPostProcessing, 8, Color.white);
+        new OutlinePass(RenderPassEvent.BeforeRenderingPostProcessing, 8, Color.white, RenderingOcclusion.RenderOccluded);
     }
 
     [Test]
     public void DisposingDoesNotThrow()
     {
-        var outlinePass = new OutlinePass(RenderPassEvent.BeforeRenderingPostProcessing, 8, Color.white);
+        var outlinePass = new OutlinePass(RenderPassEvent.BeforeRenderingPostProcessing, 8, Color.white, RenderingOcclusion.RenderOccluded);
         outlinePass.Dispose();
     }
 

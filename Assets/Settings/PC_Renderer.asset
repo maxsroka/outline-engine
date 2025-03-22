@@ -13,6 +13,16 @@ MonoBehaviour:
   m_Name: OutlineEngine
   m_EditorClassIdentifier: 
   m_Active: 1
+  width: 1
+  <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+  <Layers>k__BackingField:
+    serializedVersion: 0
+    m_Bits: 1
+  <Occlusion>k__BackingField: 0
+  <OcclusionLayers>k__BackingField:
+    serializedVersion: 0
+    m_Bits: 254
+  <Event>k__BackingField: 0
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0

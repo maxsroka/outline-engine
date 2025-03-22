@@ -9,10 +9,12 @@ namespace SHADERGEAR.OutlineEngine
     internal class OutlinePass : ScriptableRenderPass, IDisposable
     {
         Material material;
+        RenderingOcclusion renderingOcclusion;
         
-        public OutlinePass(RenderPassEvent renderPassEvent, int width, Color color)
+        public OutlinePass(RenderPassEvent renderPassEvent, int width, Color color, RenderingOcclusion renderingOcclusion)
         {
             this.renderPassEvent = renderPassEvent;
+            this.renderingOcclusion = renderingOcclusion;
 
             var shader = Resources.Load<Shader>("OutlineEngine/OutlinePass");
             material = CoreUtils.CreateEngineMaterial(shader);
@@ -29,6 +31,7 @@ namespace SHADERGEAR.OutlineEngine
         {
             public TextureHandle source;
             public Material material;
+            public RenderingOcclusion occlusion;
         }
 
         public override void RecordRenderGraph(RenderGraph renderGraph, ContextContainer frameData)
@@ -46,6 +49,7 @@ namespace SHADERGEAR.OutlineEngine
                 // set up pass data
                 passData.source = source;
                 passData.material = material;
+                passData.occlusion = renderingOcclusion;
 
                 // set up source texture
                 builder.UseTexture(source);
@@ -63,7 +67,7 @@ namespace SHADERGEAR.OutlineEngine
 
         static void ExecutePass(PassData passData, RasterGraphContext context)
         {
-            Blitter.BlitTexture(context.cmd, passData.source, new Vector4(1f, 1f, 0f, 0f), passData.material, 0);
+            Blitter.BlitTexture(context.cmd, passData.source, new Vector4(1f, 1f, 0f, 0f), passData.material, (int)passData.occlusion);
         }
     }
 }

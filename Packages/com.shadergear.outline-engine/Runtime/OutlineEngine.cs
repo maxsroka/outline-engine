@@ -46,6 +46,7 @@ namespace SHADERGEAR.OutlineEngine
         MaskPass maskPass;
         JumpPass jumpPass;
         OutlinePass outlinePass;
+        OcclusionPass occlusionPass;
 
         static RenderPassEvent GetRenderPassEvent(RenderingEvent renderingEvent)
         {
@@ -57,17 +58,6 @@ namespace SHADERGEAR.OutlineEngine
             };
         }
 
-        static CompareFunction GetCompareFunction(RenderingOcclusion renderingOcclusion)
-        {
-            return renderingOcclusion switch
-            {
-                RenderingOcclusion.RenderEverything => CompareFunction.Always,
-                RenderingOcclusion.RenderNotOccluded => CompareFunction.LessEqual,
-                RenderingOcclusion.RenderOccluded => CompareFunction.Greater,
-                _ => throw new ArgumentOutOfRangeException(nameof(renderingOcclusion))
-            };
-        }
-
         static bool IsValidCameraType(CameraType cameraType)
         {
             return !cameraType.HasFlag(CameraType.Preview) && !cameraType.HasFlag(CameraType.Reflection);
@@ -76,16 +66,25 @@ namespace SHADERGEAR.OutlineEngine
         public override void Create()
         {
             var renderPassEvent = GetRenderPassEvent(Event);
-            var compareFunction = GetCompareFunction(Occlusion);
 
-            maskPass = new(renderPassEvent, Layers, compareFunction);
+            if (Occlusion != RenderingOcclusion.RenderEverything)
+            {
+                occlusionPass = new(renderPassEvent, OcclusionLayers);
+            }
+            
+            maskPass = new(renderPassEvent, Layers, Occlusion);
             jumpPass = new(renderPassEvent, Width);
-            outlinePass = new(renderPassEvent, Width, Color);
+            outlinePass = new(renderPassEvent, Width, Color, Occlusion);
         }
 
         public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)
         {
             if (!IsValidCameraType(renderingData.cameraData.cameraType)) return;
+
+            if (Occlusion != RenderingOcclusion.RenderEverything)
+            {
+                renderer.EnqueuePass(occlusionPass);
+            }
 
             renderer.EnqueuePass(maskPass);
             renderer.EnqueuePass(jumpPass);
@@ -94,6 +93,11 @@ namespace SHADERGEAR.OutlineEngine
 
         protected override void Dispose(bool disposing)
         {
+            if (Occlusion != RenderingOcclusion.RenderEverything)
+            {
+                occlusionPass.Dispose();
+            }
+            
             maskPass.Dispose();
             jumpPass.Dispose();
             outlinePass.Dispose();

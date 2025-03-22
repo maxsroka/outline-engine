@@ -13,15 +13,16 @@ namespace SHADERGEAR.OutlineEngine
     {
         Material material;
         RenderingLayerMask renderingLayerMask;
+        RenderingOcclusion renderingOcclusion;
 
-        public MaskPass(RenderPassEvent renderPassEvent, RenderingLayerMask renderingLayerMask, CompareFunction compareFunction)
+        public MaskPass(RenderPassEvent renderPassEvent, RenderingLayerMask renderingLayerMask, RenderingOcclusion renderingOcclusion)
         {
             this.renderPassEvent = renderPassEvent;
             this.renderingLayerMask = renderingLayerMask;
+            this.renderingOcclusion = renderingOcclusion;
 
             var shader = Resources.Load<Shader>("OutlineEngine/MaskPass");
             material = CoreUtils.CreateEngineMaterial(shader);
-            material.SetInteger("_ZTest", (int)compareFunction);
         }
 
         public void Dispose()
@@ -71,6 +72,7 @@ namespace SHADERGEAR.OutlineEngine
                 var sortFlags = cameraData.defaultOpaqueSortFlags;
                 var drawingSettings = RenderingUtils.CreateDrawingSettings(shaderTagIds, renderingData, cameraData, lightData, sortFlags);
                 drawingSettings.overrideMaterial = material;
+                drawingSettings.overrideMaterialPassIndex = (int)renderingOcclusion;
 
                 // create rendering list
                 var rendererListParams = new RendererListParams(renderingData.cullResults, drawingSettings, filteringSettings);
