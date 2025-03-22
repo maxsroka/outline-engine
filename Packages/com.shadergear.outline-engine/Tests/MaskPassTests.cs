@@ -1,28 +1,29 @@
-using NUnit.Framework;
 using UnityEngine;
-using SHADERGEAR.OutlineEngine;
 using UnityEngine.Rendering.Universal;
-using UnityEngine.Rendering;
+using NUnit.Framework;
 
-public class MaskPassTests
+namespace SHADERGEAR.OutlineEngine.Tests
 {
-    [Test]
-    public void CreatingDoesNotThrow()
+    public class MaskPassTests
     {
-        new MaskPass(RenderPassEvent.BeforeRenderingPostProcessing, 1 << LayerMask.NameToLayer("Default"), RenderingOcclusion.RenderEverything);
-    }
+        [Test]
+        public void CreatingDoesNotThrow()
+        {
+            new MaskPass(RenderPassEvent.BeforeRenderingPostProcessing, 1 << LayerMask.NameToLayer("Default"), RenderingOcclusion.RenderEverything);
+        }
 
-    [Test]
-    public void DisposingDoesNotThrow()
-    {
-        var maskPass = new MaskPass(RenderPassEvent.BeforeRenderingPostProcessing, 1 << LayerMask.NameToLayer("Default"), RenderingOcclusion.RenderEverything);
-        maskPass.Dispose();
-    }
+        [Test]
+        public void DisposingDoesNotThrow()
+        {
+            var maskPass = new MaskPass(RenderPassEvent.BeforeRenderingPostProcessing, 1 << LayerMask.NameToLayer("Default"), RenderingOcclusion.RenderEverything);
+            maskPass.Dispose();
+        }
 
-    [Test]
-    public void ShaderExists()
-    {
-        var shader = Resources.Load<Shader>("OutlineEngine/MaskPass");
-        Assert.NotNull(shader);
+        [Test]
+        public void ShaderExists()
+        {
+            var shader = Resources.Load<Shader>("OutlineEngine/MaskPass");
+            Assert.NotNull(shader);
+        }
     }
 }

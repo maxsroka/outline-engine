@@ -1,121 +1,122 @@
-using System.Collections;
-using NUnit.Framework;
 using UnityEngine;
-using UnityEngine.TestTools;
 using UnityEditor.PackageManager;
-using System.Linq;
-using System.IO;
+using NUnit.Framework;
 using System;
+using System.IO;
+using System.Linq;
 
-public class PackageTests
+namespace SHADERGEAR.OutlineEngine.Tests
 {
-    const string PACKAGE_NAME = "com.shadergear.outline-engine";
-
-    [Serializable]
-    class AdditionalPackageInfo
+    public class PackageTests
     {
-        public string unity;
-    }
+        const string PACKAGE_NAME = "com.shadergear.outline-engine";
 
-    [Test]
-    public void IsInstalled()
-    {
-        var packages = PackageInfo.GetAllRegisteredPackages();
-        var package = packages.First(p => p.name == PACKAGE_NAME);
+        [Serializable]
+        class AdditionalPackageInfo
+        {
+            public string unity;
+        }
 
-        Assert.NotNull(package);
-    }
+        [Test]
+        public void IsInstalled()
+        {
+            var packages = PackageInfo.GetAllRegisteredPackages();
+            var package = packages.First(p => p.name == PACKAGE_NAME);
 
-    [Test]
-    public void HasUnityVersion()
-    {
-        var packages = PackageInfo.GetAllRegisteredPackages();
-        var package = packages.First(p => p.name == PACKAGE_NAME);
-        
-        var path = Path.Combine(package.assetPath, "package.json");
-        var file = UnityEditor.AssetDatabase.LoadAssetAtPath<TextAsset>(path);
-        var json = JsonUtility.FromJson<AdditionalPackageInfo>(file.text);
+            Assert.NotNull(package);
+        }
 
-        Assert.IsNotEmpty(json.unity);
-    }
+        [Test]
+        public void HasUnityVersion()
+        {
+            var packages = PackageInfo.GetAllRegisteredPackages();
+            var package = packages.First(p => p.name == PACKAGE_NAME);
 
-    [Test]
-    public void HasDisplayName()
-    {
-        var packages = PackageInfo.GetAllRegisteredPackages();
-        var package = packages.First(p => p.name == PACKAGE_NAME);
+            var path = Path.Combine(package.assetPath, "package.json");
+            var file = UnityEditor.AssetDatabase.LoadAssetAtPath<TextAsset>(path);
+            var json = JsonUtility.FromJson<AdditionalPackageInfo>(file.text);
 
-        Assert.IsNotEmpty(package.displayName);
-    }
+            Assert.IsNotEmpty(json.unity);
+        }
 
-    [Test]
-    public void HasDescription()
-    {
-        var packages = PackageInfo.GetAllRegisteredPackages();
-        var package = packages.First(p => p.name == PACKAGE_NAME);
+        [Test]
+        public void HasDisplayName()
+        {
+            var packages = PackageInfo.GetAllRegisteredPackages();
+            var package = packages.First(p => p.name == PACKAGE_NAME);
 
-        Assert.IsNotEmpty(package.description);
-    }
+            Assert.IsNotEmpty(package.displayName);
+        }
 
-    [Test]
-    public void HasAuthor()
-    {
-        var packages = PackageInfo.GetAllRegisteredPackages();
-        var package = packages.First(p => p.name == PACKAGE_NAME);
+        [Test]
+        public void HasDescription()
+        {
+            var packages = PackageInfo.GetAllRegisteredPackages();
+            var package = packages.First(p => p.name == PACKAGE_NAME);
 
-        Assert.IsNotEmpty(package.author.name);
-        Assert.IsNotEmpty(package.author.url);
-        Assert.IsNotEmpty(package.author.email);
-    }
+            Assert.IsNotEmpty(package.description);
+        }
 
-    [Test]
-    public void HasOnlineDocumentationUrl()
-    {
-        var packages = PackageInfo.GetAllRegisteredPackages();
-        var package = packages.First(p => p.name == PACKAGE_NAME);
+        [Test]
+        public void HasAuthor()
+        {
+            var packages = PackageInfo.GetAllRegisteredPackages();
+            var package = packages.First(p => p.name == PACKAGE_NAME);
 
-        Assert.IsNotEmpty(package.documentationUrl);
-    }
+            Assert.IsNotEmpty(package.author.name);
+            Assert.IsNotEmpty(package.author.url);
+            Assert.IsNotEmpty(package.author.email);
+        }
 
-    [Test]
-    public void HasOfflineDocumentation()
-    {
-        var packages = PackageInfo.GetAllRegisteredPackages();
-        var package = packages.First(p => p.name == PACKAGE_NAME);
-        
-        var path = Path.Combine(package.assetPath, "Documentation~");
-        var exists = Directory.Exists(path);
+        [Test]
+        public void HasOnlineDocumentationUrl()
+        {
+            var packages = PackageInfo.GetAllRegisteredPackages();
+            var package = packages.First(p => p.name == PACKAGE_NAME);
 
-        Assert.IsTrue(exists);
-    }
+            Assert.IsNotEmpty(package.documentationUrl);
+        }
 
-    [Test]
-    public void HasOnlineChangelogUrl()
-    {
-        var packages = PackageInfo.GetAllRegisteredPackages();
-        var package = packages.First(p => p.name == PACKAGE_NAME);
+        [Test]
+        public void HasOfflineDocumentation()
+        {
+            var packages = PackageInfo.GetAllRegisteredPackages();
+            var package = packages.First(p => p.name == PACKAGE_NAME);
 
-        Assert.IsNotEmpty(package.changelogUrl);
-    }
+            var path = Path.Combine(package.assetPath, "Documentation~");
+            var exists = Directory.Exists(path);
 
-    [Test]
-    public void HasOfflineChangelog()
-    {
-        var packages = PackageInfo.GetAllRegisteredPackages();
-        var package = packages.First(p => p.name == PACKAGE_NAME);
-        
-        var path = Path.Combine(package.assetPath, "CHANGELOG.md");
-        var exists = UnityEditor.AssetDatabase.AssetPathExists(path);
+            Assert.IsTrue(exists);
+        }
 
-        Assert.IsTrue(exists);
-    }
+        [Test]
+        public void HasOnlineChangelogUrl()
+        {
+            var packages = PackageInfo.GetAllRegisteredPackages();
+            var package = packages.First(p => p.name == PACKAGE_NAME);
 
-    [Test]
-    public void HasKeywords()
-    {
-        var packages = PackageInfo.GetAllRegisteredPackages();
-        var package = packages.First(p => p.name == PACKAGE_NAME);
+            Assert.IsNotEmpty(package.changelogUrl);
+        }
 
-        Assert.IsNotEmpty(package.keywords);
+        [Test]
+        public void HasOfflineChangelog()
+        {
+            var packages = PackageInfo.GetAllRegisteredPackages();
+            var package = packages.First(p => p.name == PACKAGE_NAME);
+
+            var path = Path.Combine(package.assetPath, "CHANGELOG.md");
+            var exists = UnityEditor.AssetDatabase.AssetPathExists(path);
+
+            Assert.IsTrue(exists);
+        }
+
+        [Test]
+        public void HasKeywords()
+        {
+            var packages = PackageInfo.GetAllRegisteredPackages();
+            var package = packages.First(p => p.name == PACKAGE_NAME);
+
+            Assert.IsNotEmpty(package.keywords);
+        }
     }
 }

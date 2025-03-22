@@ -1,28 +1,29 @@
-using NUnit.Framework;
 using UnityEngine;
-using SHADERGEAR.OutlineEngine;
 using UnityEngine.Rendering.Universal;
-using UnityEngine.Rendering;
+using NUnit.Framework;
 
-public class OutlinePassTests
+namespace SHADERGEAR.OutlineEngine.Tests
 {
-    [Test]
-    public void CreatingDoesNotThrow()
+    public class OutlinePassTests
     {
-        new OutlinePass(RenderPassEvent.BeforeRenderingPostProcessing, 8, Color.white, RenderingOcclusion.RenderOccluded);
-    }
+        [Test]
+        public void CreatingDoesNotThrow()
+        {
+            new OutlinePass(RenderPassEvent.BeforeRenderingPostProcessing, 8, Color.white, RenderingOcclusion.RenderOccluded);
+        }
 
-    [Test]
-    public void DisposingDoesNotThrow()
-    {
-        var outlinePass = new OutlinePass(RenderPassEvent.BeforeRenderingPostProcessing, 8, Color.white, RenderingOcclusion.RenderOccluded);
-        outlinePass.Dispose();
-    }
+        [Test]
+        public void DisposingDoesNotThrow()
+        {
+            var outlinePass = new OutlinePass(RenderPassEvent.BeforeRenderingPostProcessing, 8, Color.white, RenderingOcclusion.RenderOccluded);
+            outlinePass.Dispose();
+        }
 
-    [Test]
-    public void ShaderExists()
-    {
-        var shader = Resources.Load<Shader>("OutlineEngine/OutlinePass");
-        Assert.NotNull(shader);
+        [Test]
+        public void ShaderExists()
+        {
+            var shader = Resources.Load<Shader>("OutlineEngine/OutlinePass");
+            Assert.NotNull(shader);
+        }
     }
 }

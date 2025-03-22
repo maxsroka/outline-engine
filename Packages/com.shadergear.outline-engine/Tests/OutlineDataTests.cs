@@ -1,18 +1,20 @@
 using NUnit.Framework;
-using SHADERGEAR.OutlineEngine;
 
-public class OutlineDataTests
+namespace SHADERGEAR.OutlineEngine.Tests
 {
-    [Test]
-    public void CreatingDoesNotThrow()
+    public class OutlineDataTests
     {
-        new OutlineData();
-    }
+        [Test]
+        public void CreatingDoesNotThrow()
+        {
+            new OutlineData();
+        }
 
-    [Test]
-    public void ResettingDoesNotThrow()
-    {
-        var outlineData = new OutlineData();
-        outlineData.Reset();
+        [Test]
+        public void ResettingDoesNotThrow()
+        {
+            var outlineData = new OutlineData();
+            outlineData.Reset();
+        }
     }
 }

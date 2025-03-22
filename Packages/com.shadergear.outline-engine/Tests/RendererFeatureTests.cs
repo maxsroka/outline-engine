@@ -1,46 +1,44 @@
 using NUnit.Framework;
-using SHADERGEAR.OutlineEngine;
-using UnityEditor;
-using UnityEngine;
-using UnityEngine.Rendering;
-using UnityEngine.Rendering.Universal;
 
-public class RendererFeatureTests
+namespace SHADERGEAR.OutlineEngine.Tests
 {
-    [Test]
-    public void CreatingInstanceDoesNotThrow()
+    public class RendererFeatureTests
     {
-        OutlineEngine.CreateInstance<OutlineEngine>();
-    }
+        [Test]
+        public void CreatingInstanceDoesNotThrow()
+        {
+            OutlineEngine.CreateInstance<OutlineEngine>();
+        }
 
-    [Test]
-    public void CreatingResourcesDoesNotThrow()
-    {
-        var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
-        outlineEngine.Create();
-    }
-    
-    [Test]
-    public void DisposingResourcesDoesNotThrow()
-    {
-        var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
-        outlineEngine.Create();
-        outlineEngine.Dispose();
-    }
+        [Test]
+        public void CreatingResourcesDoesNotThrow()
+        {
+            var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
+            outlineEngine.Create();
+        }
 
-    [Test]
-    public void DestroyingInstanceDoesNotThrow()
-    {
-        var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
-        OutlineEngine.DestroyImmediate(outlineEngine);
-    }
+        [Test]
+        public void DisposingResourcesDoesNotThrow()
+        {
+            var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
+            outlineEngine.Create();
+            outlineEngine.Dispose();
+        }
 
-    [Test]
-    public void CannotSetWidthBelow1()
-    {
-        var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
-        outlineEngine.Width = 0;
+        [Test]
+        public void DestroyingInstanceDoesNotThrow()
+        {
+            var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
+            OutlineEngine.DestroyImmediate(outlineEngine);
+        }
 
-        Assert.AreEqual(outlineEngine.Width, 1);
+        [Test]
+        public void CannotSetWidthBelow1()
+        {
+            var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
+            outlineEngine.Width = 0;
+
+            Assert.AreEqual(outlineEngine.Width, 1);
+        }
     }
 }
