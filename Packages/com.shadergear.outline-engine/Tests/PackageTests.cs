@@ -69,7 +69,7 @@ public class PackageTests
     }
 
     [Test]
-    public void HasDocumentationUrl()
+    public void HasOnlineDocumentationUrl()
     {
         var packages = PackageInfo.GetAllRegisteredPackages();
         var package = packages.First(p => p.name == PACKAGE_NAME);
@@ -78,12 +78,36 @@ public class PackageTests
     }
 
     [Test]
-    public void HasChangelogUrl()
+    public void HasOfflineDocumentation()
+    {
+        var packages = PackageInfo.GetAllRegisteredPackages();
+        var package = packages.First(p => p.name == PACKAGE_NAME);
+        
+        var path = Path.Combine(package.assetPath, "Documentation~");
+        var exists = Directory.Exists(path);
+
+        Assert.IsTrue(exists);
+    }
+
+    [Test]
+    public void HasOnlineChangelogUrl()
     {
         var packages = PackageInfo.GetAllRegisteredPackages();
         var package = packages.First(p => p.name == PACKAGE_NAME);
 
         Assert.IsNotEmpty(package.changelogUrl);
+    }
+
+    [Test]
+    public void HasOfflineChangelog()
+    {
+        var packages = PackageInfo.GetAllRegisteredPackages();
+        var package = packages.First(p => p.name == PACKAGE_NAME);
+        
+        var path = Path.Combine(package.assetPath, "CHANGELOG.md");
+        var exists = UnityEditor.AssetDatabase.AssetPathExists(path);
+
+        Assert.IsTrue(exists);
     }
 
     [Test]
