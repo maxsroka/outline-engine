@@ -53,7 +53,7 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/OutlinePass"
 
         Pass
         {
-            Name "RenderNotOccluded"
+            Name "RenderOccluded"
 
             Stencil
             {
