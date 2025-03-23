@@ -38,7 +38,7 @@ namespace SHADERGEAR.OutlineEngine
         public RenderingOcclusion Occlusion { get; set; } = RenderingOcclusion.RenderEverything;
 
         [field: SerializeField]
-        public RenderingLayerMask OcclusionLayers { get; set; } = 0;
+        public RenderingLayerMask OcclusionLayers { get; set; } = ~0;
 
         [field: SerializeField]
         public RenderingEvent Event { get; set; } = RenderingEvent.RenderBeforePostProcessing;
@@ -67,7 +67,7 @@ namespace SHADERGEAR.OutlineEngine
         {
             var renderPassEvent = GetRenderPassEvent(Event);
 
-            if (Occlusion != RenderingOcclusion.RenderEverything)
+            if (Occlusion == RenderingOcclusion.RenderOccluded)
             {
                 occlusionPass = new(renderPassEvent, OcclusionLayers);
             }
@@ -81,7 +81,7 @@ namespace SHADERGEAR.OutlineEngine
         {
             if (!IsValidCameraType(renderingData.cameraData.cameraType)) return;
 
-            if (Occlusion != RenderingOcclusion.RenderEverything)
+            if (Occlusion == RenderingOcclusion.RenderOccluded)
             {
                 renderer.EnqueuePass(occlusionPass);
             }
@@ -93,7 +93,7 @@ namespace SHADERGEAR.OutlineEngine
 
         protected override void Dispose(bool disposing)
         {
-            if (Occlusion != RenderingOcclusion.RenderEverything)
+            if (Occlusion == RenderingOcclusion.RenderOccluded)
             {
                 occlusionPass.Dispose();
             }

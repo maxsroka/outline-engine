@@ -52,7 +52,7 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/MaskPass"
         Pass 
         { 
             Name "RenderNotOccluded"
-            ZTest Always
+            ZTest LEqual
             
             Stencil
             {
