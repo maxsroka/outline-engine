@@ -74,9 +74,9 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/MaskPass"
 
             Stencil
             {
-                Ref 0
-                Comp Always
-                Pass Replace
+                Ref 1
+                Comp Equal
+                Pass IncrSat
             }
 
             HLSLPROGRAM
