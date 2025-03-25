@@ -40,5 +40,17 @@ namespace SHADERGEAR.OutlineEngine.Tests
 
             Assert.AreEqual(outlineEngine.Width, 1);
         }
+
+        [Test]
+        public void LayersCantCollideWithOcclusionLayers()
+        {
+            var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
+            outlineEngine.Occlusion = RenderingOcclusion.RenderNotOccluded;
+            outlineEngine.Layers = 0b1001;
+            outlineEngine.OcclusionLayers = 0b1011;
+            outlineEngine.Create();
+
+            Assert.AreEqual(0b0010, outlineEngine.OcclusionLayers.value);
+        }
     }
 }
