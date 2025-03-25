@@ -21,7 +21,7 @@ MonoBehaviour:
   <Occlusion>k__BackingField: 0
   <OcclusionLayers>k__BackingField:
     serializedVersion: 0
-    m_Bits: 254
+    m_Bits: 252
   <Event>k__BackingField: 0
 --- !u!114 &11400000
 MonoBehaviour:
@@ -125,7 +125,7 @@ MonoBehaviour:
   m_Name: OutlineEngine
   m_EditorClassIdentifier: 
   m_Active: 1
-  width: 4
+  width: 1
   <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
   <Layers>k__BackingField:
     serializedVersion: 0
@@ -133,5 +133,5 @@ MonoBehaviour:
   <Occlusion>k__BackingField: 2
   <OcclusionLayers>k__BackingField:
     serializedVersion: 0
-    m_Bits: 254
+    m_Bits: 4294967294
   <Event>k__BackingField: 0

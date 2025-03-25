@@ -63,12 +63,18 @@ namespace SHADERGEAR.OutlineEngine
             return !cameraType.HasFlag(CameraType.Preview) && !cameraType.HasFlag(CameraType.Reflection);
         }
 
+        static bool RequiresOcclusionPass(RenderingOcclusion occlusion)
+        {
+            return occlusion == RenderingOcclusion.RenderNotOccluded || occlusion == RenderingOcclusion.RenderOccluded;
+        }
+
         public override void Create()
         {
             var renderPassEvent = GetRenderPassEvent(Event);
 
-            if (Occlusion == RenderingOcclusion.RenderOccluded)
+            if (RequiresOcclusionPass(Occlusion))
             {
+                OcclusionLayers &= ~Layers;
                 occlusionPass = new(renderPassEvent, OcclusionLayers);
             }
             
@@ -81,7 +87,7 @@ namespace SHADERGEAR.OutlineEngine
         {
             if (!IsValidCameraType(renderingData.cameraData.cameraType)) return;
 
-            if (Occlusion == RenderingOcclusion.RenderOccluded)
+            if (RequiresOcclusionPass(Occlusion))
             {
                 renderer.EnqueuePass(occlusionPass);
             }
@@ -93,7 +99,7 @@ namespace SHADERGEAR.OutlineEngine
 
         protected override void Dispose(bool disposing)
         {
-            if (Occlusion == RenderingOcclusion.RenderOccluded)
+            if (RequiresOcclusionPass(Occlusion))
             {
                 occlusionPass.Dispose();
             }

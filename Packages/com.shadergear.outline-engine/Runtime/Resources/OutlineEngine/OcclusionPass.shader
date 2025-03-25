@@ -3,10 +3,11 @@ Shader "Hidden/SHADERGEAR/Outline/LayerPass"
     SubShader
     {
         Tags { "RenderPipeline" = "UniversalPipeline" }
+        ZTest LEqual
 
         Stencil
         {
-            Ref 1
+            Ref 2
             Comp Always
             Pass Replace
         }

@@ -52,13 +52,13 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/MaskPass"
         Pass 
         { 
             Name "RenderNotOccluded"
-            ZTest LEqual
+            ZTest Always
             
             Stencil
             {
-                Ref 1
-                Comp Always
-                Pass Replace
+                Ref 0
+                Comp Equal
+                Pass IncrSat
             }
             
             HLSLPROGRAM
@@ -74,9 +74,9 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/MaskPass"
 
             Stencil
             {
-                Ref 1
+                Ref 2
                 Comp Equal
-                Pass IncrSat
+                Pass DecrSat
             }
 
             HLSLPROGRAM

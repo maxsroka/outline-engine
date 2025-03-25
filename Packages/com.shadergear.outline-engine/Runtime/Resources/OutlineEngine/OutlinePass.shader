@@ -57,8 +57,8 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/OutlinePass"
 
             Stencil
             {
-                Ref 0
-                Comp Equal
+                Ref 1
+                Comp NotEqual
             }
 
             HLSLPROGRAM
@@ -73,7 +73,7 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/OutlinePass"
 
             Stencil
             {
-                Ref 2
+                Ref 1
                 Comp NotEqual
             }
 
