@@ -70,7 +70,7 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/MaskPass"
         Pass 
         { 
             Name "RenderOccluded"
-            ZTest Greater
+            ZTest Always
 
             Stencil
             {
