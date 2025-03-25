@@ -38,7 +38,7 @@ namespace SHADERGEAR.OutlineEngine.Tests
             var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
             outlineEngine.Width = 0;
 
-            Assert.AreEqual(outlineEngine.Width, 1);
+            Assert.AreEqual(1, outlineEngine.Width);
         }
 
         [Test]
