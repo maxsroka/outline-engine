@@ -63,7 +63,7 @@ namespace SHADERGEAR.OutlineEngine
             return !cameraType.HasFlag(CameraType.Preview) && !cameraType.HasFlag(CameraType.Reflection);
         }
 
-        static bool RequiresOcclusionPass(RenderingOcclusion occlusion)
+        public static bool RequiresOcclusionPass(RenderingOcclusion occlusion)
         {
             return occlusion == RenderingOcclusion.RenderNotOccluded || occlusion == RenderingOcclusion.RenderOccluded;
         }
