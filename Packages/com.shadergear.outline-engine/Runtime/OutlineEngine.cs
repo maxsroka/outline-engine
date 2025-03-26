@@ -1,10 +1,10 @@
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using System.Runtime.CompilerServices;
 using System;
 
 [assembly: InternalsVisibleTo("SHADERGEAR.OutlineEngine.Tests")]
+[assembly: InternalsVisibleTo("SHADERGEAR.OutlineEngine.Editor")]
 
 namespace SHADERGEAR.OutlineEngine
 {
@@ -43,10 +43,13 @@ namespace SHADERGEAR.OutlineEngine
         [field: SerializeField]
         public RenderingEvent Event { get; set; } = RenderingEvent.RenderBeforePostProcessing;
 
+        internal bool UsesOcclusionPass => Occlusion == RenderingOcclusion.RenderNotOccluded || Occlusion == RenderingOcclusion.RenderOccluded;
+
+        ClearPass clearPass;
+        OcclusionPass occlusionPass;
         MaskPass maskPass;
         JumpPass jumpPass;
         OutlinePass outlinePass;
-        OcclusionPass occlusionPass;
 
         static RenderPassEvent GetRenderPassEvent(RenderingEvent renderingEvent)
         {
@@ -58,21 +61,18 @@ namespace SHADERGEAR.OutlineEngine
             };
         }
 
-        static bool IsValidCameraType(CameraType cameraType)
+        static bool UsesCameraType(CameraType cameraType)
         {
             return !cameraType.HasFlag(CameraType.Preview) && !cameraType.HasFlag(CameraType.Reflection);
-        }
-
-        static bool RequiresOcclusionPass(RenderingOcclusion occlusion)
-        {
-            return occlusion == RenderingOcclusion.RenderNotOccluded || occlusion == RenderingOcclusion.RenderOccluded;
         }
 
         public override void Create()
         {
             var renderPassEvent = GetRenderPassEvent(Event);
 
-            if (RequiresOcclusionPass(Occlusion))
+            clearPass = new(renderPassEvent);
+
+            if (UsesOcclusionPass)
             {
                 OcclusionLayers &= ~Layers;
                 occlusionPass = new(renderPassEvent, OcclusionLayers);
@@ -85,9 +85,11 @@ namespace SHADERGEAR.OutlineEngine
 
         public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)
         {
-            if (!IsValidCameraType(renderingData.cameraData.cameraType)) return;
+            if (!UsesCameraType(renderingData.cameraData.cameraType)) return;
 
-            if (RequiresOcclusionPass(Occlusion))
+            renderer.EnqueuePass(clearPass);
+
+            if (UsesOcclusionPass)
             {
                 renderer.EnqueuePass(occlusionPass);
             }
@@ -99,7 +101,7 @@ namespace SHADERGEAR.OutlineEngine
 
         protected override void Dispose(bool disposing)
         {
-            if (RequiresOcclusionPass(Occlusion))
+            if (UsesOcclusionPass)
             {
                 occlusionPass.Dispose();
             }

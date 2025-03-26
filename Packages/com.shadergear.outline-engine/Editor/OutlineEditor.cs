@@ -35,8 +35,8 @@ namespace SHADERGEAR.OutlineEngine.Editor
             DrawProperty("Layers");
             DrawProperty("Occlusion");
 
-            var occlusion = (RenderingOcclusion)GetProperty("Occlusion").enumValueIndex;
-            if (occlusion == RenderingOcclusion.RenderNotOccluded || occlusion == RenderingOcclusion.RenderOccluded)
+            var engine = target as OutlineEngine;
+            if (engine.UsesOcclusionPass)
             {
                 DrawProperty("OcclusionLayers");
             }
