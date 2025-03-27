@@ -9,6 +9,7 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/OutlinePass"
     CBUFFER_START(UnityPerMaterial)
     int _Width;
     half4 _Color;
+    float _Softness;
     CBUFFER_END
 
     half4 frag(Varyings IN) : SV_Target
@@ -20,13 +21,24 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/OutlinePass"
         rg *= _ScreenParams.xy;
 
         float dist = distance(pixel, rg);
-        return step(dist, _Width + 0.05) * _Color;
+
+        half4 color = _Color;
+        
+        if (_Softness > 0)
+        {
+            color.a *= smoothstep(_Width,  (1 - _Softness) * _Width, dist);
+        }
+
+        color *= step(dist, _Width + 0.05);
+        
+        return color;
     }
     ENDHLSL
     Properties
     {
         _Width("Width", Integer) = 1
         [HDR] _Color("Color", Color) = (1, 1, 1, 1)
+        _Softness("Softness", float) = 0.0
     }
     SubShader
     {

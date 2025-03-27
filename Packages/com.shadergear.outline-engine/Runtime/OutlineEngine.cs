@@ -22,7 +22,6 @@ namespace SHADERGEAR.OutlineEngine
             } 
         }
         
-        [Header("Style")]
         [SerializeField, Min(1)]
         int width = 1;
 
@@ -30,18 +29,21 @@ namespace SHADERGEAR.OutlineEngine
         [field: ColorUsage(showAlpha: true, hdr: true)]
         public Color Color { get; set; } = Color.white;
 
-        [field: Header("Rendering")]
+        [field: SerializeField]
+        [field: Range(0f, 1f)]
+        public float Softness { get; set; } = 0.05f;
+        
         [field: SerializeField]
         public RenderingLayerMask Layers { get; set; } = RenderingLayerMask.defaultRenderingLayerMask;
 
+        [field: SerializeField]
+        public RenderingEvent Event { get; set; } = RenderingEvent.RenderBeforePostProcessing;
+        
         [field: SerializeField]
         public RenderingOcclusion Occlusion { get; set; } = RenderingOcclusion.RenderEverything;
 
         [field: SerializeField]
         public RenderingLayerMask OcclusionLayers { get; set; } = ~0;
-
-        [field: SerializeField]
-        public RenderingEvent Event { get; set; } = RenderingEvent.RenderBeforePostProcessing;
 
         internal bool UsesOcclusionPass => Occlusion == RenderingOcclusion.RenderNotOccluded || Occlusion == RenderingOcclusion.RenderOccluded;
 
@@ -80,7 +82,7 @@ namespace SHADERGEAR.OutlineEngine
             
             maskPass = new(renderPassEvent, Layers, Occlusion);
             jumpPass = new(renderPassEvent, Width);
-            outlinePass = new(renderPassEvent, Width, Color, Occlusion);
+            outlinePass = new(renderPassEvent, Width, Color, Occlusion, Softness);
         }
 
         public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)

@@ -11,7 +11,7 @@ namespace SHADERGEAR.OutlineEngine
         Material material;
         RenderingOcclusion renderingOcclusion;
         
-        public OutlinePass(RenderPassEvent renderPassEvent, int width, Color color, RenderingOcclusion renderingOcclusion)
+        public OutlinePass(RenderPassEvent renderPassEvent, int width, Color color, RenderingOcclusion renderingOcclusion, float softness)
         {
             this.renderPassEvent = renderPassEvent;
             this.renderingOcclusion = renderingOcclusion;
@@ -20,6 +20,9 @@ namespace SHADERGEAR.OutlineEngine
             material = CoreUtils.CreateEngineMaterial(shader);
             material.SetInteger("_Width", width);
             material.SetColor("_Color", color);
+
+            softness = width > 1 ? softness : 0;
+            material.SetFloat("_Softness", softness);
         }
 
         public void Dispose()

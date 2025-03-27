@@ -30,18 +30,19 @@ namespace SHADERGEAR.OutlineEngine.Editor
 
         public override void OnInspectorGUI()
         {
+            var engine = target as OutlineEngine;
+
             DrawField("width");
             DrawProperty("Color");
+            DrawProperty("Softness");
             DrawProperty("Layers");
+            DrawProperty("Event");
             DrawProperty("Occlusion");
 
-            var engine = target as OutlineEngine;
             if (engine.UsesOcclusionPass)
             {
                 DrawProperty("OcclusionLayers");
             }
-
-            DrawProperty("Event");
         }
     }
 }
