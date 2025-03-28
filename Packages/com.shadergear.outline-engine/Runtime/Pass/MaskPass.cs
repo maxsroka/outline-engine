@@ -13,13 +13,13 @@ namespace SHADERGEAR.OutlineEngine
     {
         Material material;
         RenderingLayerMask renderingLayerMask;
-        RenderingOcclusion renderingOcclusion;
+        OutlineOcclusion occlusion;
 
-        public MaskPass(RenderPassEvent renderPassEvent, RenderingLayerMask renderingLayerMask, RenderingOcclusion renderingOcclusion)
+        public MaskPass(RenderPassEvent renderPassEvent, RenderingLayerMask renderingLayerMask, OutlineOcclusion occlusion)
         {
             this.renderPassEvent = renderPassEvent;
             this.renderingLayerMask = renderingLayerMask;
-            this.renderingOcclusion = renderingOcclusion;
+            this.occlusion = occlusion;
 
             var shader = Resources.Load<Shader>("OutlineEngine/MaskPass");
             material = CoreUtils.CreateEngineMaterial(shader);
@@ -72,7 +72,7 @@ namespace SHADERGEAR.OutlineEngine
                 var sortFlags = cameraData.defaultOpaqueSortFlags;
                 var drawingSettings = RenderingUtils.CreateDrawingSettings(shaderTagIds, renderingData, cameraData, lightData, sortFlags);
                 drawingSettings.overrideMaterial = material;
-                drawingSettings.overrideMaterialPassIndex = (int)renderingOcclusion;
+                drawingSettings.overrideMaterialPassIndex = (int)occlusion;
 
                 // create rendering list
                 var rendererListParams = new RendererListParams(renderingData.cullResults, drawingSettings, filteringSettings);

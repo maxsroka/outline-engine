@@ -40,12 +40,12 @@ namespace SHADERGEAR.OutlineEngine
         public RenderingEvent Event { get; set; } = RenderingEvent.RenderBeforePostProcessing;
         
         [field: SerializeField]
-        public RenderingOcclusion Occlusion { get; set; } = RenderingOcclusion.RenderEverything;
+        public OutlineOcclusion Occlusion { get; set; } = OutlineOcclusion.OutlineEverything;
 
         [field: SerializeField]
         public RenderingLayerMask OcclusionLayers { get; set; } = ~0;
 
-        internal bool UsesOcclusionPass => Occlusion == RenderingOcclusion.RenderNotOccluded || Occlusion == RenderingOcclusion.RenderOccluded;
+        internal bool UsesOcclusionPass => Occlusion == OutlineOcclusion.OutlineNotOccluded || Occlusion == OutlineOcclusion.OutlineOccluded;
 
         ClearPass clearPass;
         OcclusionPass occlusionPass;

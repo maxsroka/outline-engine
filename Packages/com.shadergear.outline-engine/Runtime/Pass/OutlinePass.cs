@@ -9,12 +9,12 @@ namespace SHADERGEAR.OutlineEngine
     internal class OutlinePass : ScriptableRenderPass, IDisposable
     {
         Material material;
-        RenderingOcclusion renderingOcclusion;
+        OutlineOcclusion occlusion;
         
-        public OutlinePass(RenderPassEvent renderPassEvent, int width, Color color, RenderingOcclusion renderingOcclusion, float softness)
+        public OutlinePass(RenderPassEvent renderPassEvent, int width, Color color, OutlineOcclusion occlusion, float softness)
         {
             this.renderPassEvent = renderPassEvent;
-            this.renderingOcclusion = renderingOcclusion;
+            this.occlusion = occlusion;
 
             var shader = Resources.Load<Shader>("OutlineEngine/OutlinePass");
             material = CoreUtils.CreateEngineMaterial(shader);
@@ -34,7 +34,7 @@ namespace SHADERGEAR.OutlineEngine
         {
             public TextureHandle source;
             public Material material;
-            public RenderingOcclusion occlusion;
+            public OutlineOcclusion occlusion;
         }
 
         public override void RecordRenderGraph(RenderGraph renderGraph, ContextContainer frameData)
@@ -52,7 +52,7 @@ namespace SHADERGEAR.OutlineEngine
                 // set up pass data
                 passData.source = source;
                 passData.material = material;
-                passData.occlusion = renderingOcclusion;
+                passData.occlusion = occlusion;
 
                 // set up source texture
                 builder.UseTexture(source);

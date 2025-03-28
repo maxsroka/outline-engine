@@ -45,7 +45,7 @@ namespace SHADERGEAR.OutlineEngine.Tests
         public void OcclusionLayersCantCollideWithLayers()
         {
             var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
-            outlineEngine.Occlusion = RenderingOcclusion.RenderNotOccluded;
+            outlineEngine.Occlusion = OutlineOcclusion.OutlineNotOccluded;
             outlineEngine.Layers = 0b1001;
             outlineEngine.OcclusionLayers = 0b1011;
             outlineEngine.Create();
