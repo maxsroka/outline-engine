@@ -32,6 +32,7 @@ namespace SHADERGEAR.OutlineEngine.Editor
         {
             var engine = target as OutlineEngine;
 
+            EditorGUILayout.LabelField("Style", EditorStyles.boldLabel);
             DrawField("width");
             DrawProperty("Color");
             DrawProperty("Softness");

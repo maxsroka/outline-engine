@@ -37,7 +37,7 @@ namespace SHADERGEAR.OutlineEngine
         public RenderingLayerMask Layers { get; set; } = RenderingLayerMask.defaultRenderingLayerMask;
 
         [field: SerializeField]
-        public RenderingEvent Event { get; set; } = RenderingEvent.RenderBeforePostProcessing;
+        public OutlineEvent Event { get; set; } = OutlineEvent.OutlineBeforePostProcessing;
         
         [field: SerializeField]
         public OutlineOcclusion Occlusion { get; set; } = OutlineOcclusion.OutlineEverything;
@@ -53,13 +53,13 @@ namespace SHADERGEAR.OutlineEngine
         JumpPass jumpPass;
         OutlinePass outlinePass;
 
-        static RenderPassEvent GetRenderPassEvent(RenderingEvent renderingEvent)
+        static RenderPassEvent GetRenderPassEvent(OutlineEvent outlineEvent)
         {
-            return renderingEvent switch
+            return outlineEvent switch
             {
-                RenderingEvent.RenderBeforePostProcessing => RenderPassEvent.AfterRenderingTransparents,
-                RenderingEvent.RenderAfterPostProcessing => RenderPassEvent.AfterRenderingPostProcessing,
-                _ => throw new ArgumentOutOfRangeException(nameof(renderingEvent))
+                OutlineEvent.OutlineBeforePostProcessing => RenderPassEvent.AfterRenderingTransparents,
+                OutlineEvent.OutlineAfterPostProcessing => RenderPassEvent.AfterRenderingPostProcessing,
+                _ => throw new ArgumentOutOfRangeException(nameof(outlineEvent))
             };
         }
 
