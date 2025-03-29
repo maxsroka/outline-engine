@@ -33,7 +33,7 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/MaskPass"
         
         Pass 
         {
-            Name "RenderEverything"
+            Name "OutlineEverything"
             ZTest Always
             
             Stencil
@@ -51,7 +51,7 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/MaskPass"
         
         Pass 
         { 
-            Name "RenderNotOccluded"
+            Name "OutlineNotOccluded"
             ZTest Always
             
             Stencil
@@ -69,7 +69,7 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/MaskPass"
         
         Pass 
         { 
-            Name "RenderOccluded"
+            Name "OutlineOccluded"
             ZTest Always
 
             Stencil

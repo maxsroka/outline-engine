@@ -73,7 +73,7 @@ MonoBehaviour:
     serializedVersion: 0
     m_Bits: 1
   <Event>k__BackingField: 0
-  <Occlusion>k__BackingField: 0
+  <Occlusion>k__BackingField: 2
   <OcclusionLayers>k__BackingField:
     serializedVersion: 0
     m_Bits: 4294967294

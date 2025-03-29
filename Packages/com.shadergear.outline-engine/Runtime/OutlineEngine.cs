@@ -82,7 +82,7 @@ namespace SHADERGEAR.OutlineEngine
             
             maskPass = new(renderPassEvent, Layers, Occlusion);
             jumpPass = new(renderPassEvent, Width);
-            outlinePass = new(renderPassEvent, Width, Color, Occlusion, Softness);
+            outlinePass = new(renderPassEvent, Width, Color, Softness);
         }
 
         public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)
