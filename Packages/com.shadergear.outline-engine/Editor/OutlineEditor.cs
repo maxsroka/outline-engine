@@ -6,6 +6,9 @@ namespace SHADERGEAR.OutlineEngine.Editor
     [CustomEditor(typeof(OutlineEngine))]
     public class OutlineEditor : UnityEditor.Editor
     {
+        bool occlusionFoldout;
+        bool textureFoldout;
+        
         static string GetBackingField(string propertyName) => $"<{propertyName}>k__BackingField";
 
         SerializedProperty GetField(string fieldName)
@@ -35,14 +38,36 @@ namespace SHADERGEAR.OutlineEngine.Editor
             EditorGUILayout.Separator();
             DrawField("width");
             DrawProperty("Color");
-            DrawProperty("Softness");
             DrawProperty("Layers");
+            DrawProperty("Softness");
             DrawProperty("Event");
-            DrawProperty("Occlusion");
 
-            if (engine.UsesOcclusionPass)
+            occlusionFoldout = EditorGUILayout.Foldout(occlusionFoldout, "Occlusion");
+            if (occlusionFoldout)
             {
+                DrawProperty("Occlusion");
+
+                EditorGUI.BeginDisabledGroup(!engine.UsesOcclusionPass);
+
                 DrawProperty("OcclusionLayers");
+
+                EditorGUI.EndDisabledGroup();
+            }
+            
+            textureFoldout = EditorGUILayout.Foldout(textureFoldout, "Texture");
+            if (textureFoldout)
+            {
+                DrawProperty("TextureSource");
+                
+                EditorGUI.BeginDisabledGroup(engine.TextureSource == null);
+                
+                DrawProperty("TextureScale");
+                DrawProperty("TextureOffset");
+                DrawProperty("TextureRotation");
+                DrawProperty("TextureAnimationSpeed");
+                DrawProperty("TextureAnimationDirection");
+                
+                EditorGUI.EndDisabledGroup();
             }
         }
     }

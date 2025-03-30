@@ -66,17 +66,23 @@ MonoBehaviour:
   m_Name: My Outline
   m_EditorClassIdentifier: 
   m_Active: 1
-  width: 5
+  width: 156
   <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
   <Softness>k__BackingField: 0
   <Layers>k__BackingField:
     serializedVersion: 0
     m_Bits: 1
   <Event>k__BackingField: 0
-  <Occlusion>k__BackingField: 2
+  <Occlusion>k__BackingField: 0
   <OcclusionLayers>k__BackingField:
     serializedVersion: 0
     m_Bits: 4294967294
+  <TextureSource>k__BackingField: {fileID: 0}
+  <TextureScale>k__BackingField: {x: 1, y: 1}
+  <TextureOffset>k__BackingField: {x: 1, y: 0}
+  <TextureRotation>k__BackingField: 1
+  <TextureAnimationSpeed>k__BackingField: 1
+  <TextureAnimationDirection>k__BackingField: 25
 --- !u!114 &7833122117494664109
 MonoBehaviour:
   m_ObjectHideFlags: 0

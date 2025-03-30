@@ -10,7 +10,9 @@ namespace SHADERGEAR.OutlineEngine
     {
         Material material;
         
-        public OutlinePass(RenderPassEvent renderPassEvent, int width, Color color, float softness)
+        public OutlinePass(RenderPassEvent renderPassEvent, int width, Color color, float softness, 
+            Texture2D textureSource, Vector2 textureScale, Vector2 textureOffset, float textureRotation, 
+            float textureAnimationSpeed, float textureAnimationDirection)
         {
             this.renderPassEvent = renderPassEvent;
 
@@ -21,6 +23,17 @@ namespace SHADERGEAR.OutlineEngine
 
             softness = width > 1 ? softness : 0;
             material.SetFloat("_Softness", softness);
+
+            if (textureSource != null)
+            {
+                material.SetKeyword(new LocalKeyword(shader, "USE_TEXTURE"), true);
+                material.SetTexture("_TextureSource", textureSource);
+                material.SetTextureScale("_TextureSource", textureScale);
+                material.SetTextureOffset("_TextureSource", textureOffset);
+                material.SetFloat("_TextureRotation", textureRotation);
+                material.SetFloat("_TextureAnimationSpeed", textureAnimationSpeed);
+                material.SetFloat("_TextureAnimationDirection", textureAnimationDirection);
+            }
         }
 
         public void Dispose()

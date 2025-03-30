@@ -45,6 +45,24 @@ namespace SHADERGEAR.OutlineEngine
         [field: SerializeField]
         public RenderingLayerMask OcclusionLayers { get; set; } = ~0;
 
+        [field: SerializeField]
+        public Texture2D TextureSource { get; set; } = null;
+
+        [field: SerializeField]
+        public Vector2 TextureScale { get; set; } = Vector2.one;
+
+        [field: SerializeField]
+        public Vector2 TextureOffset { get; set; } = Vector2.zero;
+
+        [field: SerializeField]
+        public float TextureRotation { get; set; } = 0f;
+
+        [field: SerializeField]
+        public float TextureAnimationSpeed { get; set; } = 0f;
+
+        [field: SerializeField]
+        public float TextureAnimationDirection { get; set; } = 0f;
+
         internal bool UsesOcclusionPass => Occlusion == OutlineOcclusion.OutlineNotOccluded || Occlusion == OutlineOcclusion.OutlineOccluded;
 
         ClearPass clearPass;
@@ -82,7 +100,8 @@ namespace SHADERGEAR.OutlineEngine
             
             maskPass = new(renderPassEvent, Layers, Occlusion);
             jumpPass = new(renderPassEvent, Width);
-            outlinePass = new(renderPassEvent, Width, Color, Softness);
+            outlinePass = new(renderPassEvent, Width, Color, Softness, TextureSource, TextureScale, 
+                TextureOffset, TextureRotation, TextureAnimationSpeed, TextureAnimationDirection);
         }
 
         public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)
