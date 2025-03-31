@@ -1,73 +1,129 @@
 using UnityEngine;
 using UnityEditor;
+using System;
 
 namespace SHADERGEAR.OutlineEngine.Editor
 {
     [CustomEditor(typeof(OutlineEngine))]
     public class OutlineEditor : UnityEditor.Editor
     {
-        bool occlusionFoldout;
-        bool textureFoldout;
+        int tab;
         
         static string GetBackingField(string propertyName) => $"<{propertyName}>k__BackingField";
 
-        SerializedProperty GetField(string fieldName)
+        void DrawProperty(string parentPropertyName, string childPropertyName, GUIContent content = null)
         {
-            return serializedObject.FindProperty(fieldName);
+            var parent = serializedObject.FindProperty(GetBackingField(parentPropertyName)); 
+            var child = parent.FindPropertyRelative(GetBackingField(childPropertyName)); 
+
+            EditorGUILayout.PropertyField(child, content);
         }
 
-        SerializedProperty GetProperty(string propertyName)
+        void DrawField(string parentPropertyName, string childFieldName, GUIContent content = null)
         {
-            return GetField(GetBackingField(propertyName));
-        }
+            var parent = serializedObject.FindProperty(GetBackingField(parentPropertyName)); 
+            var child = parent.FindPropertyRelative(childFieldName.ToLower()); 
 
-        void DrawField(string fieldName)
-        {
-            EditorGUILayout.PropertyField(GetField(fieldName));
-        }
-
-        void DrawProperty(string propertyName)
-        {
-            EditorGUILayout.PropertyField(GetProperty(propertyName));
+            EditorGUILayout.PropertyField(child, content);
         }
 
         public override void OnInspectorGUI()
         {
+            tab = GUILayout.Toolbar(tab, new string[] { "Rendering", "Outline", "Overlay" });
+            EditorGUILayout.Separator();
+
+            switch(tab)
+            {
+                case 0:
+                    DrawRenderingTab();
+                    break;
+                
+                case 1:
+                    DrawOutlineTab();
+                    break;
+
+                case 2:
+                    DrawOverlayTab();
+                    break;
+
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(tab));
+            }
+        }
+
+        void DrawRenderingTab()
+        {
             var engine = target as OutlineEngine;
 
-            EditorGUILayout.Separator();
-            DrawField("width");
-            DrawProperty("Color");
-            DrawProperty("Layers");
-            DrawProperty("Softness");
-            DrawProperty("Event");
+            DrawProperty(nameof(engine.Rendering), nameof(engine.Rendering.Targets));
+            DrawProperty(nameof(engine.Rendering), nameof(engine.Rendering.Event));
+            DrawProperty(nameof(engine.Rendering), nameof(engine.Rendering.Occlusion));
+            DrawProperty(nameof(engine.Rendering), nameof(engine.Rendering.Occluders));
+        }
 
-            occlusionFoldout = EditorGUILayout.Foldout(occlusionFoldout, "Occlusion");
-            if (occlusionFoldout)
+        void DrawOutlineTab()
+        {
+            var engine = target as OutlineEngine;
+            var style = engine.Outline.Style;
+
+            DrawProperty(nameof(engine.Outline), nameof(engine.Outline.Style));
+
+            switch(style)
             {
-                DrawProperty("Occlusion");
+                case OutlineStyle.None:
+                    break;
 
-                EditorGUI.BeginDisabledGroup(!engine.UsesOcclusionPass);
+                case OutlineStyle.Color:
+                    DrawField(nameof(engine.Outline), nameof(engine.Outline.Width));
+                    DrawProperty(nameof(engine.Outline), nameof(engine.Outline.Color));
+                    DrawProperty(nameof(engine.Outline), nameof(engine.Outline.Softness));
+                    break;
 
-                DrawProperty("OcclusionLayers");
+                case OutlineStyle.Texture:
+                    DrawField(nameof(engine.Outline), nameof(engine.Outline.Width));
+                    DrawProperty(nameof(engine.Outline), nameof(engine.Outline.Color));
+                    DrawProperty(nameof(engine.Outline), nameof(engine.Outline.Softness));
 
-                EditorGUI.EndDisabledGroup();
+                    EditorGUILayout.LabelField("Texture", EditorStyles.boldLabel);
+                    DrawProperty(nameof(engine.Outline), nameof(engine.Outline.TextureSource), new("Source"));
+                    DrawProperty(nameof(engine.Outline), nameof(engine.Outline.TextureScale), new("Scale"));
+                    DrawProperty(nameof(engine.Outline), nameof(engine.Outline.TextureOffset), new("Offset"));
+                    DrawProperty(nameof(engine.Outline), nameof(engine.Outline.TextureRotation), new("Rotation"));
+                    EditorGUILayout.LabelField("Animation", EditorStyles.boldLabel);
+                    DrawProperty(nameof(engine.Outline), nameof(engine.Outline.TextureAnimationSpeed), new("Speed"));
+                    DrawProperty(nameof(engine.Outline), nameof(engine.Outline.TextureAnimationDirection), new("Direction"));
+                    break;
             }
-            
-            textureFoldout = EditorGUILayout.Foldout(textureFoldout, "Texture");
-            if (textureFoldout)
+        }
+
+        void DrawOverlayTab()
+        {
+            var engine = target as OutlineEngine;
+            var style = engine.Overlay.Style;
+
+            DrawProperty(nameof(engine.Overlay), nameof(engine.Overlay.Style));
+
+            switch(style)
             {
-                DrawProperty("TextureSource");
-                
-                EditorGUI.BeginDisabledGroup(engine.TextureSource == null);
-                
-                DrawProperty("TextureScale");
-                DrawProperty("TextureOffset");
-                DrawProperty("TextureRotation");
-                DrawProperty("TextureAnimationSpeed");
-                DrawProperty("TextureAnimationDirection");
-                
-                EditorGUI.EndDisabledGroup();
+                case OverlayStyle.None:
+                    break;
+
+                case OverlayStyle.Color:
+                    DrawProperty(nameof(engine.Overlay), nameof(engine.Overlay.Color));
+                    break;
+
+                case OverlayStyle.Texture:
+                    DrawProperty(nameof(engine.Overlay), nameof(engine.Overlay.Color));
+
+                    EditorGUILayout.LabelField("Texture", EditorStyles.boldLabel);
+                    DrawProperty(nameof(engine.Overlay), nameof(engine.Overlay.TextureSource), new("Source"));
+                    DrawProperty(nameof(engine.Overlay), nameof(engine.Overlay.TextureScale), new("Scale"));
+                    DrawProperty(nameof(engine.Overlay), nameof(engine.Overlay.TextureOffset), new("Offset"));
+                    DrawProperty(nameof(engine.Overlay), nameof(engine.Overlay.TextureRotation), new("Rotation"));
+                    EditorGUILayout.LabelField("Animation", EditorStyles.boldLabel);
+                    DrawProperty(nameof(engine.Overlay), nameof(engine.Overlay.TextureAnimationSpeed), new("Speed"));
+                    DrawProperty(nameof(engine.Overlay), nameof(engine.Overlay.TextureAnimationDirection), new("Direction"));
+                    break;
             }
         }
     }

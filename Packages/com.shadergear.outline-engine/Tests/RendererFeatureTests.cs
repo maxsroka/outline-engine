@@ -36,21 +36,21 @@ namespace SHADERGEAR.OutlineEngine.Tests
         public void CannotSetWidthBelow1()
         {
             var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
-            outlineEngine.Width = 0;
+            outlineEngine.Outline.Width = 0;
 
-            Assert.AreEqual(1, outlineEngine.Width);
+            Assert.AreEqual(1, outlineEngine.Outline.Width);
         }
 
         [Test]
-        public void OcclusionLayersCantCollideWithLayers()
+        public void OccludersCantCollideWithTargets()
         {
             var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
-            outlineEngine.Occlusion = OutlineOcclusion.OutlineNotOccluded;
-            outlineEngine.Layers = 0b1001;
-            outlineEngine.OcclusionLayers = 0b1011;
+            outlineEngine.Rendering.Occlusion = RenderingOcclusion.RenderNotOccluded;
+            outlineEngine.Rendering.Targets = 0b1001;
+            outlineEngine.Rendering.Occluders = 0b1011;
             outlineEngine.Create();
 
-            Assert.AreEqual(0b0010, outlineEngine.OcclusionLayers.value);
+            Assert.AreEqual(0b0010, outlineEngine.Rendering.Occluders.value);
         }
     }
 }

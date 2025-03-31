@@ -9,13 +9,13 @@ namespace SHADERGEAR.OutlineEngine.Tests
         [Test]
         public void CreatingDoesNotThrow()
         {
-            new MaskPass(RenderPassEvent.BeforeRenderingPostProcessing, 1 << LayerMask.NameToLayer("Default"), OutlineOcclusion.OutlineEverything);
+            new MaskPass(RenderPassEvent.BeforeRenderingPostProcessing, 1 << LayerMask.NameToLayer("Default"), RenderingOcclusion.RenderEverything);
         }
 
         [Test]
         public void DisposingDoesNotThrow()
         {
-            var maskPass = new MaskPass(RenderPassEvent.BeforeRenderingPostProcessing, 1 << LayerMask.NameToLayer("Default"), OutlineOcclusion.OutlineEverything);
+            var maskPass = new MaskPass(RenderPassEvent.BeforeRenderingPostProcessing, 1 << LayerMask.NameToLayer("Default"), RenderingOcclusion.RenderEverything);
             maskPass.Dispose();
         }
 

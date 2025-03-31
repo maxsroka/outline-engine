@@ -66,23 +66,35 @@ MonoBehaviour:
   m_Name: My Outline
   m_EditorClassIdentifier: 
   m_Active: 1
-  width: 156
-  <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
-  <Softness>k__BackingField: 0
-  <Layers>k__BackingField:
-    serializedVersion: 0
-    m_Bits: 1
-  <Event>k__BackingField: 0
-  <Occlusion>k__BackingField: 0
-  <OcclusionLayers>k__BackingField:
-    serializedVersion: 0
-    m_Bits: 4294967294
-  <TextureSource>k__BackingField: {fileID: 0}
-  <TextureScale>k__BackingField: {x: 1, y: 1}
-  <TextureOffset>k__BackingField: {x: 1, y: 0}
-  <TextureRotation>k__BackingField: 1
-  <TextureAnimationSpeed>k__BackingField: 1
-  <TextureAnimationDirection>k__BackingField: 25
+  <Rendering>k__BackingField:
+    <Targets>k__BackingField:
+      serializedVersion: 0
+      m_Bits: 1
+    <Event>k__BackingField: 0
+    <Occlusion>k__BackingField: 2
+    <Occluders>k__BackingField:
+      serializedVersion: 0
+      m_Bits: 4294967294
+  <Outline>k__BackingField:
+    <Style>k__BackingField: 1
+    width: 1
+    <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+    <Softness>k__BackingField: 0
+    <TextureSource>k__BackingField: {fileID: 2800000, guid: 1f34679adae863445b394c02c5355b47, type: 3}
+    <TextureScale>k__BackingField: {x: 16, y: 16}
+    <TextureOffset>k__BackingField: {x: 5.45, y: 4}
+    <TextureRotation>k__BackingField: 33
+    <TextureAnimationSpeed>k__BackingField: 5
+    <TextureAnimationDirection>k__BackingField: 255
+  <Overlay>k__BackingField:
+    <Style>k__BackingField: 1
+    <Color>k__BackingField: {r: 1, g: 0, b: 0, a: 0.4627451}
+    <TextureSource>k__BackingField: {fileID: 2800000, guid: 1f34679adae863445b394c02c5355b47, type: 3}
+    <TextureScale>k__BackingField: {x: 1, y: 1}
+    <TextureOffset>k__BackingField: {x: 0, y: 0}
+    <TextureRotation>k__BackingField: 0
+    <TextureAnimationSpeed>k__BackingField: 0
+    <TextureAnimationDirection>k__BackingField: 0
 --- !u!114 &7833122117494664109
 MonoBehaviour:
   m_ObjectHideFlags: 0

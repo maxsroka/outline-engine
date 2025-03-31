@@ -10,29 +10,27 @@ namespace SHADERGEAR.OutlineEngine
     {
         Material material;
         
-        public OutlinePass(RenderPassEvent renderPassEvent, int width, Color color, float softness, 
-            Texture2D textureSource, Vector2 textureScale, Vector2 textureOffset, float textureRotation, 
-            float textureAnimationSpeed, float textureAnimationDirection)
+        public OutlinePass(RenderPassEvent renderPassEvent, OutlineSettings outline)
         {
             this.renderPassEvent = renderPassEvent;
 
             var shader = Resources.Load<Shader>("OutlineEngine/OutlinePass");
             material = CoreUtils.CreateEngineMaterial(shader);
-            material.SetInteger("_Width", width);
-            material.SetColor("_Color", color);
+            material.SetInteger("_Width", outline.Width);
+            material.SetColor("_Color", outline.Color);
 
-            softness = width > 1 ? softness : 0;
+            var softness = outline.Width > 1 ? outline.Softness : 0;
             material.SetFloat("_Softness", softness);
 
-            if (textureSource != null)
+            if (outline.Style == OutlineStyle.Texture && outline.TextureSource != null)
             {
                 material.SetKeyword(new LocalKeyword(shader, "USE_TEXTURE"), true);
-                material.SetTexture("_TextureSource", textureSource);
-                material.SetTextureScale("_TextureSource", textureScale);
-                material.SetTextureOffset("_TextureSource", textureOffset);
-                material.SetFloat("_TextureRotation", textureRotation);
-                material.SetFloat("_TextureAnimationSpeed", textureAnimationSpeed);
-                material.SetFloat("_TextureAnimationDirection", textureAnimationDirection);
+                material.SetTexture("_TextureSource", outline.TextureSource);
+                material.SetTextureScale("_TextureSource", outline.TextureScale);
+                material.SetTextureOffset("_TextureSource", outline.TextureOffset);
+                material.SetFloat("_TextureRotation", outline.TextureRotation);
+                material.SetFloat("_TextureAnimationSpeed", outline.TextureAnimationSpeed);
+                material.SetFloat("_TextureAnimationDirection", outline.TextureAnimationDirection);
             }
         }
 

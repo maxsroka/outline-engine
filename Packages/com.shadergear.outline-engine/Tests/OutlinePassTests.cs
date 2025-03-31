@@ -9,13 +9,13 @@ namespace SHADERGEAR.OutlineEngine.Tests
         [Test]
         public void CreatingDoesNotThrow()
         {
-            new OutlinePass(RenderPassEvent.BeforeRenderingPostProcessing, 8, Color.white, 0.5f, null, Vector2.one, Vector2.zero, 0f, 0f, 0f);
+            new OutlinePass(RenderPassEvent.BeforeRenderingPostProcessing, new OutlineSettings());
         }
 
         [Test]
         public void DisposingDoesNotThrow()
         {
-            var outlinePass = new OutlinePass(RenderPassEvent.BeforeRenderingPostProcessing, 8, Color.white, 0.5f, null, Vector2.one, Vector2.zero, 0f, 0f, 0f);
+            var outlinePass = new OutlinePass(RenderPassEvent.BeforeRenderingPostProcessing, new OutlineSettings());
             outlinePass.Dispose();
         }
 

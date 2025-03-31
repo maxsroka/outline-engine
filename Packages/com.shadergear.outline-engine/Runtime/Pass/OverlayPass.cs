@@ -6,17 +6,28 @@ using System;
 
 namespace SHADERGEAR.OutlineEngine
 {
-    internal class FillPass : ScriptableRenderPass, IDisposable
+    internal class OverlayPass : ScriptableRenderPass, IDisposable
     {
         Material material;
         
-        public FillPass(RenderPassEvent renderPassEvent, Color color)
+        public OverlayPass(RenderPassEvent renderPassEvent, OverlaySettings overlay)
         {
             this.renderPassEvent = renderPassEvent;
 
-            var shader = Resources.Load<Shader>("OutlineEngine/FillPass");
+            var shader = Resources.Load<Shader>("OutlineEngine/OverlayPass");
             material = CoreUtils.CreateEngineMaterial(shader);
-            material.SetColor("_Color", color);
+            material.SetColor("_Color", overlay.Color);
+
+            if (overlay.Style == OverlayStyle.Texture && overlay.TextureSource != null)
+            {
+                material.SetKeyword(new LocalKeyword(shader, "USE_TEXTURE"), true);
+                material.SetTexture("_TextureSource", overlay.TextureSource);
+                material.SetTextureScale("_TextureSource", overlay.TextureScale);
+                material.SetTextureOffset("_TextureSource", overlay.TextureOffset);
+                material.SetFloat("_TextureRotation", overlay.TextureRotation);
+                material.SetFloat("_TextureAnimationSpeed", overlay.TextureAnimationSpeed);
+                material.SetFloat("_TextureAnimationDirection", overlay.TextureAnimationDirection);
+            }
         }
 
         public void Dispose()
@@ -31,7 +42,7 @@ namespace SHADERGEAR.OutlineEngine
 
         public override void RecordRenderGraph(RenderGraph renderGraph, ContextContainer frameData)
         {
-            using (var builder = renderGraph.AddRasterRenderPass<PassData>("Fill (Outline Engine)", out var passData))
+            using (var builder = renderGraph.AddRasterRenderPass<PassData>("Overlay (Outline Engine)", out var passData))
             {
                 // get destination texture
                 var resourceData = frameData.Get<UniversalResourceData>();

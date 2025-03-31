@@ -47,7 +47,7 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/OutlinePass"
             CBUFFER_END
 
             #if USE_TEXTURE
-            #include "OutlineTexture.hlsl"
+            #include "TextureSource.hlsl"
             #endif
         
             half4 frag(Varyings IN) : SV_Target

@@ -13,9 +13,9 @@ namespace SHADERGEAR.OutlineEngine
     {
         Material material;
         RenderingLayerMask renderingLayerMask;
-        OutlineOcclusion occlusion;
+        RenderingOcclusion occlusion;
 
-        public MaskPass(RenderPassEvent renderPassEvent, RenderingLayerMask renderingLayerMask, OutlineOcclusion occlusion)
+        public MaskPass(RenderPassEvent renderPassEvent, RenderingLayerMask renderingLayerMask, RenderingOcclusion occlusion)
         {
             this.renderPassEvent = renderPassEvent;
             this.renderingLayerMask = renderingLayerMask;
