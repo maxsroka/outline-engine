@@ -70,6 +70,7 @@ namespace SHADERGEAR.OutlineEngine
         MaskPass maskPass;
         JumpPass jumpPass;
         OutlinePass outlinePass;
+        FillPass fillPass;
 
         static RenderPassEvent GetRenderPassEvent(OutlineEvent outlineEvent)
         {
@@ -102,6 +103,8 @@ namespace SHADERGEAR.OutlineEngine
             jumpPass = new(renderPassEvent, Width);
             outlinePass = new(renderPassEvent, Width, Color, Softness, TextureSource, TextureScale, 
                 TextureOffset, TextureRotation, TextureAnimationSpeed, TextureAnimationDirection);
+
+            fillPass = new(renderPassEvent, Color);
         }
 
         public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)
@@ -118,6 +121,7 @@ namespace SHADERGEAR.OutlineEngine
             renderer.EnqueuePass(maskPass);
             renderer.EnqueuePass(jumpPass);
             renderer.EnqueuePass(outlinePass);
+            renderer.EnqueuePass(fillPass);
         }
 
         protected override void Dispose(bool disposing)
@@ -130,6 +134,7 @@ namespace SHADERGEAR.OutlineEngine
             maskPass.Dispose();
             jumpPass.Dispose();
             outlinePass.Dispose();
+            fillPass.Dispose();
         }
     }
 }
