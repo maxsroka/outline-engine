@@ -3,6 +3,7 @@ using UnityEngine.Rendering.Universal;
 using System.Runtime.CompilerServices;
 
 [assembly: InternalsVisibleTo("SHADERGEAR.OutlineEngine.Tests")]
+[assembly: InternalsVisibleTo("SHADERGEAR.OutlineEngine.Editor")]
 
 namespace SHADERGEAR.OutlineEngine
 {
@@ -16,6 +17,11 @@ namespace SHADERGEAR.OutlineEngine
         
         [field: SerializeField]
         public OverlaySettings Overlay { get; set; } = new();
+
+#if UNITY_EDITOR
+        [field: SerializeField]
+        internal int Tab { get; set; } = 0;
+#endif
 
         ClearPass clearPass;
         OcclusionPass occlusionPass;
