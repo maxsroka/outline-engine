@@ -7,6 +7,8 @@ namespace SHADERGEAR.OutlineEngine.Editor
     [CustomEditor(typeof(OutlineEngine))]
     public class OutlineEditor : UnityEditor.Editor
     {
+        [SerializeField] Texture2D outlineIcon, overlayIcon;
+
         int tab;
         
         static string GetBackingField(string propertyName) => $"<{propertyName}>k__BackingField";
@@ -21,8 +23,7 @@ namespace SHADERGEAR.OutlineEngine.Editor
 
         public override void OnInspectorGUI()
         {
-            tab = GUILayout.Toolbar(tab, new string[] { "Rendering", "Outline", "Overlay" });
-            EditorGUILayout.Separator();
+            DrawToolbar();
 
             switch(tab)
             {
@@ -41,6 +42,20 @@ namespace SHADERGEAR.OutlineEngine.Editor
                 default:
                     throw new ArgumentOutOfRangeException(nameof(tab));
             }
+        }
+
+        void DrawToolbar()
+        {
+            var renderingIcon = EditorGUIUtility.IconContent("d_SceneViewCamera").image;
+            var tabs = new GUIContent[]
+            {
+                new GUIContent("Rendering", renderingIcon),
+                new GUIContent("Outline", outlineIcon),
+                new GUIContent("Overlay", overlayIcon)
+            };
+
+            tab = GUILayout.Toolbar(tab, tabs);
+            EditorGUILayout.Separator();
         }
 
         void DrawRenderingTab()
