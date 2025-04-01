@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using System.Runtime.CompilerServices;
-using System;
 
 [assembly: InternalsVisibleTo("SHADERGEAR.OutlineEngine.Tests")]
 
@@ -18,16 +17,16 @@ namespace SHADERGEAR.OutlineEngine
         [field: SerializeField]
         public OverlaySettings Overlay { get; set; } = new();
 
-        bool UsesOcclusionPass => Rendering.Occlusion == RenderingOcclusion.RenderNotOccluded || Rendering.Occlusion == RenderingOcclusion.RenderOccluded;
-        bool UsesOutlinePass => Outline.Style != OutlineStyle.None;
-        bool UsesOverlayPass => Overlay.Style != OverlayStyle.None;
-
         ClearPass clearPass;
         OcclusionPass occlusionPass;
         MaskPass maskPass;
         JumpPass jumpPass;
         OutlinePass outlinePass;
         OverlayPass overlayPass;
+
+        bool UsesOcclusionPass => Rendering.Occlusion != RenderingOcclusion.RenderEverything;
+        bool UsesOutlinePass => Outline.Style != OutlineStyle.None;
+        bool UsesOverlayPass => Overlay.Style != OverlayStyle.None;
 
         static bool UsesCameraType(CameraType cameraType)
         {
@@ -36,9 +35,11 @@ namespace SHADERGEAR.OutlineEngine
 
         public override void Create()
         {
+            Rendering.Validate();
+            Outline.Validate();
+            Overlay.Validate();
+            
             if (!UsesOutlinePass && !UsesOverlayPass) return;
-
-            Outline.ValidateWidth();
 
             var renderPassEvent = Rendering.GetRenderPassEvent();
 
@@ -46,7 +47,6 @@ namespace SHADERGEAR.OutlineEngine
 
             if (UsesOcclusionPass)
             {
-                Rendering.ValidateOccluders();
                 occlusionPass = new(renderPassEvent, Rendering.Occluders);
             }
             

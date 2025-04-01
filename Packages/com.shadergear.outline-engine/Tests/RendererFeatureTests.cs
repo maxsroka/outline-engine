@@ -33,17 +33,17 @@ namespace SHADERGEAR.OutlineEngine.Tests
         }
 
         [Test]
-        public void ValidateWidth()
+        public void ValidatesWidth()
         {
             var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
             outlineEngine.Outline.Width = 0;
-            outlineEngine.Outline.ValidateWidth();
+            outlineEngine.Create();
 
             Assert.AreEqual(1, outlineEngine.Outline.Width);
         }
 
         [Test]
-        public void OccludersCantCollideWithTargets()
+        public void ValidatesOccluders()
         {
             var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
             outlineEngine.Rendering.Occlusion = RenderingOcclusion.RenderNotOccluded;

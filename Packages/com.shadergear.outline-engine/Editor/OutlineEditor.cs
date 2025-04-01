@@ -47,7 +47,7 @@ namespace SHADERGEAR.OutlineEngine.Editor
         void DrawToolbar()
         {
             var renderingIcon = EditorGUIUtility.IconContent("d_SceneViewCamera").image;
-            
+
             var tabs = new GUIContent[]
             {
                 new GUIContent("Rendering", renderingIcon),
@@ -64,9 +64,14 @@ namespace SHADERGEAR.OutlineEngine.Editor
             var engine = target as OutlineEngine;
 
             DrawProperty(nameof(engine.Rendering), nameof(engine.Rendering.Targets));
-            DrawProperty(nameof(engine.Rendering), nameof(engine.Rendering.Event));
+
             DrawProperty(nameof(engine.Rendering), nameof(engine.Rendering.Occlusion));
-            DrawProperty(nameof(engine.Rendering), nameof(engine.Rendering.Occluders));
+            if (engine.Rendering.Occlusion != RenderingOcclusion.RenderEverything)
+            {
+                DrawProperty(nameof(engine.Rendering), nameof(engine.Rendering.Occluders));
+            }
+            
+            DrawProperty(nameof(engine.Rendering), nameof(engine.Rendering.Event));
         }
 
         void DrawOutlineTab()

@@ -30,5 +30,10 @@ namespace SHADERGEAR.OutlineEngine
 
         [field: SerializeField]
         public float TextureAnimationDirection { get; set; } = 0f;
+
+        public void Validate()
+        {
+            
+        }
     }
 }

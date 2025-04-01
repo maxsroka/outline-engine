@@ -29,7 +29,12 @@ namespace SHADERGEAR.OutlineEngine
             };
         }
 
-        public void ValidateOccluders()
+        public void Validate()
+        {
+            ValidateOccluders();
+        }
+
+        void ValidateOccluders()
         {
             Occluders &= ~Targets;
             Occluders &= RenderingLayerMask.GetDefinedRenderingLayersCombinedMaskValue();

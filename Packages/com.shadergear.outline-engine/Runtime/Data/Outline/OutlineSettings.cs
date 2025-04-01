@@ -39,7 +39,12 @@ namespace SHADERGEAR.OutlineEngine
         [field: SerializeField]
         public float TextureAnimationDirection { get; set; } = 0f;
 
-        public void ValidateWidth()
+        public void Validate()
+        {
+            ValidateWidth();
+        }
+
+        void ValidateWidth()
         {
             Width = Mathf.Max(1, Width);
         }
