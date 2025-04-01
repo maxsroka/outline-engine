@@ -29,16 +29,6 @@ namespace SHADERGEAR.OutlineEngine
         OutlinePass outlinePass;
         OverlayPass overlayPass;
 
-        static RenderPassEvent GetRenderPassEvent(RenderingEvent renderingEvent)
-        {
-            return renderingEvent switch
-            {
-                RenderingEvent.RenderBeforePostProcessing => RenderPassEvent.AfterRenderingTransparents,
-                RenderingEvent.RenderAfterPostProcessing => RenderPassEvent.AfterRenderingPostProcessing,
-                _ => throw new ArgumentOutOfRangeException(nameof(renderingEvent))
-            };
-        }
-
         static bool UsesCameraType(CameraType cameraType)
         {
             return !cameraType.HasFlag(CameraType.Preview) && !cameraType.HasFlag(CameraType.Reflection);
@@ -48,13 +38,15 @@ namespace SHADERGEAR.OutlineEngine
         {
             if (!UsesOutlinePass && !UsesOverlayPass) return;
 
-            var renderPassEvent = GetRenderPassEvent(Rendering.Event);
+            Outline.ValidateWidth();
+
+            var renderPassEvent = Rendering.GetRenderPassEvent();
 
             clearPass = new(renderPassEvent);
 
             if (UsesOcclusionPass)
             {
-                Rendering.Occluders &= ~Rendering.Targets;
+                Rendering.ValidateOccluders();
                 occlusionPass = new(renderPassEvent, Rendering.Occluders);
             }
             

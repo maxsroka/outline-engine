@@ -33,10 +33,11 @@ namespace SHADERGEAR.OutlineEngine.Tests
         }
 
         [Test]
-        public void CannotSetWidthBelow1()
+        public void ValidateWidth()
         {
             var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
             outlineEngine.Outline.Width = 0;
+            outlineEngine.Outline.ValidateWidth();
 
             Assert.AreEqual(1, outlineEngine.Outline.Width);
         }

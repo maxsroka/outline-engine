@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using UnityEngine.Rendering.Universal;
 
 namespace SHADERGEAR.OutlineEngine
 {
@@ -17,5 +18,21 @@ namespace SHADERGEAR.OutlineEngine
 
         [field: SerializeField]
         public RenderingLayerMask Occluders { get; set; } = ~0;
+
+        public RenderPassEvent GetRenderPassEvent()
+        {
+            return Event switch
+            {
+                RenderingEvent.RenderBeforePostProcessing => RenderPassEvent.AfterRenderingTransparents,
+                RenderingEvent.RenderAfterPostProcessing => RenderPassEvent.AfterRenderingPostProcessing,
+                _ => throw new ArgumentOutOfRangeException(nameof(Event))
+            };
+        }
+
+        public void ValidateOccluders()
+        {
+            Occluders &= ~Targets;
+            Occluders &= RenderingLayerMask.GetDefinedRenderingLayersCombinedMaskValue();
+        }
     }
 }

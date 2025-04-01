@@ -9,21 +9,10 @@ namespace SHADERGEAR.OutlineEngine
         [field: SerializeField]
         public OutlineStyle Style { get; set; } = OutlineStyle.Color;
 
-        public int Width 
-        {
-            get
-            {
-                return width;
-            }   
-            set 
-            {
-                width = Mathf.Max(1, value);
-            } 
-        }
+        [field: SerializeField]
+        [field: Min(1)]
+        public int Width { get; set; } 
         
-        [SerializeField, Min(1)]
-        int width = 1;
-
         [field: SerializeField]
         [field: ColorUsage(showAlpha: true, hdr: true)]
         public Color Color { get; set; } = Color.white;
@@ -49,5 +38,10 @@ namespace SHADERGEAR.OutlineEngine
 
         [field: SerializeField]
         public float TextureAnimationDirection { get; set; } = 0f;
+
+        public void ValidateWidth()
+        {
+            Width = Mathf.Max(1, Width);
+        }
     }
 }

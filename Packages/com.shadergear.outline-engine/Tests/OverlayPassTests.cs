@@ -22,7 +22,7 @@ namespace SHADERGEAR.OutlineEngine.Tests
         [Test]
         public void ShaderExists()
         {
-            var shader = Resources.Load<Shader>("OutlineEngine/FillPass");
+            var shader = Resources.Load<Shader>("OutlineEngine/OverlayPass");
             Assert.NotNull(shader);
         }
     }
