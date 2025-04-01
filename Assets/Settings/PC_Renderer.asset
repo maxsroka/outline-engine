@@ -23,7 +23,7 @@ MonoBehaviour:
       serializedVersion: 0
       m_Bits: 510
   <Outline>k__BackingField:
-    <Style>k__BackingField: 1
+    <Style>k__BackingField: 0
     <Width>k__BackingField: 8
     <Color>k__BackingField: {r: 1, g: 0, b: 0, a: 1}
     <Softness>k__BackingField: 0.05
@@ -34,7 +34,7 @@ MonoBehaviour:
     <TextureAnimationSpeed>k__BackingField: 5
     <TextureAnimationDirection>k__BackingField: 180
   <Overlay>k__BackingField:
-    <Style>k__BackingField: 1
+    <Style>k__BackingField: 0
     <Color>k__BackingField: {r: 0.8584906, g: 0.23082057, b: 0.23082057, a: 0.12941177}
     <TextureSource>k__BackingField: {fileID: 2800000, guid: 1f34679adae863445b394c02c5355b47, type: 3}
     <TextureScale>k__BackingField: {x: 16, y: 16}
@@ -42,6 +42,7 @@ MonoBehaviour:
     <TextureRotation>k__BackingField: 33
     <TextureAnimationSpeed>k__BackingField: 3
     <TextureAnimationDirection>k__BackingField: 90
+  <Tab>k__BackingField: 1
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0

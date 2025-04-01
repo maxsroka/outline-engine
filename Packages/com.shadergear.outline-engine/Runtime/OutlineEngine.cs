@@ -99,25 +99,11 @@ namespace SHADERGEAR.OutlineEngine
 
         protected override void Dispose(bool disposing)
         {
-            if (!UsesOutlinePass && !UsesOverlayPass) return;
-
-            if (UsesOcclusionPass)
-            {
-                occlusionPass.Dispose();
-            }
-            
-            maskPass.Dispose();
-
-            if (UsesOutlinePass)
-            {
-                jumpPass.Dispose();
-                outlinePass.Dispose();
-            }
-
-            if (UsesOverlayPass)
-            {
-                overlayPass.Dispose();
-            }
+            occlusionPass?.Dispose();
+            maskPass?.Dispose();
+            jumpPass?.Dispose();
+            outlinePass?.Dispose();
+            overlayPass?.Dispose();
         }
     }
 }
