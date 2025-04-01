@@ -47,6 +47,7 @@ namespace SHADERGEAR.OutlineEngine.Editor
         void DrawToolbar()
         {
             var renderingIcon = EditorGUIUtility.IconContent("d_SceneViewCamera").image;
+            
             var tabs = new GUIContent[]
             {
                 new GUIContent("Rendering", renderingIcon),
