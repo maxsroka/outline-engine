@@ -47,12 +47,13 @@ namespace SHADERGEAR.OutlineEngine.Editor
         void DrawToolbar()
         {
             var renderingIcon = EditorGUIUtility.IconContent("d_SceneViewCamera").image;
+            var darkTheme = EditorGUIUtility.isProSkin;
 
             var tabs = new GUIContent[]
             {
-                new GUIContent("Rendering", renderingIcon),
-                new GUIContent("Outline", outlineIcon),
-                new GUIContent("Overlay", overlayIcon)
+                new GUIContent("Rendering", darkTheme ? renderingIcon : null),
+                new GUIContent("Outline", darkTheme ? outlineIcon : null),
+                new GUIContent("Overlay", darkTheme ? overlayIcon : null)
             };
 
             Engine.Tab = GUILayout.Toolbar(Engine.Tab, tabs);
