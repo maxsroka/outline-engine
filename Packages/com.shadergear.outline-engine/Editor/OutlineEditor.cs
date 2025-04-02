@@ -62,12 +62,16 @@ namespace SHADERGEAR.OutlineEngine.Editor
 
         void DrawRenderingTab()
         {
+            EditorGUILayout.LabelField("Rendering", EditorStyles.boldLabel);
+
             DrawProperty(nameof(Engine.Rendering), nameof(Engine.Rendering.Targets));
 
             DrawProperty(nameof(Engine.Rendering), nameof(Engine.Rendering.Occlusion));
             if (Engine.Rendering.Occlusion != RenderingOcclusion.RenderEverything)
             {
+                EditorGUI.indentLevel++;
                 DrawProperty(nameof(Engine.Rendering), nameof(Engine.Rendering.Occluders));
+                EditorGUI.indentLevel--;
             }
             
             DrawProperty(nameof(Engine.Rendering), nameof(Engine.Rendering.Event));
@@ -75,6 +79,8 @@ namespace SHADERGEAR.OutlineEngine.Editor
 
         void DrawOutlineTab()
         {
+            EditorGUILayout.LabelField("Outline", EditorStyles.boldLabel);
+
             DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.Style));
 
             switch(Engine.Outline.Style)
@@ -107,6 +113,8 @@ namespace SHADERGEAR.OutlineEngine.Editor
 
         void DrawOverlayTab()
         {
+            EditorGUILayout.LabelField("Overlay", EditorStyles.boldLabel);
+
             DrawProperty(nameof(Engine.Overlay), nameof(Engine.Overlay.Style));
 
             switch(Engine.Overlay.Style)
