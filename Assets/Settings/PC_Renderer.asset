@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-681867913060380985
+--- !u!114 &-4293985444128831670
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -18,31 +18,31 @@ MonoBehaviour:
       serializedVersion: 0
       m_Bits: 1
     <Event>k__BackingField: 0
-    <Occlusion>k__BackingField: 1
+    <Occlusion>k__BackingField: 0
     <Occluders>k__BackingField:
       serializedVersion: 0
       m_Bits: 510
   <Outline>k__BackingField:
-    <Style>k__BackingField: 2
-    <Width>k__BackingField: 8
-    <Color>k__BackingField: {r: 1, g: 0, b: 0, a: 1}
+    <Style>k__BackingField: 1
+    <Width>k__BackingField: 10
+    <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
     <Softness>k__BackingField: 0.05
-    <TextureSource>k__BackingField: {fileID: 2800000, guid: 1f34679adae863445b394c02c5355b47, type: 3}
-    <TextureScale>k__BackingField: {x: 16, y: 16}
-    <TextureOffset>k__BackingField: {x: 44.5, y: 6.16}
-    <TextureRotation>k__BackingField: 414.29
-    <TextureAnimationSpeed>k__BackingField: 5
-    <TextureAnimationDirection>k__BackingField: 180
+    <TextureSource>k__BackingField: {fileID: 0}
+    <TextureScale>k__BackingField: {x: 1, y: 1}
+    <TextureOffset>k__BackingField: {x: 0, y: 0}
+    <TextureRotation>k__BackingField: 0
+    <TextureAnimationSpeed>k__BackingField: 0
+    <TextureAnimationDirection>k__BackingField: 0
   <Overlay>k__BackingField:
-    <Style>k__BackingField: 2
-    <Color>k__BackingField: {r: 0.8584906, g: 0.23082057, b: 0.23082057, a: 0.12941177}
-    <TextureSource>k__BackingField: {fileID: 2800000, guid: 1f34679adae863445b394c02c5355b47, type: 3}
-    <TextureScale>k__BackingField: {x: 16, y: 16}
-    <TextureOffset>k__BackingField: {x: 234.61, y: 0}
-    <TextureRotation>k__BackingField: 33
-    <TextureAnimationSpeed>k__BackingField: 3
-    <TextureAnimationDirection>k__BackingField: 90
-  <Tab>k__BackingField: 0
+    <Style>k__BackingField: 0
+    <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+    <TextureSource>k__BackingField: {fileID: 0}
+    <TextureScale>k__BackingField: {x: 1, y: 1}
+    <TextureOffset>k__BackingField: {x: 0, y: 0}
+    <TextureRotation>k__BackingField: 0
+    <TextureAnimationSpeed>k__BackingField: 0
+    <TextureAnimationDirection>k__BackingField: 0
+  <Tab>k__BackingField: 1
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69,8 +69,8 @@ MonoBehaviour:
     probeVolumeBlendStatesCS: {fileID: 7200000, guid: b9a23f869c4fd45f19c5ada54dd82176, type: 3}
   m_RendererFeatures:
   - {fileID: 7833122117494664109}
-  - {fileID: -681867913060380985}
-  m_RendererFeatureMap: ad6b866f10d7b46cc78e4ceabe8489f6
+  - {fileID: -4293985444128831670}
+  m_RendererFeatureMap: ad6b866f10d7b46c4ac70034fdb268c4
   m_UseNativeRenderPass: 1
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
