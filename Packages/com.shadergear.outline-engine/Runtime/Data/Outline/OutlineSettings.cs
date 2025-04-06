@@ -11,7 +11,7 @@ namespace SHADERGEAR.OutlineEngine
 
         [field: SerializeField]
         [field: Min(1)]
-        public int Width { get; set; } 
+        public int Width { get; set; } = 1;
         
         [field: SerializeField]
         [field: ColorUsage(showAlpha: true, hdr: true)]
@@ -42,11 +42,17 @@ namespace SHADERGEAR.OutlineEngine
         public void Validate()
         {
             ValidateWidth();
+            ValidateSoftness();
         }
 
         void ValidateWidth()
         {
             Width = Mathf.Max(1, Width);
+        }
+
+        void ValidateSoftness()
+        {
+            Softness = Mathf.Clamp01(Softness);
         }
     }
 }

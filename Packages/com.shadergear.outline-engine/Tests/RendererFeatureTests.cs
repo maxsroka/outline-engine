@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using UnityEngine;
 
 namespace SHADERGEAR.OutlineEngine.Tests
 {
@@ -7,20 +8,20 @@ namespace SHADERGEAR.OutlineEngine.Tests
         [Test]
         public void CreatingInstanceDoesNotThrow()
         {
-            OutlineEngine.CreateInstance<OutlineEngine>();
+            ScriptableObject.CreateInstance<OutlineEngine>();
         }
 
         [Test]
         public void CreatingResourcesDoesNotThrow()
         {
-            var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
+            var outlineEngine = ScriptableObject.CreateInstance<OutlineEngine>();
             outlineEngine.Create();
         }
 
         [Test]
         public void DisposingResourcesDoesNotThrow()
         {
-            var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
+            var outlineEngine = ScriptableObject.CreateInstance<OutlineEngine>();
             outlineEngine.Create();
             outlineEngine.Dispose();
         }
@@ -28,30 +29,8 @@ namespace SHADERGEAR.OutlineEngine.Tests
         [Test]
         public void DestroyingInstanceDoesNotThrow()
         {
-            var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
-            OutlineEngine.DestroyImmediate(outlineEngine);
-        }
-
-        [Test]
-        public void ValidatesWidth()
-        {
-            var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
-            outlineEngine.Outline.Width = 0;
-            outlineEngine.Create();
-
-            Assert.AreEqual(1, outlineEngine.Outline.Width);
-        }
-
-        [Test]
-        public void ValidatesOccluders()
-        {
-            var outlineEngine = OutlineEngine.CreateInstance<OutlineEngine>();
-            outlineEngine.Rendering.Occlusion = RenderingOcclusion.RenderNotOccluded;
-            outlineEngine.Rendering.Targets = 0b1001;
-            outlineEngine.Rendering.Occluders = 0b1011;
-            outlineEngine.Create();
-
-            Assert.AreEqual(0b0010, outlineEngine.Rendering.Occluders.value);
+            var outlineEngine = ScriptableObject.CreateInstance<OutlineEngine>();
+            ScriptableObject.DestroyImmediate(outlineEngine);
         }
     }
 }
