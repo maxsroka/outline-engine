@@ -39,6 +39,8 @@ namespace SHADERGEAR.OutlineEngine
             return !cameraType.HasFlag(CameraType.Preview) && !cameraType.HasFlag(CameraType.Reflection);
         }
 
+        public void Refresh() => Create();
+
         public override void Create()
         {
             Rendering.Validate();
