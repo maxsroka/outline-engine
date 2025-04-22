@@ -15,7 +15,6 @@ public class APITest : MonoBehaviour
     void Update()
     {
         var x = 0.01f + (1 - (0.5f + Mathf.Cos(Time.time) / 2));
-        Debug.Log(x);
         outlineEngine.Outline.Softness = x;
         outlineEngine.Refresh();
     }

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using System.Runtime.CompilerServices;
+using UnityEngine.Profiling;
 
 [assembly: InternalsVisibleTo("SHADERGEAR.OutlineEngine.Tests")]
 [assembly: InternalsVisibleTo("SHADERGEAR.OutlineEngine.Editor")]
@@ -43,33 +44,52 @@ namespace SHADERGEAR.OutlineEngine
 
         public override void Create()
         {
+            Profiler.BeginSample("OutlineEngine.Create");
+
+            Profiler.BeginSample("Validate");
             Rendering.Validate();
             Outline.Validate();
             Overlay.Validate();
+            Profiler.EndSample();
             
             if (!UsesOutlinePass && !UsesOverlayPass) return;
 
             var renderPassEvent = Rendering.GetRenderPassEvent();
 
-            clearPass = new(renderPassEvent);
+            Profiler.BeginSample("ClearPass.ClearPass");
+            clearPass ??= new(renderPassEvent);
+            Profiler.EndSample();
 
             if (UsesOcclusionPass)
             {
+                Profiler.BeginSample("OcclusionPass.OcclusionPass");
                 occlusionPass = new(renderPassEvent, Rendering.Occluders);
+                Profiler.EndSample();
             }
             
+            Profiler.BeginSample("MaskPass.MaskPass");
             maskPass = new(renderPassEvent, Rendering.Targets, Rendering.Occlusion);
+            Profiler.EndSample();
 
             if (UsesOutlinePass)
             {
+                Profiler.BeginSample("JumpPass.JumpPass");
                 jumpPass = new(renderPassEvent, Outline.Width);
+                Profiler.EndSample();
+
+                Profiler.BeginSample("OutlinePass.OutlinePass");
                 outlinePass = new(renderPassEvent, Outline);
+                Profiler.EndSample();
             }
 
             if (UsesOverlayPass)
             {
+                Profiler.BeginSample("OverlayPass.OverlayPass");
                 overlayPass = new(renderPassEvent, Overlay);
+                Profiler.EndSample();
             }
+
+            Profiler.EndSample();
         }
 
         public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)
