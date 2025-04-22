@@ -1,0 +1,102 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-4894467934057355133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
+  m_Name: OutlineEngine
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  <Rendering>k__BackingField:
+    <Targets>k__BackingField:
+      serializedVersion: 0
+      m_Bits: 1
+    <Event>k__BackingField: 1
+    <Occlusion>k__BackingField: 0
+    <Occluders>k__BackingField:
+      serializedVersion: 0
+      m_Bits: 510
+  <Outline>k__BackingField:
+    <Style>k__BackingField: 2
+    <Width>k__BackingField: 13
+    <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+    <Softness>k__BackingField: 0.098
+    <TextureSource>k__BackingField: {fileID: 2800000, guid: 1f34679adae863445b394c02c5355b47, type: 3}
+    <TextureScale>k__BackingField: {x: 1, y: 1}
+    <TextureOffset>k__BackingField: {x: 0, y: 0}
+    <TextureRotation>k__BackingField: 0
+    <TextureAnimationSpeed>k__BackingField: 0
+    <TextureAnimationDirection>k__BackingField: 0
+  <Overlay>k__BackingField:
+    <Style>k__BackingField: 2
+    <Color>k__BackingField: {r: 0.082282715, g: 0.082282715, b: 0.082282715, a: 0.70980394}
+    <TextureSource>k__BackingField: {fileID: 2800000, guid: 1f34679adae863445b394c02c5355b47, type: 3}
+    <TextureScale>k__BackingField: {x: 1, y: 1}
+    <TextureOffset>k__BackingField: {x: 0, y: 0}
+    <TextureRotation>k__BackingField: 0
+    <TextureAnimationSpeed>k__BackingField: 5
+    <TextureAnimationDirection>k__BackingField: 5
+  <Tab>k__BackingField: 2
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11145981673336645838492a2d98e247, type: 3}
+  m_Name: New Universal Render Pipeline Asset_Renderer
+  m_EditorClassIdentifier: 
+  debugShaders:
+    debugReplacementPS: {fileID: 4800000, guid: cf852408f2e174538bcd9b7fda1c5ae7, type: 3}
+    hdrDebugViewPS: {fileID: 4800000, guid: 573620ae32aec764abd4d728906d2587, type: 3}
+    probeVolumeSamplingDebugComputeShader: {fileID: 7200000, guid: 53626a513ea68ce47b59dc1299fe3959, type: 3}
+  probeVolumeResources:
+    probeVolumeDebugShader: {fileID: 0}
+    probeVolumeFragmentationDebugShader: {fileID: 0}
+    probeVolumeOffsetDebugShader: {fileID: 0}
+    probeVolumeSamplingDebugShader: {fileID: 0}
+    probeSamplingDebugMesh: {fileID: 0}
+    probeSamplingDebugTexture: {fileID: 0}
+    probeVolumeBlendStatesCS: {fileID: 0}
+  m_RendererFeatures:
+  - {fileID: -4894467934057355133}
+  m_RendererFeatureMap: 83a8f891585b13bc
+  m_UseNativeRenderPass: 0
+  m_LayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_TransparencySortMode: 0
+  m_TransparencySortAxis: {x: 0, y: 1, z: 0}
+  m_HDREmulationScale: 1
+  m_LightRenderTextureScale: 0.5
+  m_LightBlendStyles:
+  - name: Multiply
+    maskTextureChannel: 0
+    blendMode: 1
+  - name: Additive
+    maskTextureChannel: 0
+    blendMode: 0
+  - name: Multiply with Mask
+    maskTextureChannel: 1
+    blendMode: 1
+  - name: Additive with Mask
+    maskTextureChannel: 1
+    blendMode: 0
+  m_UseDepthStencilBuffer: 1
+  m_UseCameraSortingLayersTexture: 0
+  m_CameraSortingLayersTextureBound: -1
+  m_CameraSortingLayerDownsamplingMethod: 0
+  m_MaxLightRenderTextureCount: 16
+  m_MaxShadowRenderTextureCount: 1
+  m_PostProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
+  m_DefaultMaterialType: 0
+  m_DefaultCustomMaterial: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
