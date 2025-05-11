@@ -10,13 +10,32 @@ public class IntroductionWindow : EditorWindow
 {
     [SerializeField] VisualTreeAsset visualTreeAsset;
 
+    const string DID_INTRODUCTION_OPEN_KEY = "SHADERGEAR:OutlineEngine:DidIntroductionOpen";
+
     [MenuItem("Window/Rendering/Outline Engine/Introduction")]
-    public static void ShowEditorWindow()
+    public static void Open()
     {
         var window = GetWindow<IntroductionWindow>();
         window.minSize = new Vector2(250, 400);
         window.maxSize = new Vector2(400, 400);
         window.titleContent = new GUIContent("Welcome to Outline Engine");
+    }
+
+    [InitializeOnLoadMethod]
+    static void Initialize()
+    {
+        EditorApplication.update += OpenOnce;
+    }
+
+    static void OpenOnce()
+    {
+        EditorApplication.update -= OpenOnce;
+
+        if (!EditorPrefs.GetBool(DID_INTRODUCTION_OPEN_KEY, false))
+        {
+            EditorPrefs.SetBool(DID_INTRODUCTION_OPEN_KEY, true);
+            Open();
+        }
     }
 
     public void CreateGUI()
