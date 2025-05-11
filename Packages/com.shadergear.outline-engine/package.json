@@ -9,5 +9,12 @@
         "url": "https://shadergear.com"
     },
     "documentationUrl": "https://docs.shadergear.com",
-    "keywords": ["outline", "shadergear", "outline engine", "shader"]
+    "keywords": ["outline", "shadergear", "outline engine", "shader"],
+    "samples": [
+        {
+            "displayName": "Chess Demo",
+            "description": "",
+            "path": "Samples~/Chess"
+        }
+    ]
 }

@@ -65,7 +65,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
   m_Name: OutlineEngine
   m_EditorClassIdentifier: 
-  m_Active: 1
+  m_Active: 0
   <Rendering>k__BackingField:
     <Targets>k__BackingField:
       serializedVersion: 0
@@ -95,7 +95,7 @@ MonoBehaviour:
     <TextureRotation>k__BackingField: 0
     <TextureAnimationSpeed>k__BackingField: 0
     <TextureAnimationDirection>k__BackingField: 0
-  <Tab>k__BackingField: 1
+  <Tab>k__BackingField: 0
 --- !u!114 &7833122117494664109
 MonoBehaviour:
   m_ObjectHideFlags: 0
