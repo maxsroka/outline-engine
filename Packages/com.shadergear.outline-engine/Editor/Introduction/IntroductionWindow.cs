@@ -45,27 +45,42 @@ public class IntroductionWindow : EditorWindow
         {
             (ev.target as Label).RemoveFromClassList("hover");
         });
+
+        var renderPipeline = GetRenderPipelineAsset();
+        if (!renderPipeline)
+        {
+            var helpBox = new HelpBox("Outline Engine requires a <b>Universal Render Pipeline Asset</b> set in graphics or quality settings.", HelpBoxMessageType.Warning);
+            root.Q("getting-started").Add(helpBox);
+        }
+        else 
+        {
+            var rendererData = GetRendererData(renderPipeline);
+            if (rendererData == null)
+            {
+                var helpBox = new HelpBox("Outline Engine requires a <b>Universal Renderer Data</b> set in the current <b>Universal Render Pipeline Asset</b>.", HelpBoxMessageType.Warning);
+                root.Q("getting-started").Add(helpBox);
+            }
+        }
     }
 
     void SelectRendererAsset()
     {
-        var renderPipeline = (UniversalRenderPipelineAsset)GraphicsSettings.currentRenderPipeline;
-        if (!renderPipeline)
+        var renderPipeline = GetRenderPipelineAsset();
+        if (renderPipeline == null)
         {
             Debug.LogWarning("(Outline Engine Introduction) Cannot select the current renderer asset, because there is no render pipeline asset set.");
             return;
         }
 
-        var index = GetDefaultRendererIndex(renderPipeline);
-        var renderer = renderPipeline.rendererDataList[index];
-        if (!renderer)
+        var rendererData = GetRendererData(renderPipeline);
+        if (rendererData == null)
         {
             Debug.LogWarning("(Outline Engine Introduction) Cannot select the current renderer asset, because there is no renderer assigned in the render pipeline asset.");
             return;
         }
 
-        AssetDatabase.OpenAsset(renderer);
-        EditorGUIUtility.PingObject(renderer);
+        AssetDatabase.OpenAsset(rendererData);
+        EditorGUIUtility.PingObject(rendererData);
     }
 
     static int GetDefaultRendererIndex(UniversalRenderPipelineAsset renderPipeline)
@@ -75,5 +90,18 @@ public class IntroductionWindow : EditorWindow
 
         var value = (int)field.GetValue(renderPipeline);
         return value;
+    }
+
+    static UniversalRenderPipelineAsset GetRenderPipelineAsset()
+    {
+        return (UniversalRenderPipelineAsset)GraphicsSettings.currentRenderPipeline;
+    }
+
+    static UniversalRendererData GetRendererData(UniversalRenderPipelineAsset renderPipeline)
+    {
+        var index = GetDefaultRendererIndex(renderPipeline);
+        var renderer = (UniversalRendererData)renderPipeline.rendererDataList[index];
+
+        return renderer;
     }
 }
