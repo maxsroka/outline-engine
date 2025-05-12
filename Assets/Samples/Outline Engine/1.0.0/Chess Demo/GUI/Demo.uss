@@ -1,0 +1,17 @@
+.unity-slider .unity-label {
+    color: white;
+    font-size: 12px;
+    min-width: 100px;
+}
+
+.unity-slider {
+    height: 14px;
+}
+
+.unity-button {
+    background-color: #ece2e2;
+}
+
+.unity-button:active {
+    background-color: #d4cbcb;
+}
