@@ -21,7 +21,7 @@ namespace SHADERGEAR.OutlineEngine.Samples
 
         void OnStoreButtonClicked()
         {
-            Application.OpenURL("https://google.com/");
+            Application.OpenURL("https://u3d.as/3wiF");
         }
     }
 }
