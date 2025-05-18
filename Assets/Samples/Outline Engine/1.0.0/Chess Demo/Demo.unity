@@ -1344,8 +1344,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0c5398bbc6ffc24ebad86f8ef78b65e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mainDocument: {fileID: 1857523890}
-  startController: {fileID: 1779519674}
+  document: {fileID: 1857523890}
 --- !u!1 &101507280666964523
 GameObject:
   m_ObjectHideFlags: 0

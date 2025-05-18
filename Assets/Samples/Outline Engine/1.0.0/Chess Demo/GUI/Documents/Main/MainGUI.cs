@@ -5,13 +5,11 @@ namespace SHADERGEAR.OutlineEngine.Samples
 {
     public class MainGUI : MonoBehaviour
     {
-        [SerializeField] UIDocument mainDocument;
-        [SerializeField] StartController startController;
+        [SerializeField] UIDocument document;
 
         void Start()
         {
-            var root = mainDocument.rootVisualElement;
-            root.Q<Button>("help-btn").clicked += OnHelpButtonClicked;
+            var root = document.rootVisualElement;
             root.Q<Button>("store-btn").clicked += OnStoreButtonClicked;
         }
 
@@ -19,18 +17,8 @@ namespace SHADERGEAR.OutlineEngine.Samples
         {
             if (Input.GetKeyDown(KeyCode.F1))
             {
-                OnHelpButtonClicked();
-            }
-
-            if (Input.GetKeyDown(KeyCode.F2))
-            {
                 OnStoreButtonClicked();
             }
-        }
-
-        void OnHelpButtonClicked()
-        {
-            startController.Pause();
         }
 
         void OnStoreButtonClicked()

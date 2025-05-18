@@ -25,6 +25,18 @@ namespace SHADERGEAR.OutlineEngine.Samples
             root.Q<Slider>("saturation-slider").RegisterValueChangedCallback(OnColorSliderChanged);
             root.Q<Slider>("value-slider").RegisterValueChangedCallback(OnColorSliderChanged);
             root.Q<Slider>("alpha-slider").RegisterValueChangedCallback(OnColorSliderChanged);
+
+            var h = root.Q<Slider>("hue-slider").value;
+            var s = root.Q<Slider>("saturation-slider").value;
+            var v = root.Q<Slider>("value-slider").value;
+            var a = root.Q<Slider>("alpha-slider").value;
+            var width = (int)root.Q<Slider>("width-slider").value;
+            var softness = root.Q<Slider>("softness-slider").value;
+
+            var color = Color.HSVToRGB(h, s, v);
+            outlineEngine.Outline.Color = color;
+            outlineEngine.Outline.Width = width;
+            outlineEngine.Outline.Softness = softness;
         }
 
         void Update()
@@ -83,7 +95,7 @@ namespace SHADERGEAR.OutlineEngine.Samples
         void OnRandomizeButtonClicked()
         {
             outlineEngine.Outline.Width = Random.Range(1, 257);
-            outlineEngine.Outline.Softness = Random.Range(0f, 1f);
+            outlineEngine.Outline.Softness = Random.Range(0f, 0.5f);
 
             var color = Random.ColorHSV();
             color.a = Random.Range(0.5f, 1f);
