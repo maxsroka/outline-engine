@@ -9,7 +9,7 @@ namespace SHADERGEAR.OutlineEngine.Samples
         [SerializeField] OrbitCamera orbitCamera;
         [SerializeField] UIDocument helpDocument;
 
-        void Start()
+        void OnEnable()
         {
             helpDocument.enabled = true;
         }
