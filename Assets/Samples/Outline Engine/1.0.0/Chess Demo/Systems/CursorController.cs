@@ -8,7 +8,7 @@ namespace SHADERGEAR.OutlineEngine.Samples
         {
             if (Input.GetMouseButton(2))
             {
-                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.lockState = CursorLockMode.Confined;
             }
             else 
             {
