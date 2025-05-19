@@ -19,6 +19,13 @@ namespace SHADERGEAR.OutlineEngine.Samples
             {
                 OnStoreButtonClicked();
             }
+
+            if (Time.frameCount % 60 == 0)
+            {
+                var label = document.rootVisualElement.Q<Label>("fps-label");
+                var fps = Mathf.RoundToInt(1f / Time.smoothDeltaTime);
+                label.text = $"FPS: {fps}";
+            }
         }
 
         void OnStoreButtonClicked()
