@@ -56,7 +56,7 @@ namespace SHADERGEAR.OutlineEngine
                 // create destination texture
                 var textureDescription = renderGraph.GetTextureDesc(resourceData.activeColorTexture);
                 textureDescription.name = "_OutlineEngineTextureA";
-                textureDescription.format = GraphicsFormat.R16G16_SNorm;
+                textureDescription.format = SystemInfo.GetCompatibleFormat(GraphicsFormat.R16G16_SNorm, GraphicsFormatUsage.Render);
                 textureDescription.clearColor = new Color(-1, -1, 0, 0);
                 var textureA = renderGraph.CreateTexture(textureDescription);
 
