@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace SHADERGEAR.OutlineEngine.Samples
 {
-    public class CursorController : MonoBehaviour
+    public class CursorManager : MonoBehaviour
     {
         void Update()
         {
