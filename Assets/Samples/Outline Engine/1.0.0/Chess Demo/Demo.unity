@@ -1311,7 +1311,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.579
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -1424,6 +1424,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   source: {fileID: 1839287346}
   startClip: {fileID: 8300000, guid: 9182b6fd64dad85468cd8dadfdd78cce, type: 3}
+  clickClip: {fileID: 8300000, guid: dc59a570f02e1264c84fb4d3839343b5, type: 3}
+  slideClip: {fileID: 8300000, guid: f2a95806e75524b42aadaa59ce0b61f4, type: 3}
+  document: {fileID: 1857523890}
 --- !u!1 &1857523889
 GameObject:
   m_ObjectHideFlags: 0
