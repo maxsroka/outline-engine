@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace SHADERGEAR.OutlineEngine.Samples
+namespace SHADERGEAR.OutlineEngine.Samples.Chess
 {
     public class GUIManager : MonoBehaviour
     {

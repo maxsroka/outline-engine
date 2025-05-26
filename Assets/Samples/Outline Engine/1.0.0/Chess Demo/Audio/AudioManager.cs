@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace SHADERGEAR.OutlineEngine.Samples
+namespace SHADERGEAR.OutlineEngine.Samples.Chess
 {
     public class AudioManager : MonoBehaviour
     {
