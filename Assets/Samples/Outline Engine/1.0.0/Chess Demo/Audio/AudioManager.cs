@@ -9,10 +9,7 @@ namespace SHADERGEAR.OutlineEngine.Samples
         [SerializeField] AudioClip clickClip;
         [SerializeField] AudioClip slideClip;
 
-        void Start()
-        {
-            source.PlayOneShot(startClip);
-        }
+        bool didPlayStart;
 
         public void PlayClick()
         {
@@ -23,7 +20,19 @@ namespace SHADERGEAR.OutlineEngine.Samples
         {
             if (!source.isPlaying)
             {
-                source.PlayOneShot(slideClip, 0.5f);
+                source.PlayOneShot(slideClip, 0.3f);
+            }
+        }
+
+        void Update()
+        {
+            if (Input.GetMouseButtonDown(0))
+            {
+                if (!didPlayStart)
+                {
+                    source.PlayOneShot(startClip);
+                    didPlayStart = true;
+                }
             }
         }
     }

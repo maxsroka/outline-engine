@@ -1346,8 +1346,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   source: {fileID: 1839287346}
   startClip: {fileID: 8300000, guid: 9182b6fd64dad85468cd8dadfdd78cce, type: 3}
-  clickClip: {fileID: 8300000, guid: dc59a570f02e1264c84fb4d3839343b5, type: 3}
-  slideClip: {fileID: 8300000, guid: f2a95806e75524b42aadaa59ce0b61f4, type: 3}
+  clickClip: {fileID: 8300000, guid: 982158ca9a027464893c3343a8f0238e, type: 3}
+  slideClip: {fileID: 8300000, guid: b274c99f0fa44c04594b91bf1152716d, type: 3}
 --- !u!1 &101507280666964523
 GameObject:
   m_ObjectHideFlags: 0
