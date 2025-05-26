@@ -9,13 +9,31 @@ namespace SHADERGEAR.OutlineEngine.Samples.Chess
         [SerializeField] UIDocument document;
         [SerializeField] OutlineEngine outlineEngine;
 
-        int selected = 0;
+        int selectedPiece = 0;
 
         void Start()
         {
-            Select(0);
+            SelectPiece(0);
+            RegisterEvents();
+            InitializeParameters();
+        }
 
+        void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D))
+            {
+                SelectPiece(selectedPiece + 1);
+            }
+            else if (Input.GetKeyDown(KeyCode.LeftArrow)  || Input.GetKeyDown(KeyCode.A))
+            {
+                SelectPiece(selectedPiece - 1);
+            }
+        }
+
+        void RegisterEvents()
+        {
             var root = document.rootVisualElement;
+
             root.Q<Slider>("width-slider").RegisterValueChangedCallback(OnWidthSliderValueChanged);
             root.Q<Slider>("softness-slider").RegisterValueChangedCallback(OnSoftnessSliderValueChanged);
             root.Q<Button>("piece-left-btn").clicked += OnPieceButtonLeftClicked;
@@ -25,49 +43,42 @@ namespace SHADERGEAR.OutlineEngine.Samples.Chess
             root.Q<Slider>("saturation-slider").RegisterValueChangedCallback(OnColorSliderChanged);
             root.Q<Slider>("value-slider").RegisterValueChangedCallback(OnColorSliderChanged);
             root.Q<Slider>("alpha-slider").RegisterValueChangedCallback(OnColorSliderChanged);
+        }
+
+        void InitializeParameters()
+        {
+            var root = document.rootVisualElement;
 
             var h = root.Q<Slider>("hue-slider").value;
             var s = root.Q<Slider>("saturation-slider").value;
             var v = root.Q<Slider>("value-slider").value;
-            var a = root.Q<Slider>("alpha-slider").value;
-            var width = (int)root.Q<Slider>("width-slider").value;
-            var softness = root.Q<Slider>("softness-slider").value;
-
             var color = Color.HSVToRGB(h, s, v);
             outlineEngine.Outline.Color = color;
+
+            var width = (int)root.Q<Slider>("width-slider").value;
             outlineEngine.Outline.Width = width;
+
+            var softness = root.Q<Slider>("softness-slider").value;
             outlineEngine.Outline.Softness = softness;
         }
 
-        void Update()
+        public void SelectPiece(int index)
         {
-            if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.D))
-            {
-                Select(selected + 1);
-            }
-            else if (Input.GetKeyDown(KeyCode.LeftArrow)  || Input.GetKeyDown(KeyCode.A))
-            {
-                Select(selected - 1);
-            }
-        }
+            pieces[selectedPiece].SetActive(false);
 
-        public void Select(int index)
-        {
-            pieces[selected].SetActive(false);
-
-            selected = index;
-            if (selected >= pieces.Length)
+            selectedPiece = index;
+            if (selectedPiece >= pieces.Length)
             {
-                selected = 0;
+                selectedPiece = 0;
             }
-            else if (selected < 0)
+            else if (selectedPiece < 0)
             {
-                selected = pieces.Length - 1;
+                selectedPiece = pieces.Length - 1;
             }
-            
-            pieces[selected].SetActive(true);
 
-            document.rootVisualElement.Q<Label>("piece-name").text = pieces[selected].name;
+            pieces[selectedPiece].SetActive(true);
+
+            document.rootVisualElement.Q<Label>("piece-name").text = pieces[selectedPiece].name;
         }
 
         void OnWidthSliderValueChanged(ChangeEvent<float> changeEvent)
@@ -84,12 +95,12 @@ namespace SHADERGEAR.OutlineEngine.Samples.Chess
 
         void OnPieceButtonLeftClicked()
         {
-            Select(selected - 1);
+            SelectPiece(selectedPiece - 1);
         }
         
         void OnPieceButtonRightClicked()
         {
-            Select(selected + 1);
+            SelectPiece(selectedPiece + 1);
         }
 
         void OnRandomizeButtonClicked()
@@ -102,7 +113,7 @@ namespace SHADERGEAR.OutlineEngine.Samples.Chess
             outlineEngine.Outline.Color = color;
             outlineEngine.Refresh();
 
-            Select(Random.Range(0, pieces.Length));
+            SelectPiece(Random.Range(0, pieces.Length));
 
             Color.RGBToHSV(color, out var h, out var s, out var v);
             var root = document.rootVisualElement;
