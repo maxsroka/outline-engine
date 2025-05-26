@@ -28,7 +28,7 @@ namespace SHADERGEAR.OutlineEngine.Samples.Chess
 
         void Update()
         {
-            if (Input.GetMouseButton(2))
+            if (Input.GetMouseButton(2) || Input.GetMouseButton(1))
             {
                 rotation.x += -Input.GetAxis("Mouse Y") * movementSpeed;
                 rotation.y += Input.GetAxis("Mouse X") * movementSpeed;

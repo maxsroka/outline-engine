@@ -12,6 +12,7 @@ namespace SHADERGEAR.OutlineEngine.Samples.Chess
 
         void Start()
         {
+            ShowIntro();
             RegisterButtons();
             RegisterEffects();
         }
@@ -29,6 +30,12 @@ namespace SHADERGEAR.OutlineEngine.Samples.Chess
                 var fps = Mathf.RoundToInt(1f / Time.smoothDeltaTime);
                 label.text = $"FPS: {fps}";
             }
+        }
+
+        void ShowIntro()
+        {
+            var root = document.rootVisualElement;
+            root.Q("intro").style.display = DisplayStyle.Flex;
         }
 
         void RegisterButtons()

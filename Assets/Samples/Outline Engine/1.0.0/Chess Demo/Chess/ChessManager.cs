@@ -24,7 +24,7 @@ namespace SHADERGEAR.OutlineEngine.Samples.Chess
             {
                 SelectPiece(selectedPiece + 1);
             }
-            else if (Input.GetKeyDown(KeyCode.LeftArrow)  || Input.GetKeyDown(KeyCode.A))
+            else if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.A))
             {
                 SelectPiece(selectedPiece - 1);
             }
@@ -43,6 +43,8 @@ namespace SHADERGEAR.OutlineEngine.Samples.Chess
             root.Q<Slider>("saturation-slider").RegisterValueChangedCallback(OnColorSliderChanged);
             root.Q<Slider>("value-slider").RegisterValueChangedCallback(OnColorSliderChanged);
             root.Q<Slider>("alpha-slider").RegisterValueChangedCallback(OnColorSliderChanged);
+            root.Q<EnumField>("event-dropdown").RegisterValueChangedCallback(OnEventDropdownChanged);
+            root.Q<EnumField>("occlusion-dropdown").RegisterValueChangedCallback(OnOcclusionDropdownChanged);
         }
 
         void InitializeParameters()
@@ -60,6 +62,12 @@ namespace SHADERGEAR.OutlineEngine.Samples.Chess
 
             var softness = root.Q<Slider>("softness-slider").value;
             outlineEngine.Outline.Softness = softness;
+
+            var ev = (RenderingEvent)root.Q<EnumField>("event-dropdown").value;
+            outlineEngine.Rendering.Event = ev;
+
+            var occlusion = (RenderingOcclusion)root.Q<EnumField>("occlusion-dropdown").value;
+            outlineEngine.Rendering.Occlusion = occlusion;
         }
 
         public void SelectPiece(int index)
@@ -97,7 +105,7 @@ namespace SHADERGEAR.OutlineEngine.Samples.Chess
         {
             SelectPiece(selectedPiece - 1);
         }
-        
+
         void OnPieceButtonRightClicked()
         {
             SelectPiece(selectedPiece + 1);
@@ -137,6 +145,18 @@ namespace SHADERGEAR.OutlineEngine.Samples.Chess
             color.a = alpha;
 
             outlineEngine.Outline.Color = color;
+            outlineEngine.Refresh();
+        }
+
+        void OnEventDropdownChanged(ChangeEvent<System.Enum> changeEvent)
+        {
+            outlineEngine.Rendering.Event = (RenderingEvent)changeEvent.newValue;
+            outlineEngine.Refresh();
+        }
+
+        void OnOcclusionDropdownChanged(ChangeEvent<System.Enum> changeEvent)
+        {
+            outlineEngine.Rendering.Occlusion = (RenderingOcclusion)changeEvent.newValue;
             outlineEngine.Refresh();
         }
     }

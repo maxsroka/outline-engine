@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 844a4b4753ca6804995ed81fc24f6b01
+guid: d52486b98fd8a9141a70e1ea25428640
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - JetBrains Mono
+  - JetBrains Mono NL
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0
