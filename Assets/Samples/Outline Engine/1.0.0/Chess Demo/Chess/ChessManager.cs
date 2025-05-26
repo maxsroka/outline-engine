@@ -105,11 +105,11 @@ namespace SHADERGEAR.OutlineEngine.Samples.Chess
 
         void OnRandomizeButtonClicked()
         {
-            outlineEngine.Outline.Width = Random.Range(0, 5) == 1 ? 1 : Random.Range(1, 257);
-            outlineEngine.Outline.Softness = Random.Range(0, 3) == 1 ? 0.05f : Random.Range(0f, 0.5f);
+            outlineEngine.Outline.Width = Random.Range(0, 2) == 1 ? Random.Range(1, 6) : Random.Range(1, 257);
+            outlineEngine.Outline.Softness = Random.Range(0, 2) == 1 ? Random.Range(0, 0.05f) : Random.Range(0f, 0.5f);
 
             var color = Random.ColorHSV();
-            color.a = Random.Range(0, 3) == 1 ? 1f : Random.Range(0.5f, 1f);
+            color.a = Random.Range(0, 5) != 1 ? 1f : Random.Range(0.5f, 1f);
             outlineEngine.Outline.Color = color;
             outlineEngine.Refresh();
 
