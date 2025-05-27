@@ -6,5 +6,5 @@ For the best experience, please open this file in a text editor that supports Ma
 
 If you have any questions, feel free to reach out at [hello@shadergear.com](mailto:hello@shadergear.com).
 
-## __1.0.0__ — _6 April 2025_
+## __1.0.0__ — _May 28, 2025_
 Initial release 🎉❤️
