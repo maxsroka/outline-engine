@@ -13,7 +13,7 @@ namespace SHADERGEAR.OutlineEngine.Samples.Chess
             if (GraphicsSettings.currentRenderPipeline != demoRenderPipeline)
             {
                 QualitySettings.renderPipeline = demoRenderPipeline;
-                Debug.LogWarning("(Outline Engine Demo) The demo render pipeline asset has not been assigned and it will be done automatically.", demoRenderPipeline);
+                Debug.Log("(Outline Engine Demo) The demo render pipeline asset has been assigned automatically.", demoRenderPipeline);
             }
         }
     }
