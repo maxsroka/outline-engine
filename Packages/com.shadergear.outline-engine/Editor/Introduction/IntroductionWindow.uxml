@@ -12,10 +12,10 @@
     </engine:VisualElement>
     <engine:VisualElement name="next-steps" class="panel">
         <engine:Label text="Next Steps" class="header" />
-        <engine:Label text="Check out the &lt;a href=&quot;&quot;&gt;documentation&lt;/a&gt; for guides on customization, performance and scripting." class="content" />
+        <engine:Label text="Check out the &lt;a href=&quot;https://docs.shadergear.com/&quot;&gt;documentation&lt;/a&gt; for guides on customization, performance and scripting." class="content" />
     </engine:VisualElement>
     <engine:VisualElement name="your-thoughts" class="panel">
         <engine:Label text="Your Thoughts" class="header" />
-        <engine:Label text="Please consider sharing your feedback by &lt;a href=&quot;&quot;&gt;leaving a review on the Asset Store&lt;/a&gt;. Thank you!" class="content" />
+        <engine:Label text="Please consider sharing your feedback by &lt;a href=&quot;https://u3d.as/3wiF&quot;&gt;leaving a review on the Asset Store&lt;/a&gt;. Thank you!" class="content" />
     </engine:VisualElement>
 </engine:UXML>
