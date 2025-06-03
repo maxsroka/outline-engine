@@ -14,20 +14,35 @@ namespace SHADERGEAR.OutlineEngine
         Material material;
         RenderingLayerMask renderingLayerMask;
         RenderingOcclusion occlusion;
+        Texture2D cutoutTexture;
+        RTHandle cutoutHandle;
+        bool cutout;
 
-        public MaskPass(RenderPassEvent renderPassEvent, RenderingLayerMask renderingLayerMask, RenderingOcclusion occlusion)
+        public MaskPass(RenderPassEvent renderPassEvent, RenderingLayerMask renderingLayerMask, RenderingOcclusion occlusion,
+            bool cutout, Texture2D cutoutTexture, float cutoutThreshold, CutoutChannel cutoutChannel)
         {
             this.renderPassEvent = renderPassEvent;
             this.renderingLayerMask = renderingLayerMask;
             this.occlusion = occlusion;
+            this.cutout = cutout;
+            this.cutoutTexture = cutoutTexture;
 
             var shader = Resources.Load<Shader>("OutlineEngine/MaskPass");
             material = CoreUtils.CreateEngineMaterial(shader);
+            if (cutout && cutoutTexture != null)
+            {
+                cutoutHandle = RTHandles.Alloc(cutoutTexture);
+                material.SetKeyword(new LocalKeyword(shader, "USE_CUTOUT"), true);
+                material.SetTexture("_CutoutTexture", cutoutTexture);
+                material.SetFloat("_CutoutThreshold", cutoutThreshold);
+                material.SetInteger("_CutoutChannel", (int)cutoutChannel);
+            }
         }
 
         public void Dispose()
         {
             CoreUtils.Destroy(material);
+            cutoutHandle?.Release();
         }
 
         class PassData
@@ -81,6 +96,13 @@ namespace SHADERGEAR.OutlineEngine
                 // set up renderer list
                 builder.UseRendererList(rendererList);
                 passData.rendererList = rendererList;
+
+                // set up cutout
+                if (cutout && cutoutTexture != null)
+                {
+                    var textureHandle = renderGraph.ImportTexture(cutoutHandle);
+                    builder.UseTexture(textureHandle);
+                }
 
                 // set up render targets
                 builder.SetRenderAttachment(textureA, 0);

@@ -75,6 +75,16 @@ namespace SHADERGEAR.OutlineEngine.Editor
             }
             
             DrawProperty(nameof(Engine.Rendering), nameof(Engine.Rendering.Event));
+
+            DrawProperty(nameof(Engine.Rendering), nameof(Engine.Rendering.Cutout));
+            if (Engine.Rendering.Cutout)
+            {
+                EditorGUI.indentLevel++;
+                DrawProperty(nameof(Engine.Rendering), nameof(Engine.Rendering.CutoutTexture));
+                DrawProperty(nameof(Engine.Rendering), nameof(Engine.Rendering.CutoutThreshold));
+                DrawProperty(nameof(Engine.Rendering), nameof(Engine.Rendering.CutoutChannel));
+                EditorGUI.indentLevel--;
+            }
         }
 
         void DrawOutlineTab()
