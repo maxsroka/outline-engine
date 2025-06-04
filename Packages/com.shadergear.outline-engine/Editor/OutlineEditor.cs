@@ -89,7 +89,7 @@ namespace SHADERGEAR.OutlineEngine.Editor
 
         void DrawOutlineTab()
         {
-            EditorGUILayout.LabelField("Outline", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField(new GUIContent("Outline", "Settings that affect how the outline looks like."), EditorStyles.boldLabel);
 
             DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.Style));
 
@@ -109,12 +109,12 @@ namespace SHADERGEAR.OutlineEngine.Editor
                     DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.Color));
                     DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.Softness));
 
-                    EditorGUILayout.LabelField("Texture", EditorStyles.boldLabel);
+                    EditorGUILayout.LabelField(new GUIContent("Texture", "Settings that affect how the outline's texture looks like."), EditorStyles.boldLabel);
                     DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.TextureSource), new("Source"));
                     DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.TextureScale), new("Scale"));
                     DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.TextureOffset), new("Offset"));
                     DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.TextureRotation), new("Rotation"));
-                    EditorGUILayout.LabelField("Animation", EditorStyles.boldLabel);
+                    EditorGUILayout.LabelField(new GUIContent("Animation", "Settings that affect how the outline's texture is animated."), EditorStyles.boldLabel);
                     DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.TextureAnimationSpeed), new("Speed"));
                     DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.TextureAnimationDirection), new("Direction"));
                     break;
