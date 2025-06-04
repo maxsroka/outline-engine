@@ -118,10 +118,10 @@ namespace SHADERGEAR.OutlineEngine.Editor
             return (UniversalRenderPipelineAsset)GraphicsSettings.currentRenderPipeline;
         }
 
-        static UniversalRendererData GetRendererData(UniversalRenderPipelineAsset renderPipeline)
+        static ScriptableRendererData GetRendererData(UniversalRenderPipelineAsset renderPipeline)
         {
             var index = GetDefaultRendererIndex(renderPipeline);
-            var renderer = (UniversalRendererData)renderPipeline.rendererDataList[index];
+            var renderer = renderPipeline.rendererDataList[index];
 
             return renderer;
         }
