@@ -123,7 +123,7 @@ namespace SHADERGEAR.OutlineEngine.Editor
 
         void DrawOverlayTab()
         {
-            EditorGUILayout.LabelField("Overlay", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField(new GUIContent("Overlay", "Settings that affect how the overlay looks like."), EditorStyles.boldLabel);
 
             DrawProperty(nameof(Engine.Overlay), nameof(Engine.Overlay.Style));
 
@@ -139,12 +139,12 @@ namespace SHADERGEAR.OutlineEngine.Editor
                 case OverlayStyle.Texture:
                     DrawProperty(nameof(Engine.Overlay), nameof(Engine.Overlay.Color));
 
-                    EditorGUILayout.LabelField("Texture", EditorStyles.boldLabel);
+                    EditorGUILayout.LabelField(new GUIContent("Texture", "Settings that affect how the overlays's texture looks like."), EditorStyles.boldLabel);
                     DrawProperty(nameof(Engine.Overlay), nameof(Engine.Overlay.TextureSource), new("Source"));
                     DrawProperty(nameof(Engine.Overlay), nameof(Engine.Overlay.TextureScale), new("Scale"));
                     DrawProperty(nameof(Engine.Overlay), nameof(Engine.Overlay.TextureOffset), new("Offset"));
                     DrawProperty(nameof(Engine.Overlay), nameof(Engine.Overlay.TextureRotation), new("Rotation"));
-                    EditorGUILayout.LabelField("Animation", EditorStyles.boldLabel);
+                    EditorGUILayout.LabelField(new GUIContent("Animation", "Settings that affect how the outline's texture is animated."), EditorStyles.boldLabel);
                     DrawProperty(nameof(Engine.Overlay), nameof(Engine.Overlay.TextureAnimationSpeed), new("Speed"));
                     DrawProperty(nameof(Engine.Overlay), nameof(Engine.Overlay.TextureAnimationDirection), new("Direction"));
                     break;

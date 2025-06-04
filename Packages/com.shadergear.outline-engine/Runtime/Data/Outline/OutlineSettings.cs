@@ -82,17 +82,26 @@ namespace SHADERGEAR.OutlineEngine
         [field: Tooltip("The direction of the outline's texture animation in degrees.")]
         public float TextureAnimationDirection { get; set; } = 0f;
 
+        /// <summary>
+        /// Checks whether outline settings are valid and changes them if necessary.
+        /// </summary>
         public void Validate()
         {
             ValidateWidth();
             ValidateSoftness();
         }
 
+        /// <summary>
+        /// Makes width at least 1.
+        /// </summary>
         void ValidateWidth()
         {
             Width = Mathf.Max(1, Width);
         }
 
+        /// <summary>
+        /// Clamps softness between 0 and 1.
+        /// </summary>
         void ValidateSoftness()
         {
             Softness = Mathf.Clamp01(Softness);
