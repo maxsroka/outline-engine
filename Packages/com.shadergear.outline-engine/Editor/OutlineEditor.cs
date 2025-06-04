@@ -62,7 +62,7 @@ namespace SHADERGEAR.OutlineEngine.Editor
 
         void DrawRenderingTab()
         {
-            EditorGUILayout.LabelField("Rendering", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField(new GUIContent("Rendering", "Settings that affect how outlines and overlays are rendered."), EditorStyles.boldLabel);
 
             DrawProperty(nameof(Engine.Rendering), nameof(Engine.Rendering.Targets));
 
