@@ -5,7 +5,7 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Samples/Outline Engine/1.0.0/Chess Demo/Demo.unity
     guid: 85ebd4fa809120f4782c0c7d5db2419e
   m_configObjects:
