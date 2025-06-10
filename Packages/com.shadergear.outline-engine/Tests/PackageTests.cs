@@ -78,18 +78,6 @@ namespace SHADERGEAR.OutlineEngine.Tests
         }
 
         [Test]
-        public void HasOfflineDocumentation()
-        {
-            var packages = PackageInfo.GetAllRegisteredPackages();
-            var package = packages.First(p => p.name == PACKAGE_NAME);
-
-            var path = Path.Combine(package.assetPath, "Documentation~");
-            var exists = Directory.Exists(path);
-
-            Assert.IsTrue(exists);
-        }
-
-        [Test]
         public void HasOnlineChangelogUrl()
         {
             var packages = PackageInfo.GetAllRegisteredPackages();

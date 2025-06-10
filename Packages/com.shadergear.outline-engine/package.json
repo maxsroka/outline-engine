@@ -10,6 +10,7 @@
         "url": "https://shadergear.com"
     },
     "documentationUrl": "https://docs.shadergear.com",
+    "changelogUrl": "https://shadergear.gitbook.io/docs/assets/outline-engine/releases",
     "keywords": ["outline", "shadergear", "outline engine", "shader"],
     "samples": [
         {
