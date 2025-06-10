@@ -2,6 +2,9 @@
     "name": "com.shadergear.outline-engine",
     "version": "1.0.0",
     "unity": "6000.0",
+    "dependencies": {
+        "com.unity.render-pipelines.universal": "17.0.4"
+    },
     "displayName": "Outline Engine",
     "description": "Create games that stand out — with beautiful, customizable and performant outlines.",
     "author": {
