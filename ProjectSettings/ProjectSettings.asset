@@ -821,6 +821,7 @@ PlayerSettings:
   webWasm2023: 0
   scriptingDefineSymbols:
     Android: UNITY_ASTOOLS_EXPERIMENTAL
+    Standalone: UNITY_ASTOOLS_EXPERIMENTAL
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend:
