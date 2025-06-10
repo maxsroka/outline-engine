@@ -4,7 +4,9 @@
       "version": "file:com.shadergear.outline-engine",
       "depth": 0,
       "source": "embedded",
-      "dependencies": {}
+      "dependencies": {
+        "com.unity.render-pipelines.universal": "17.0.4"
+      }
     },
     "com.unity.2d.animation": {
       "version": "10.1.4",
