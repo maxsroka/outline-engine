@@ -4,6 +4,11 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/MaskPass"
     #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
     
     #pragma multi_compile_local _ USE_CUTOUT
+    #pragma multi_compile _ DOTS_INSTANCING_ON
+
+    #if DOTS_INSTANCING_ON
+    #pragma target 4.5
+    #endif
 
     struct Attributes
     {
@@ -11,6 +16,10 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/MaskPass"
         
         #if USE_CUTOUT
         float2 cutoutUV : TEXCOORD0;
+        #endif
+
+        #if DOTS_INSTANCING_ON
+        UNITY_VERTEX_INPUT_INSTANCE_ID
         #endif
     };
     
@@ -20,6 +29,10 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/MaskPass"
 
         #if USE_CUTOUT
         float2 cutoutUV : TEXCOORD0;
+        #endif
+
+        #if DOTS_INSTANCING_ON
+        UNITY_VERTEX_INPUT_INSTANCE_ID
         #endif
     };
 
@@ -37,7 +50,17 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/MaskPass"
     Varyings vert(Attributes IN)
     {
         Varyings OUT;
-        OUT.positionCS = TransformObjectToHClip(IN.positionOS.xyz);
+
+        #if DOTS_INSTANCING_ON
+        UNITY_SETUP_INSTANCE_ID(IN);
+        UNITY_TRANSFER_INSTANCE_ID(IN, OUT);
+        #endif
+
+        #if DOTS_INSTANCING_ON
+            OUT.positionCS = GetVertexPositionInputs(IN.positionOS.xyz).positionCS;
+        #else
+            OUT.positionCS = TransformObjectToHClip(IN.positionOS.xyz);
+        #endif
 
         #if USE_CUTOUT
         OUT.cutoutUV = TRANSFORM_TEX(IN.cutoutUV, _CutoutTexture);
@@ -48,6 +71,10 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/MaskPass"
     
     float4 frag(Varyings IN) : SV_Target
     {
+        #if DOTS_INSTANCING_ON
+        UNITY_SETUP_INSTANCE_ID(IN);
+        #endif
+
         #if USE_CUTOUT
         float4 cutoutSample = SAMPLE_TEXTURE2D_X(_CutoutTexture, sampler_CutoutTexture, IN.cutoutUV);
         clip(cutoutSample[_CutoutChannel] - _CutoutThreshold);
