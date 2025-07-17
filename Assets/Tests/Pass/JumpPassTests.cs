@@ -9,13 +9,13 @@ namespace SHADERGEAR.OutlineEngine.Tests
         [Test]
         public void CreatingDoesNotThrow()
         {
-            new JumpPass(RenderPassEvent.BeforeRenderingPostProcessing, 3);
+            new JumpPass(RenderPassEvent.BeforeRenderingPostProcessing, new OutlineSettings());
         }
 
         [Test]
         public void DisposingDoesNotThrow()
         {
-            var jumpPass = new JumpPass(RenderPassEvent.BeforeRenderingPostProcessing, 3);
+            var jumpPass = new JumpPass(RenderPassEvent.BeforeRenderingPostProcessing, new OutlineSettings());
             jumpPass.Dispose();
         }
 

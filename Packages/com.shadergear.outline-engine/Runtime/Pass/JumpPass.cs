@@ -1,30 +1,45 @@
-using UnityEngine.Rendering.Universal;
-using System;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.Rendering.RenderGraphModule;
 using UnityEngine.Experimental.Rendering;
+using System;
 
 namespace SHADERGEAR.OutlineEngine
 {
     internal class JumpPass : ScriptableRenderPass, IDisposable
     {
         Material material;
+        OutlineSettings outline;
         int width;
         int steps;
 
-        public JumpPass(RenderPassEvent renderPassEvent, int width)
+        public JumpPass(RenderPassEvent renderPassEvent, OutlineSettings outline)
         {
             this.renderPassEvent = renderPassEvent;
-            this.width = width;
+            this.outline = outline;
+
+            ReloadWidth();
+            outline.WidthChanged += ReloadWidth;
 
             var shader = Resources.Load<Shader>("OutlineEngine/JumpPass");
             material = CoreUtils.CreateEngineMaterial(shader);
-            steps = (int)Mathf.Log(width, 2) + 1;
+        }
+
+        void ReloadWidth()
+        {
+            width = outline.Width;
+            steps = GetNumberOfSteps(width);
+        }
+
+        static int GetNumberOfSteps(int width)
+        {
+            return (int)Mathf.Log(width, 2) + 1;
         }
 
         public void Dispose()
         {
+            outline.WidthChanged -= ReloadWidth;
             CoreUtils.Destroy(material);
         }
 

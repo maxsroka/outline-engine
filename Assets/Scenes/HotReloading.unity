@@ -378,6 +378,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   outlineEngine: {fileID: 2985853697613044576, guid: f288ae1f4751b564a96ac7587541f7a2, type: 2}
+  width: 34
 --- !u!1 &1579935743
 GameObject:
   m_ObjectHideFlags: 0

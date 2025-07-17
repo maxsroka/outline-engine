@@ -107,15 +107,15 @@ namespace SHADERGEAR.OutlineEngine.Editor
                     break;
 
                 case OutlineStyle.Color:
-                    DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.Width));
+                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.Width).ToLower());
                     DrawField(nameof(Engine.Outline), nameof(Engine.Outline.Color).ToLower());
                     DrawField(nameof(Engine.Outline), nameof(Engine.Outline.Softness).ToLower());
                     break;
 
                 case OutlineStyle.Texture:
-                    DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.Width));
-                    DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.Color));
-                    DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.Softness));
+                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.Width).ToLower());
+                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.Color).ToLower());
+                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.Softness).ToLower());
 
                     EditorGUILayout.LabelField(new GUIContent("Texture", "Settings that affect how the outline's texture looks like."), EditorStyles.boldLabel);
                     DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.TextureSource), new("Source"));

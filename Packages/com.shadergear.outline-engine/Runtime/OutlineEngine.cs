@@ -49,10 +49,9 @@ namespace SHADERGEAR.OutlineEngine
 
             Profiler.BeginSample("Validate");
             Rendering.Validate();
-            Outline.Validate();
             Overlay.Validate();
             Profiler.EndSample();
-            
+
             if (!UsesOutlinePass && !UsesOverlayPass) return;
 
             var renderPassEvent = Rendering.GetRenderPassEvent();
@@ -67,7 +66,7 @@ namespace SHADERGEAR.OutlineEngine
                 occlusionPass = new(renderPassEvent, Rendering.Occluders);
                 Profiler.EndSample();
             }
-            
+
             Profiler.BeginSample("MaskPass.MaskPass");
             maskPass = new(renderPassEvent, Rendering.Targets, Rendering.Occlusion, Rendering.Cutout,
                 Rendering.CutoutTexture, Rendering.CutoutThreshold, Rendering.CutoutChannel);
@@ -76,7 +75,7 @@ namespace SHADERGEAR.OutlineEngine
             if (UsesOutlinePass)
             {
                 Profiler.BeginSample("JumpPass.JumpPass");
-                jumpPass = new(renderPassEvent, Outline.Width);
+                jumpPass = new(renderPassEvent, Outline);
                 Profiler.EndSample();
 
                 Profiler.BeginSample("OutlinePass.OutlinePass");

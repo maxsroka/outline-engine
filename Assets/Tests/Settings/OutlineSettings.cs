@@ -15,7 +15,6 @@ namespace SHADERGEAR.OutlineEngine.Tests
         {
             var settings = new OutlineSettings();
             settings.Width = 0;
-            settings.Validate();
 
             Assert.AreEqual(1, settings.Width);
         }
@@ -26,11 +25,9 @@ namespace SHADERGEAR.OutlineEngine.Tests
             var settings = new OutlineSettings();
             
             settings.Softness = -1;
-            settings.Validate();
             Assert.AreEqual(0, settings.Softness);
 
             settings.Softness = 2;
-            settings.Validate();
             Assert.AreEqual(1, settings.Softness);
         }
     }

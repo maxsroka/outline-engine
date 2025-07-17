@@ -1,5 +1,6 @@
 using UnityEngine;
 using System;
+using UnityEngine.Serialization;
 
 namespace SHADERGEAR.OutlineEngine
 {
@@ -18,17 +19,34 @@ namespace SHADERGEAR.OutlineEngine
         [field: Tooltip("Whether to render the outline using a color, a texture or not at all.")]
         public OutlineStyle Style { get; set; } = OutlineStyle.Color;
 
+        [SerializeField]
+        [Min(1)]
+        [Tooltip("The outline's width in pixels.")]
+        [FormerlySerializedAs("<Width>k__BackingField")]
+        int width = 1;
+
+        internal event OutlineSettingChangedDelegate WidthChanged;
+        
         /// <summary>
         /// The outline's width in pixels.
         /// </summary>
-        [field: SerializeField]
-        [field: Min(1)]
-        [field: Tooltip("The outline's width in pixels.")]
-        public int Width { get; set; } = 1;
+        public int Width
+        {
+            get
+            {
+                return width;
+            }
+            set
+            {
+                width = Mathf.Max(1, value);
+                WidthChanged?.Invoke();
+            }
+        }
 
         [SerializeField]
         [ColorUsage(showAlpha: true, hdr: true)]
         [Tooltip("The outline's color.")]
+        [FormerlySerializedAs("<Color>k__BackingField")]
         Color color = Color.white;
 
         internal event OutlineSettingChangedDelegate ColorChanged;
@@ -54,6 +72,7 @@ namespace SHADERGEAR.OutlineEngine
         [SerializeField]
         [Range(0f, 1f)]
         [Tooltip("The outline's softness.")]
+        [FormerlySerializedAs("<Softness>k__BackingField")]
         float softness = 0.05f;
 
         /// <summary>
@@ -113,21 +132,5 @@ namespace SHADERGEAR.OutlineEngine
         [field: SerializeField]
         [field: Tooltip("The direction of the outline's texture animation in degrees.")]
         public float TextureAnimationDirection { get; set; } = 0f;
-
-        /// <summary>
-        /// Checks whether outline settings are valid and changes them if necessary.
-        /// </summary>
-        public void Validate()
-        {
-            ValidateWidth();
-        }
-
-        /// <summary>
-        /// Makes width at least 1.
-        /// </summary>
-        void ValidateWidth()
-        {
-            Width = Mathf.Max(1, Width);
-        }
     }
 }

@@ -19,9 +19,13 @@ namespace SHADERGEAR.OutlineEngine
             var shader = Resources.Load<Shader>("OutlineEngine/OutlinePass");
             material = CoreUtils.CreateEngineMaterial(shader);
 
-            material.SetInteger("_Width", outline.Width);
+            ReloadWidth();
             ReloadColor();
             ReloadSoftness();
+
+            outline.ColorChanged += ReloadColor;
+            outline.SoftnessChanged += ReloadSoftness;
+            outline.WidthChanged += ReloadWidth;
 
             if (outline.Style == OutlineStyle.Texture && outline.TextureSource != null)
             {
@@ -33,27 +37,30 @@ namespace SHADERGEAR.OutlineEngine
                 material.SetFloat("_TextureAnimationSpeed", outline.TextureAnimationSpeed);
                 material.SetFloat("_TextureAnimationDirection", outline.TextureAnimationDirection);
             }
-
-            outline.ColorChanged += ReloadColor;
-            outline.SoftnessChanged += ReloadSoftness;
         }
 
         public void Dispose()
         {
             outline.ColorChanged -= ReloadColor;
             outline.SoftnessChanged -= ReloadSoftness;
+            outline.WidthChanged -= ReloadWidth;
             CoreUtils.Destroy(material);
+        }
+
+        void ReloadWidth()
+        {
+            material.SetInteger("_Width", outline.Width);
         }
 
         void ReloadColor()
         {
-            material?.SetColor("_Color", outline.Color);
+            material.SetColor("_Color", outline.Color);
         }
 
         void ReloadSoftness()
         {
             var softness = outline.Width > 1 ? outline.Softness : 0;
-            material?.SetFloat("_Softness", softness);
+            material.SetFloat("_Softness", softness);
         }
 
         class PassData
