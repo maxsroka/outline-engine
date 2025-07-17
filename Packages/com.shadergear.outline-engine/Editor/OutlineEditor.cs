@@ -20,17 +20,25 @@ namespace SHADERGEAR.OutlineEngine.Editor
 
             EditorGUILayout.PropertyField(child, content);
         }
+        
+        void DrawField(string parentPropertyName, string childFieldName, GUIContent content = null)
+        {
+            var parent = serializedObject.FindProperty(GetBackingField(parentPropertyName)); 
+            var child = parent.FindPropertyRelative(childFieldName); 
+
+            EditorGUILayout.PropertyField(child, content);
+        }
 
         public override void OnInspectorGUI()
         {
             DrawToolbar();
 
-            switch(Engine.Tab)
+            switch (Engine.Tab)
             {
                 case 0:
                     DrawRenderingTab();
                     break;
-                
+
                 case 1:
                     DrawOutlineTab();
                     break;
@@ -100,8 +108,8 @@ namespace SHADERGEAR.OutlineEngine.Editor
 
                 case OutlineStyle.Color:
                     DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.Width));
-                    DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.Color));
-                    DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.Softness));
+                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.Color).ToLower());
+                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.Softness).ToLower());
                     break;
 
                 case OutlineStyle.Texture:

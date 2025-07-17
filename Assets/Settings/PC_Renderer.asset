@@ -26,9 +26,8 @@ MonoBehaviour:
     probeVolumeBlendStatesCS: {fileID: 7200000, guid: b9a23f869c4fd45f19c5ada54dd82176, type: 3}
   m_RendererFeatures:
   - {fileID: 7833122117494664109}
-  - {fileID: 7201449814515685458}
-  - {fileID: 6646687109173948412}
-  m_RendererFeatureMap: ad6b866f10d7b46c5298028e73b0f063fc2f7bcbb5c63d5c
+  - {fileID: 2985853697613044576}
+  m_RendererFeatureMap: ad6b866f10d7b46c601b83451ee26f29
   m_UseNativeRenderPass: 1
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
@@ -54,7 +53,7 @@ MonoBehaviour:
   m_DepthTextureFormat: 0
   m_AccurateGbufferNormals: 0
   m_IntermediateTextureMode: 0
---- !u!114 &6646687109173948412
+--- !u!114 &2985853697613044576
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -64,27 +63,27 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
-  m_Name: OutlineEngine
+  m_Name: HotReloadingFeat
   m_EditorClassIdentifier: 
   m_Active: 1
   <Rendering>k__BackingField:
     <Targets>k__BackingField:
       serializedVersion: 0
-      m_Bits: 4
+      m_Bits: 1
     <Event>k__BackingField: 0
     <Occlusion>k__BackingField: 0
     <Occluders>k__BackingField:
       serializedVersion: 0
-      m_Bits: 506
+      m_Bits: 510
     <Cutout>k__BackingField: 0
     <CutoutTexture>k__BackingField: {fileID: 0}
     <CutoutThreshold>k__BackingField: 0.001
     <CutoutChannel>k__BackingField: 3
   <Outline>k__BackingField:
     <Style>k__BackingField: 1
-    <Width>k__BackingField: 1
-    <Color>k__BackingField: {r: 1, g: 0, b: 0, a: 1}
-    <Softness>k__BackingField: 0.05
+    <Width>k__BackingField: 10
+    color: {r: 0.0027782896, g: 0.0036537652, b: 0.0036477547, a: 1}
+    softness: 0
     <TextureSource>k__BackingField: {fileID: 0}
     <TextureScale>k__BackingField: {x: 1, y: 1}
     <TextureOffset>k__BackingField: {x: 0, y: 0}
@@ -101,53 +100,6 @@ MonoBehaviour:
     <TextureAnimationSpeed>k__BackingField: 0
     <TextureAnimationDirection>k__BackingField: 0
   <Tab>k__BackingField: 1
---- !u!114 &7201449814515685458
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
-  m_Name: OutlineEngine
-  m_EditorClassIdentifier: 
-  m_Active: 1
-  <Rendering>k__BackingField:
-    <Targets>k__BackingField:
-      serializedVersion: 0
-      m_Bits: 2
-    <Event>k__BackingField: 0
-    <Occlusion>k__BackingField: 0
-    <Occluders>k__BackingField:
-      serializedVersion: 0
-      m_Bits: 508
-    <Cutout>k__BackingField: 0
-    <CutoutTexture>k__BackingField: {fileID: 0}
-    <CutoutThreshold>k__BackingField: 0.001
-    <CutoutChannel>k__BackingField: 3
-  <Outline>k__BackingField:
-    <Style>k__BackingField: 1
-    <Width>k__BackingField: 3
-    <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
-    <Softness>k__BackingField: 0.076
-    <TextureSource>k__BackingField: {fileID: 0}
-    <TextureScale>k__BackingField: {x: 1, y: 1}
-    <TextureOffset>k__BackingField: {x: 0, y: 0}
-    <TextureRotation>k__BackingField: 0
-    <TextureAnimationSpeed>k__BackingField: 0
-    <TextureAnimationDirection>k__BackingField: 0
-  <Overlay>k__BackingField:
-    <Style>k__BackingField: 0
-    <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
-    <TextureSource>k__BackingField: {fileID: 2800000, guid: 1f34679adae863445b394c02c5355b47, type: 3}
-    <TextureScale>k__BackingField: {x: 64, y: 64}
-    <TextureOffset>k__BackingField: {x: 0, y: 0}
-    <TextureRotation>k__BackingField: 0
-    <TextureAnimationSpeed>k__BackingField: 5
-    <TextureAnimationDirection>k__BackingField: 0
-  <Tab>k__BackingField: 0
 --- !u!114 &7833122117494664109
 MonoBehaviour:
   m_ObjectHideFlags: 0

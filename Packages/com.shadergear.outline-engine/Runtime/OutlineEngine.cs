@@ -40,6 +40,7 @@ namespace SHADERGEAR.OutlineEngine
             return !cameraType.HasFlag(CameraType.Preview) && !cameraType.HasFlag(CameraType.Reflection);
         }
 
+        [System.Obsolete("Refresh() is no longer necessary. Changes are refreshed automatically.")]
         public void Refresh() => Create();
 
         public override void Create()

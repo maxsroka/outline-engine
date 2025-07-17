@@ -9,18 +9,19 @@ namespace SHADERGEAR.OutlineEngine
     internal class OutlinePass : ScriptableRenderPass, IDisposable
     {
         Material material;
-        
+        OutlineSettings outline;
+
         public OutlinePass(RenderPassEvent renderPassEvent, OutlineSettings outline)
         {
             this.renderPassEvent = renderPassEvent;
+            this.outline = outline;
 
             var shader = Resources.Load<Shader>("OutlineEngine/OutlinePass");
             material = CoreUtils.CreateEngineMaterial(shader);
-            material.SetInteger("_Width", outline.Width);
-            material.SetColor("_Color", outline.Color);
 
-            var softness = outline.Width > 1 ? outline.Softness : 0;
-            material.SetFloat("_Softness", softness);
+            material.SetInteger("_Width", outline.Width);
+            ReloadColor();
+            ReloadSoftness();
 
             if (outline.Style == OutlineStyle.Texture && outline.TextureSource != null)
             {
@@ -32,11 +33,27 @@ namespace SHADERGEAR.OutlineEngine
                 material.SetFloat("_TextureAnimationSpeed", outline.TextureAnimationSpeed);
                 material.SetFloat("_TextureAnimationDirection", outline.TextureAnimationDirection);
             }
+
+            outline.ColorChanged += ReloadColor;
+            outline.SoftnessChanged += ReloadSoftness;
         }
 
         public void Dispose()
         {
+            outline.ColorChanged -= ReloadColor;
+            outline.SoftnessChanged -= ReloadSoftness;
             CoreUtils.Destroy(material);
+        }
+
+        void ReloadColor()
+        {
+            material?.SetColor("_Color", outline.Color);
+        }
+
+        void ReloadSoftness()
+        {
+            var softness = outline.Width > 1 ? outline.Softness : 0;
+            material?.SetFloat("_Softness", softness);
         }
 
         class PassData

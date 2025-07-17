@@ -9,6 +9,8 @@ namespace SHADERGEAR.OutlineEngine
     [Serializable]
     public class OutlineSettings
     {
+        internal delegate void OutlineSettingChangedDelegate();
+
         /// <summary>
         /// Whether to render the outline using a color, a texture or not at all.
         /// </summary>
@@ -23,22 +25,52 @@ namespace SHADERGEAR.OutlineEngine
         [field: Min(1)]
         [field: Tooltip("The outline's width in pixels.")]
         public int Width { get; set; } = 1;
-        
+
+        [SerializeField]
+        [ColorUsage(showAlpha: true, hdr: true)]
+        [Tooltip("The outline's color.")]
+        Color color = Color.white;
+
+        internal event OutlineSettingChangedDelegate ColorChanged;
+
         /// <summary>
         /// The outline's color.
         /// </summary>
-        [field: SerializeField]
-        [field: ColorUsage(showAlpha: true, hdr: true)]
-        [field: Tooltip("The outline's color.")]
-        public Color Color { get; set; } = Color.white;
+        public Color Color
+        {
+            get
+            {
+                return color;
+            }
+            set
+            {
+                color = value;
+                ColorChanged?.Invoke();
+            }
+        }
+
+        internal event OutlineSettingChangedDelegate SoftnessChanged;
+
+        [SerializeField]
+        [Range(0f, 1f)]
+        [Tooltip("The outline's softness.")]
+        float softness = 0.05f;
 
         /// <summary>
         /// The outline's softness.
         /// </summary>
-        [field: SerializeField]
-        [field: Range(0f, 1f)]
-        [field: Tooltip("The outline's softness.")]
-        public float Softness { get; set; } = 0.05f;
+        public float Softness
+        {
+            get
+            {
+                return softness;
+            }
+            set
+            {
+                softness = Mathf.Clamp01(value);
+                SoftnessChanged?.Invoke();
+            }
+        }
 
         /// <summary>
         /// The outline's texture.
@@ -88,7 +120,6 @@ namespace SHADERGEAR.OutlineEngine
         public void Validate()
         {
             ValidateWidth();
-            ValidateSoftness();
         }
 
         /// <summary>
@@ -97,14 +128,6 @@ namespace SHADERGEAR.OutlineEngine
         void ValidateWidth()
         {
             Width = Mathf.Max(1, Width);
-        }
-
-        /// <summary>
-        /// Clamps softness between 0 and 1.
-        /// </summary>
-        void ValidateSoftness()
-        {
-            Softness = Mathf.Clamp01(Softness);
         }
     }
 }
