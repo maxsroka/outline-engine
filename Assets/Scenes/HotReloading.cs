@@ -5,6 +5,12 @@ public class HotReloading : MonoBehaviour
 {
     [SerializeField] OutlineEngine outlineEngine;
     [SerializeField] int width;
+    [SerializeField] Texture2D texSrc;
+    [SerializeField] Vector2 texScale;
+    [SerializeField] Vector2 texOffset;
+    [SerializeField] float texRot;
+    [SerializeField] float texAnimSpeed;
+    [SerializeField] float texAnimDir;
 
     void Start()
     {
@@ -13,11 +19,12 @@ public class HotReloading : MonoBehaviour
 
     void Update()
     {
-        // outlineEngine.Outline.Color = Random.ColorHSV();
-        // outlineEngine.Outline.Softness = Random.Range(0f, 1f);
-        // outlineEngine.Outline.Width = Mathf.RoundToInt(outlineEngine.Outline.Width + Time.deltaTime * 25);
-        // outlineEngine.outlinePass.material.SetColor("_Color", outlineEngine.Outline.Color);
-        // outlineEngine.Refresh();
-        outlineEngine.Outline.Width = Random.Range(1, 100);
+        outlineEngine.Outline.Width = width;
+        outlineEngine.Outline.TextureScale = texScale;
+        outlineEngine.Outline.TextureOffset = texOffset;
+        outlineEngine.Outline.TextureSource = texSrc;
+        outlineEngine.Outline.TextureRotation = texRot;
+        outlineEngine.Outline.TextureAnimationSpeed = texAnimSpeed;
+        outlineEngine.Outline.TextureAnimationDirection = texAnimDir;
     }
 }

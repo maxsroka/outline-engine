@@ -10,7 +10,7 @@ namespace SHADERGEAR.OutlineEngine
     [Serializable]
     public class OutlineSettings
     {
-        internal delegate void OutlineSettingChangedDelegate();
+        internal delegate void OutlineChanged();
 
         /// <summary>
         /// Whether to render the outline using a color, a texture or not at all.
@@ -25,7 +25,7 @@ namespace SHADERGEAR.OutlineEngine
         [FormerlySerializedAs("<Width>k__BackingField")]
         int width = 1;
 
-        internal event OutlineSettingChangedDelegate WidthChanged;
+        internal event OutlineChanged WidthChanged;
         
         /// <summary>
         /// The outline's width in pixels.
@@ -49,7 +49,7 @@ namespace SHADERGEAR.OutlineEngine
         [FormerlySerializedAs("<Color>k__BackingField")]
         Color color = Color.white;
 
-        internal event OutlineSettingChangedDelegate ColorChanged;
+        internal event OutlineChanged ColorChanged;
 
         /// <summary>
         /// The outline's color.
@@ -67,7 +67,7 @@ namespace SHADERGEAR.OutlineEngine
             }
         }
 
-        internal event OutlineSettingChangedDelegate SoftnessChanged;
+        internal event OutlineChanged SoftnessChanged;
 
         [SerializeField]
         [Range(0f, 1f)]
@@ -91,46 +91,132 @@ namespace SHADERGEAR.OutlineEngine
             }
         }
 
+        internal event OutlineChanged TextureChanged;
+
+        [SerializeField]
+        [Tooltip("The outline's texture.")]
+        [FormerlySerializedAs("<TextureSource>k__BackingField")]
+        Texture2D textureSource = null;
+
         /// <summary>
         /// The outline's texture.
         /// </summary>
-        [field: SerializeField]
-        [field: Tooltip("The outline's texture.")]
-        public Texture2D TextureSource { get; set; } = null;
+        public Texture2D TextureSource
+        {
+            get
+            {
+                return textureSource;
+            }
+            set
+            {
+                textureSource = value;
+                TextureChanged?.Invoke();
+            }
+        }
+
+        [SerializeField]
+        [Tooltip("The scale of the outline's texture.")]
+        [FormerlySerializedAs("<TextureScale>k__BackingField")]
+        Vector2 textureScale = Vector2.one;
 
         /// <summary>
         /// The scale of the outline's texture.
         /// </summary>
-        [field: SerializeField]
-        [field: Tooltip("The scale of the outline's texture.")]
-        public Vector2 TextureScale { get; set; } = Vector2.one;
+        public Vector2 TextureScale
+        {
+            get
+            {
+                return textureScale;
+            }
+            set
+            {
+                textureScale = value;
+                TextureChanged?.Invoke();
+            }
+        }
+
+        [SerializeField]
+        [Tooltip("The offset of the outline's texture.")]
+        [FormerlySerializedAs("<TextureOffset>k__BackingField")]
+        Vector2 textureOffset = Vector2.zero;
 
         /// <summary>
         /// The offset of the outline's texture.
         /// </summary>
-        [field: SerializeField]
-        [field: Tooltip("The offset of the outline's texture.")]
-        public Vector2 TextureOffset { get; set; } = Vector2.zero;
+        public Vector2 TextureOffset
+        {
+            get
+            {
+                return textureOffset;
+            }
+            set
+            {
+                textureOffset = value;
+                TextureChanged?.Invoke();
+            }
+        }
+
+        [SerializeField]
+        [Tooltip("The rotation of the outline's texture.")]
+        [FormerlySerializedAs("<TextureRotation>k__BackingField")]
+        float textureRotation = 0f;
 
         /// <summary>
         /// The rotation of the outline's texture.
         /// </summary>
-        [field: SerializeField]
-        [field: Tooltip("The rotation of the outline's texture.")]
-        public float TextureRotation { get; set; } = 0f;
+        public float TextureRotation
+        {
+            get
+            {
+                return textureRotation;
+            }
+            set
+            {
+                textureRotation = value;
+                TextureChanged?.Invoke();
+            }
+        }
+
+        [SerializeField]
+        [Tooltip("The speed of the outline's texture animation.")]
+        [FormerlySerializedAs("<TextureAnimationSpeed>k__BackingField")]
+        float textureAnimationSpeed = 0f;
 
         /// <summary>
         /// The speed of the outline's texture animation.
         /// </summary>
-        [field: SerializeField]
-        [field: Tooltip("The speed of the outline's texture animation.")]
-        public float TextureAnimationSpeed { get; set; } = 0f;
+        public float TextureAnimationSpeed
+        {
+            get
+            {
+                return textureAnimationSpeed;
+            }
+            set
+            {
+                textureAnimationSpeed = value;
+                TextureChanged?.Invoke();
+            }
+        }
+
+        [SerializeField]
+        [Tooltip("The direction of the outline's texture animation in degrees.")]
+        [FormerlySerializedAs("<TextureAnimationDirection>k__BackingField")]
+        float textureAnimationDirection = 0f;
 
         /// <summary>
         /// The direction of the outline's texture animation in degrees.
         /// </summary>
-        [field: SerializeField]
-        [field: Tooltip("The direction of the outline's texture animation in degrees.")]
-        public float TextureAnimationDirection { get; set; } = 0f;
+        public float TextureAnimationDirection
+        {
+            get
+            {
+                return textureAnimationDirection;
+            }
+            set
+            {
+                textureAnimationDirection = value;
+                TextureChanged?.Invoke();
+            }
+        }
     }
 }

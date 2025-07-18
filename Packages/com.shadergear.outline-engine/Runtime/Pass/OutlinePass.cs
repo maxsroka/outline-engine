@@ -9,6 +9,7 @@ namespace SHADERGEAR.OutlineEngine
     internal class OutlinePass : ScriptableRenderPass, IDisposable
     {
         Material material;
+        Shader shader;
         OutlineSettings outline;
 
         public OutlinePass(RenderPassEvent renderPassEvent, OutlineSettings outline)
@@ -16,27 +17,18 @@ namespace SHADERGEAR.OutlineEngine
             this.renderPassEvent = renderPassEvent;
             this.outline = outline;
 
-            var shader = Resources.Load<Shader>("OutlineEngine/OutlinePass");
+            shader = Resources.Load<Shader>("OutlineEngine/OutlinePass");
             material = CoreUtils.CreateEngineMaterial(shader);
 
             ReloadWidth();
             ReloadColor();
             ReloadSoftness();
+            ReloadTexture();
 
             outline.ColorChanged += ReloadColor;
             outline.SoftnessChanged += ReloadSoftness;
             outline.WidthChanged += ReloadWidth;
-
-            if (outline.Style == OutlineStyle.Texture && outline.TextureSource != null)
-            {
-                material.SetKeyword(new LocalKeyword(shader, "USE_TEXTURE"), true);
-                material.SetTexture("_TextureSource", outline.TextureSource);
-                material.SetTextureScale("_TextureSource", outline.TextureScale);
-                material.SetTextureOffset("_TextureSource", outline.TextureOffset);
-                material.SetFloat("_TextureRotation", outline.TextureRotation);
-                material.SetFloat("_TextureAnimationSpeed", outline.TextureAnimationSpeed);
-                material.SetFloat("_TextureAnimationDirection", outline.TextureAnimationDirection);
-            }
+            outline.TextureChanged += ReloadTexture;
         }
 
         public void Dispose()
@@ -44,6 +36,8 @@ namespace SHADERGEAR.OutlineEngine
             outline.ColorChanged -= ReloadColor;
             outline.SoftnessChanged -= ReloadSoftness;
             outline.WidthChanged -= ReloadWidth;
+            outline.TextureChanged -= ReloadTexture;
+            
             CoreUtils.Destroy(material);
         }
 
@@ -61,6 +55,20 @@ namespace SHADERGEAR.OutlineEngine
         {
             var softness = outline.Width > 1 ? outline.Softness : 0;
             material.SetFloat("_Softness", softness);
+        }
+
+        void ReloadTexture()
+        {
+            if (outline.Style == OutlineStyle.Texture && outline.TextureSource != null)
+            {
+                material.SetKeyword(new LocalKeyword(shader, "USE_TEXTURE"), true);
+                material.SetTexture("_TextureSource", outline.TextureSource);
+                material.SetTextureScale("_TextureSource", outline.TextureScale);
+                material.SetTextureOffset("_TextureSource", outline.TextureOffset);
+                material.SetFloat("_TextureRotation", outline.TextureRotation);
+                material.SetFloat("_TextureAnimationSpeed", outline.TextureAnimationSpeed);
+                material.SetFloat("_TextureAnimationDirection", outline.TextureAnimationDirection);
+            }
         }
 
         class PassData

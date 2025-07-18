@@ -12,6 +12,7 @@ namespace SHADERGEAR.OutlineEngine.Editor
         OutlineEngine Engine => target as OutlineEngine;
 
         static string GetBackingField(string propertyName) => $"<{propertyName}>k__BackingField";
+        static string PascalToCamelCase(string pascalCase) => char.ToLower(pascalCase[0]) + pascalCase.Substring(1);
 
         void DrawProperty(string parentPropertyName, string childPropertyName, GUIContent content = null)
         {
@@ -24,7 +25,7 @@ namespace SHADERGEAR.OutlineEngine.Editor
         void DrawField(string parentPropertyName, string childFieldName, GUIContent content = null)
         {
             var parent = serializedObject.FindProperty(GetBackingField(parentPropertyName)); 
-            var child = parent.FindPropertyRelative(childFieldName); 
+            var child = parent.FindPropertyRelative(PascalToCamelCase(childFieldName)); 
 
             EditorGUILayout.PropertyField(child, content);
         }
@@ -107,24 +108,24 @@ namespace SHADERGEAR.OutlineEngine.Editor
                     break;
 
                 case OutlineStyle.Color:
-                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.Width).ToLower());
-                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.Color).ToLower());
-                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.Softness).ToLower());
+                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.Width));
+                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.Color));
+                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.Softness));
                     break;
 
                 case OutlineStyle.Texture:
-                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.Width).ToLower());
-                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.Color).ToLower());
-                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.Softness).ToLower());
+                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.Width));
+                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.Color));
+                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.Softness));
 
                     EditorGUILayout.LabelField(new GUIContent("Texture", "Settings that affect how the outline's texture looks like."), EditorStyles.boldLabel);
-                    DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.TextureSource), new("Source"));
-                    DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.TextureScale), new("Scale"));
-                    DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.TextureOffset), new("Offset"));
-                    DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.TextureRotation), new("Rotation"));
+                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.TextureSource), new("Source"));
+                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.TextureScale), new("Scale"));
+                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.TextureOffset), new("Offset"));
+                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.TextureRotation), new("Rotation"));
                     EditorGUILayout.LabelField(new GUIContent("Animation", "Settings that affect how the outline's texture is animated."), EditorStyles.boldLabel);
-                    DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.TextureAnimationSpeed), new("Speed"));
-                    DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.TextureAnimationDirection), new("Direction"));
+                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.TextureAnimationSpeed), new("Speed"));
+                    DrawField(nameof(Engine.Outline), nameof(Engine.Outline.TextureAnimationDirection), new("Direction"));
                     break;
             }
         }

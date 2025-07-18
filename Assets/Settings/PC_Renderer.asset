@@ -80,16 +80,16 @@ MonoBehaviour:
     <CutoutThreshold>k__BackingField: 0.001
     <CutoutChannel>k__BackingField: 3
   <Outline>k__BackingField:
-    <Style>k__BackingField: 1
-    width: 36
+    <Style>k__BackingField: 2
+    width: 1
     color: {r: 1, g: 1, b: 1, a: 1}
     softness: 0
-    <TextureSource>k__BackingField: {fileID: 0}
-    <TextureScale>k__BackingField: {x: 1, y: 1}
-    <TextureOffset>k__BackingField: {x: 0, y: 0}
-    <TextureRotation>k__BackingField: 0
-    <TextureAnimationSpeed>k__BackingField: 0
-    <TextureAnimationDirection>k__BackingField: 0
+    textureSource: {fileID: 0}
+    textureScale: {x: 0, y: 0}
+    textureOffset: {x: 0, y: 0}
+    textureRotation: 0
+    textureAnimationSpeed: 0
+    textureAnimationDirection: 0
   <Overlay>k__BackingField:
     <Style>k__BackingField: 0
     <Color>k__BackingField: {r: 0.5377358, g: 0.5377358, b: 0.5377358, a: 1}
