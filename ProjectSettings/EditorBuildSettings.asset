@@ -5,9 +5,9 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 0
-    path: Assets/Samples/Outline Engine/1.0.0/Chess Demo/Demo.unity
-    guid: 85ebd4fa809120f4782c0c7d5db2419e
+  - enabled: 1
+    path: Assets/Tests/WidthTest/WidthTest.unity
+    guid: ce69deca246fa6a45b440fa48a06d36c
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -4,7 +4,9 @@
     "references": [
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
-        "SHADERGEAR.OutlineEngine.Runtime"
+        "SHADERGEAR.OutlineEngine.Runtime",
+        "UnityEngine.TestTools.Graphics",
+        "UnityEditor.TestTools.Graphics"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
