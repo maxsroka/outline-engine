@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
-  m_Name: ColorTestHDR
+  m_Name: SoftnessTest5
   m_EditorClassIdentifier: 
   m_Active: 1
   <Rendering>k__BackingField:
@@ -57,7 +57,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
-  m_Name: ColorTestBlack
+  m_Name: SoftnessTest9
   m_EditorClassIdentifier: 
   m_Active: 1
   <Rendering>k__BackingField:
@@ -104,7 +104,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
-  m_Name: ColotTestTransparencyFull
+  m_Name: SoftnessTest8
   m_EditorClassIdentifier: 
   m_Active: 1
   <Rendering>k__BackingField:
@@ -211,7 +211,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
-  m_Name: ColorTestHDRMinus
+  m_Name: SoftnessTest6
   m_EditorClassIdentifier: 
   m_Active: 1
   <Rendering>k__BackingField:
@@ -258,7 +258,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
-  m_Name: ColorTestBlue
+  m_Name: SoftnessTest4
   m_EditorClassIdentifier: 
   m_Active: 1
   <Rendering>k__BackingField:
@@ -305,7 +305,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
-  m_Name: ColorTestWhite
+  m_Name: SoftnessTest1
   m_EditorClassIdentifier: 
   m_Active: 1
   <Rendering>k__BackingField:
@@ -352,7 +352,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
-  m_Name: ColorTestRed
+  m_Name: SoftnessTest2
   m_EditorClassIdentifier: 
   m_Active: 1
   <Rendering>k__BackingField:
@@ -399,7 +399,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
-  m_Name: ColorTestGreen
+  m_Name: SoftnessTest3
   m_EditorClassIdentifier: 
   m_Active: 1
   <Rendering>k__BackingField:
@@ -446,7 +446,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
-  m_Name: ColotTestTransparencyHalf
+  m_Name: SoftnessTest7
   m_EditorClassIdentifier: 
   m_Active: 1
   <Rendering>k__BackingField:

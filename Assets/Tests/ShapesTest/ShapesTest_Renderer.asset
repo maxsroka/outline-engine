@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
-  m_Name: ColorTestHDR
+  m_Name: ShapeTestQuad
   m_EditorClassIdentifier: 
   m_Active: 1
   <Rendering>k__BackingField:
@@ -57,9 +57,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
-  m_Name: ColorTestBlack
+  m_Name: ShapeTestUnused
   m_EditorClassIdentifier: 
-  m_Active: 1
+  m_Active: 0
   <Rendering>k__BackingField:
     <Targets>k__BackingField:
       serializedVersion: 0
@@ -104,9 +104,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
-  m_Name: ColotTestTransparencyFull
+  m_Name: ShapeTestUnused
   m_EditorClassIdentifier: 
-  m_Active: 1
+  m_Active: 0
   <Rendering>k__BackingField:
     <Targets>k__BackingField:
       serializedVersion: 0
@@ -211,7 +211,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
-  m_Name: ColorTestHDRMinus
+  m_Name: ShapeTestPlane
   m_EditorClassIdentifier: 
   m_Active: 1
   <Rendering>k__BackingField:
@@ -258,7 +258,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
-  m_Name: ColorTestBlue
+  m_Name: ShapeTestSphere
   m_EditorClassIdentifier: 
   m_Active: 1
   <Rendering>k__BackingField:
@@ -305,7 +305,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
-  m_Name: ColorTestWhite
+  m_Name: ShapeTestCube
   m_EditorClassIdentifier: 
   m_Active: 1
   <Rendering>k__BackingField:
@@ -352,7 +352,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
-  m_Name: ColorTestRed
+  m_Name: ShapeTestCapsule
   m_EditorClassIdentifier: 
   m_Active: 1
   <Rendering>k__BackingField:
@@ -399,7 +399,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
-  m_Name: ColorTestGreen
+  m_Name: ShapeTestCylinder
   m_EditorClassIdentifier: 
   m_Active: 1
   <Rendering>k__BackingField:
@@ -446,9 +446,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
-  m_Name: ColotTestTransparencyHalf
+  m_Name: ShapeTestUnused
   m_EditorClassIdentifier: 
-  m_Active: 1
+  m_Active: 0
   <Rendering>k__BackingField:
     <Targets>k__BackingField:
       serializedVersion: 0
