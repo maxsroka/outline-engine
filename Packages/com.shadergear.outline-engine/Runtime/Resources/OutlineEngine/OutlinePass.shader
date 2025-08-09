@@ -61,7 +61,7 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/OutlinePass"
                 float dist = distance(pixel, rg);
         
                 #if !USE_TEXTURE
-                half4 color = _Color; 
+                half4 color = _Color;
                 #else
                 half4 color = sampleTextureSource(uv);
                 #endif
