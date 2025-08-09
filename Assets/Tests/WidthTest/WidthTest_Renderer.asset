@@ -30,7 +30,7 @@ MonoBehaviour:
     <Style>k__BackingField: 1
     <Width>k__BackingField: 8
     <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
-    <Softness>k__BackingField: 0.05
+    <Softness>k__BackingField: 0
     <TextureSource>k__BackingField: {fileID: 0}
     <TextureScale>k__BackingField: {x: 1, y: 1}
     <TextureOffset>k__BackingField: {x: 0, y: 0}
@@ -46,7 +46,7 @@ MonoBehaviour:
     <TextureRotation>k__BackingField: 0
     <TextureAnimationSpeed>k__BackingField: 0
     <TextureAnimationDirection>k__BackingField: 0
-  <Tab>k__BackingField: 0
+  <Tab>k__BackingField: 1
 --- !u!114 &-6434970852105579463
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -77,7 +77,7 @@ MonoBehaviour:
     <Style>k__BackingField: 1
     <Width>k__BackingField: 128
     <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
-    <Softness>k__BackingField: 0.05
+    <Softness>k__BackingField: 0
     <TextureSource>k__BackingField: {fileID: 0}
     <TextureScale>k__BackingField: {x: 1, y: 1}
     <TextureOffset>k__BackingField: {x: 0, y: 0}
@@ -93,7 +93,7 @@ MonoBehaviour:
     <TextureRotation>k__BackingField: 0
     <TextureAnimationSpeed>k__BackingField: 0
     <TextureAnimationDirection>k__BackingField: 0
-  <Tab>k__BackingField: 0
+  <Tab>k__BackingField: 1
 --- !u!114 &-3172999067378299806
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -124,7 +124,7 @@ MonoBehaviour:
     <Style>k__BackingField: 1
     <Width>k__BackingField: 64
     <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
-    <Softness>k__BackingField: 0.05
+    <Softness>k__BackingField: 0
     <TextureSource>k__BackingField: {fileID: 0}
     <TextureScale>k__BackingField: {x: 1, y: 1}
     <TextureOffset>k__BackingField: {x: 0, y: 0}
@@ -140,7 +140,7 @@ MonoBehaviour:
     <TextureRotation>k__BackingField: 0
     <TextureAnimationSpeed>k__BackingField: 0
     <TextureAnimationDirection>k__BackingField: 0
-  <Tab>k__BackingField: 0
+  <Tab>k__BackingField: 1
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -231,7 +231,7 @@ MonoBehaviour:
     <Style>k__BackingField: 1
     <Width>k__BackingField: 16
     <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
-    <Softness>k__BackingField: 0.05
+    <Softness>k__BackingField: 0
     <TextureSource>k__BackingField: {fileID: 0}
     <TextureScale>k__BackingField: {x: 1, y: 1}
     <TextureOffset>k__BackingField: {x: 0, y: 0}
@@ -247,7 +247,7 @@ MonoBehaviour:
     <TextureRotation>k__BackingField: 0
     <TextureAnimationSpeed>k__BackingField: 0
     <TextureAnimationDirection>k__BackingField: 0
-  <Tab>k__BackingField: 0
+  <Tab>k__BackingField: 1
 --- !u!114 &4193876921904047996
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -278,7 +278,7 @@ MonoBehaviour:
     <Style>k__BackingField: 1
     <Width>k__BackingField: 4
     <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
-    <Softness>k__BackingField: 0.05
+    <Softness>k__BackingField: 0
     <TextureSource>k__BackingField: {fileID: 0}
     <TextureScale>k__BackingField: {x: 1, y: 1}
     <TextureOffset>k__BackingField: {x: 0, y: 0}
@@ -294,7 +294,7 @@ MonoBehaviour:
     <TextureRotation>k__BackingField: 0
     <TextureAnimationSpeed>k__BackingField: 0
     <TextureAnimationDirection>k__BackingField: 0
-  <Tab>k__BackingField: 0
+  <Tab>k__BackingField: 1
 --- !u!114 &4630380044169773833
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -325,7 +325,7 @@ MonoBehaviour:
     <Style>k__BackingField: 1
     <Width>k__BackingField: 1
     <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
-    <Softness>k__BackingField: 0.05
+    <Softness>k__BackingField: 0
     <TextureSource>k__BackingField: {fileID: 0}
     <TextureScale>k__BackingField: {x: 1, y: 1}
     <TextureOffset>k__BackingField: {x: 0, y: 0}
@@ -341,7 +341,7 @@ MonoBehaviour:
     <TextureRotation>k__BackingField: 0
     <TextureAnimationSpeed>k__BackingField: 0
     <TextureAnimationDirection>k__BackingField: 0
-  <Tab>k__BackingField: 0
+  <Tab>k__BackingField: 1
 --- !u!114 &5751130088962539082
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -372,7 +372,7 @@ MonoBehaviour:
     <Style>k__BackingField: 1
     <Width>k__BackingField: 2
     <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
-    <Softness>k__BackingField: 0.05
+    <Softness>k__BackingField: 0
     <TextureSource>k__BackingField: {fileID: 0}
     <TextureScale>k__BackingField: {x: 1, y: 1}
     <TextureOffset>k__BackingField: {x: 0, y: 0}
@@ -388,7 +388,7 @@ MonoBehaviour:
     <TextureRotation>k__BackingField: 0
     <TextureAnimationSpeed>k__BackingField: 0
     <TextureAnimationDirection>k__BackingField: 0
-  <Tab>k__BackingField: 0
+  <Tab>k__BackingField: 1
 --- !u!114 &8517488194885512675
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -419,7 +419,7 @@ MonoBehaviour:
     <Style>k__BackingField: 1
     <Width>k__BackingField: 3
     <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
-    <Softness>k__BackingField: 0.05
+    <Softness>k__BackingField: 0
     <TextureSource>k__BackingField: {fileID: 0}
     <TextureScale>k__BackingField: {x: 1, y: 1}
     <TextureOffset>k__BackingField: {x: 0, y: 0}
@@ -435,7 +435,7 @@ MonoBehaviour:
     <TextureRotation>k__BackingField: 0
     <TextureAnimationSpeed>k__BackingField: 0
     <TextureAnimationDirection>k__BackingField: 0
-  <Tab>k__BackingField: 0
+  <Tab>k__BackingField: 1
 --- !u!114 &9064855181794526753
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -466,7 +466,7 @@ MonoBehaviour:
     <Style>k__BackingField: 1
     <Width>k__BackingField: 32
     <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
-    <Softness>k__BackingField: 0.05
+    <Softness>k__BackingField: 0
     <TextureSource>k__BackingField: {fileID: 0}
     <TextureScale>k__BackingField: {x: 1, y: 1}
     <TextureOffset>k__BackingField: {x: 0, y: 0}
@@ -482,4 +482,4 @@ MonoBehaviour:
     <TextureRotation>k__BackingField: 0
     <TextureAnimationSpeed>k__BackingField: 0
     <TextureAnimationDirection>k__BackingField: 0
-  <Tab>k__BackingField: 0
+  <Tab>k__BackingField: 1
