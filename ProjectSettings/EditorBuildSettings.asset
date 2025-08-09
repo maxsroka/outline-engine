@@ -17,6 +17,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Tests/SoftnessTest/SoftnessTest.unity
     guid: 9d60554dfa75fea40ab3fc72944b3fdd
+  - enabled: 1
+    path: Assets/Tests/EventTest/EventTest.unity
+    guid: 3a1c20ed78da3d44e9f05d7759d8075e
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

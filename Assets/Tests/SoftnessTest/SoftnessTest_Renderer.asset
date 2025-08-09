@@ -341,7 +341,7 @@ MonoBehaviour:
     <TextureRotation>k__BackingField: 0
     <TextureAnimationSpeed>k__BackingField: 0
     <TextureAnimationDirection>k__BackingField: 0
-  <Tab>k__BackingField: 1
+  <Tab>k__BackingField: 0
 --- !u!114 &5751130088962539082
 MonoBehaviour:
   m_ObjectHideFlags: 0
