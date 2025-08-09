@@ -6,7 +6,8 @@
         "UnityEditor.TestRunner",
         "SHADERGEAR.OutlineEngine.Runtime",
         "UnityEngine.TestTools.Graphics",
-        "UnityEditor.TestTools.Graphics"
+        "UnityEditor.TestTools.Graphics",
+        "Unity.RenderPipelines.Universal.Runtime"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

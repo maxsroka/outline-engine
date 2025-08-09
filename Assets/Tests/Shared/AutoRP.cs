@@ -16,4 +16,12 @@ public class AutoRP : MonoBehaviour
     {
         GraphicsSettings.defaultRenderPipeline = previousRenderpipelineAsset;
     }
+
+    void OnValidate()
+    {
+        if (Application.isPlaying && renderPipelineAsset == null)
+        {
+            Debug.LogWarning($"(AutoRP) {nameof(renderPipelineAsset)} is null", this);
+        }
+    }
 }
