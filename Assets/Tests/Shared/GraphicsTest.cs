@@ -13,7 +13,11 @@ public class GraphicsTest
     public IEnumerator Run(GraphicsTestCase testCase)
     {
         SceneManager.LoadScene(testCase.ScenePath);
-        yield return null;
+
+        for (int i = 0; i < 60; i++)
+        {
+            yield return null;
+        }
 
         var camera = Camera.main;
         Assert.NotNull(camera);
