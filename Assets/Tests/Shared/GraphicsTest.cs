@@ -1,22 +1,15 @@
 using UnityEngine;
 using UnityEngine.TestTools;
-using UnityEditor.TestTools;
-using UnityEditor.TestTools.Graphics;
 using UnityEngine.TestTools.Graphics;
 using System.Collections;
 using UnityEngine.SceneManagement;
-using UnityEngine.Rendering;
 using NUnit.Framework;
 
-public class GraphicsTest : IPrebuildSetup
+public class GraphicsTest
 {
-    public void Setup()
-    {
-        SetupGraphicsTestCases.Setup();
-    }
-
     [UnityTest]
     [UseGraphicsTestCases]
+    [PrebuildSetup("SetupGraphicsTestCases")]
     public IEnumerator Run(GraphicsTestCase testCase)
     {
         SceneManager.LoadScene(testCase.ScenePath);
