@@ -62,7 +62,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
-  m_Name: RubberDuck
+  m_Name: Entities
   m_EditorClassIdentifier: 
   m_Active: 1
   <Rendering>k__BackingField:

@@ -1,0 +1,437 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-9062045393885920831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
+  m_Name: OutlineTextureBasic
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  <Rendering>k__BackingField:
+    <Targets>k__BackingField:
+      serializedVersion: 0
+      m_Bits: 32
+    <Event>k__BackingField: 0
+    <Occlusion>k__BackingField: 0
+    <Occluders>k__BackingField:
+      serializedVersion: 0
+      m_Bits: 2014
+    <Cutout>k__BackingField: 0
+    <CutoutTexture>k__BackingField: {fileID: 0}
+    <CutoutThreshold>k__BackingField: 0.001
+    <CutoutChannel>k__BackingField: 3
+  <Outline>k__BackingField:
+    <Style>k__BackingField: 2
+    <Width>k__BackingField: 8
+    <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+    <Softness>k__BackingField: 0.05
+    <TextureSource>k__BackingField: {fileID: 2800000, guid: af32b338a0d6aae4cbd5c1bafbdf01c2, type: 3}
+    <TextureScale>k__BackingField: {x: 8, y: 8}
+    <TextureOffset>k__BackingField: {x: 0, y: 0}
+    <TextureRotation>k__BackingField: 0
+    <TextureAnimationSpeed>k__BackingField: 0
+    <TextureAnimationDirection>k__BackingField: 0
+  <Overlay>k__BackingField:
+    <Style>k__BackingField: 0
+    <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+    <TextureSource>k__BackingField: {fileID: 0}
+    <TextureScale>k__BackingField: {x: 1, y: 1}
+    <TextureOffset>k__BackingField: {x: 0, y: 0}
+    <TextureRotation>k__BackingField: 0
+    <TextureAnimationSpeed>k__BackingField: 0
+    <TextureAnimationDirection>k__BackingField: 0
+  <Tab>k__BackingField: 0
+--- !u!114 &-8583908265613244929
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
+  m_Name: OutlineTextureNone
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  <Rendering>k__BackingField:
+    <Targets>k__BackingField:
+      serializedVersion: 0
+      m_Bits: 256
+    <Event>k__BackingField: 0
+    <Occlusion>k__BackingField: 0
+    <Occluders>k__BackingField:
+      serializedVersion: 0
+      m_Bits: 1278
+    <Cutout>k__BackingField: 0
+    <CutoutTexture>k__BackingField: {fileID: 0}
+    <CutoutThreshold>k__BackingField: 0.001
+    <CutoutChannel>k__BackingField: 3
+  <Outline>k__BackingField:
+    <Style>k__BackingField: 2
+    <Width>k__BackingField: 8
+    <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+    <Softness>k__BackingField: 0.05
+    <TextureSource>k__BackingField: {fileID: 0}
+    <TextureScale>k__BackingField: {x: 1, y: 1}
+    <TextureOffset>k__BackingField: {x: 0, y: 0}
+    <TextureRotation>k__BackingField: 0
+    <TextureAnimationSpeed>k__BackingField: 0
+    <TextureAnimationDirection>k__BackingField: 0
+  <Overlay>k__BackingField:
+    <Style>k__BackingField: 0
+    <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+    <TextureSource>k__BackingField: {fileID: 0}
+    <TextureScale>k__BackingField: {x: 1, y: 1}
+    <TextureOffset>k__BackingField: {x: 0, y: 0}
+    <TextureRotation>k__BackingField: 0
+    <TextureAnimationSpeed>k__BackingField: 0
+    <TextureAnimationDirection>k__BackingField: 0
+  <Tab>k__BackingField: 2
+--- !u!114 &-5384954149207847822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
+  m_Name: OutlineTextureSSOR
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  <Rendering>k__BackingField:
+    <Targets>k__BackingField:
+      serializedVersion: 0
+      m_Bits: 64
+    <Event>k__BackingField: 0
+    <Occlusion>k__BackingField: 0
+    <Occluders>k__BackingField:
+      serializedVersion: 0
+      m_Bits: 1950
+    <Cutout>k__BackingField: 0
+    <CutoutTexture>k__BackingField: {fileID: 0}
+    <CutoutThreshold>k__BackingField: 0.001
+    <CutoutChannel>k__BackingField: 3
+  <Outline>k__BackingField:
+    <Style>k__BackingField: 2
+    <Width>k__BackingField: 8
+    <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+    <Softness>k__BackingField: 0.05
+    <TextureSource>k__BackingField: {fileID: 2800000, guid: af32b338a0d6aae4cbd5c1bafbdf01c2, type: 3}
+    <TextureScale>k__BackingField: {x: 4, y: 8}
+    <TextureOffset>k__BackingField: {x: 2.5, y: 0}
+    <TextureRotation>k__BackingField: 45
+    <TextureAnimationSpeed>k__BackingField: 0
+    <TextureAnimationDirection>k__BackingField: 0
+  <Overlay>k__BackingField:
+    <Style>k__BackingField: 0
+    <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+    <TextureSource>k__BackingField: {fileID: 0}
+    <TextureScale>k__BackingField: {x: 1, y: 1}
+    <TextureOffset>k__BackingField: {x: 0, y: 0}
+    <TextureRotation>k__BackingField: 0
+    <TextureAnimationSpeed>k__BackingField: 0
+    <TextureAnimationDirection>k__BackingField: 0
+  <Tab>k__BackingField: 0
+--- !u!114 &-2199355549956823826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
+  m_Name: OverlayTextureTint
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  <Rendering>k__BackingField:
+    <Targets>k__BackingField:
+      serializedVersion: 0
+      m_Bits: 8
+    <Event>k__BackingField: 0
+    <Occlusion>k__BackingField: 0
+    <Occluders>k__BackingField:
+      serializedVersion: 0
+      m_Bits: 2038
+    <Cutout>k__BackingField: 0
+    <CutoutTexture>k__BackingField: {fileID: 0}
+    <CutoutThreshold>k__BackingField: 0.001
+    <CutoutChannel>k__BackingField: 3
+  <Outline>k__BackingField:
+    <Style>k__BackingField: 0
+    <Width>k__BackingField: 1
+    <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+    <Softness>k__BackingField: 0.05
+    <TextureSource>k__BackingField: {fileID: 0}
+    <TextureScale>k__BackingField: {x: 1, y: 1}
+    <TextureOffset>k__BackingField: {x: 0, y: 0}
+    <TextureRotation>k__BackingField: 0
+    <TextureAnimationSpeed>k__BackingField: 0
+    <TextureAnimationDirection>k__BackingField: 0
+  <Overlay>k__BackingField:
+    <Style>k__BackingField: 2
+    <Color>k__BackingField: {r: 1, g: 0.35294116, b: 0.8356716, a: 1}
+    <TextureSource>k__BackingField: {fileID: 2800000, guid: af32b338a0d6aae4cbd5c1bafbdf01c2, type: 3}
+    <TextureScale>k__BackingField: {x: 8, y: 8}
+    <TextureOffset>k__BackingField: {x: 0, y: 0}
+    <TextureRotation>k__BackingField: 0
+    <TextureAnimationSpeed>k__BackingField: 0
+    <TextureAnimationDirection>k__BackingField: 0
+  <Tab>k__BackingField: 2
+--- !u!114 &-1793755906058150690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
+  m_Name: OverlayTextureSSOR
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  <Rendering>k__BackingField:
+    <Targets>k__BackingField:
+      serializedVersion: 0
+      m_Bits: 4
+    <Event>k__BackingField: 0
+    <Occlusion>k__BackingField: 0
+    <Occluders>k__BackingField:
+      serializedVersion: 0
+      m_Bits: 2042
+    <Cutout>k__BackingField: 0
+    <CutoutTexture>k__BackingField: {fileID: 0}
+    <CutoutThreshold>k__BackingField: 0.001
+    <CutoutChannel>k__BackingField: 3
+  <Outline>k__BackingField:
+    <Style>k__BackingField: 0
+    <Width>k__BackingField: 1
+    <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+    <Softness>k__BackingField: 0.05
+    <TextureSource>k__BackingField: {fileID: 0}
+    <TextureScale>k__BackingField: {x: 1, y: 1}
+    <TextureOffset>k__BackingField: {x: 0, y: 0}
+    <TextureRotation>k__BackingField: 0
+    <TextureAnimationSpeed>k__BackingField: 0
+    <TextureAnimationDirection>k__BackingField: 0
+  <Overlay>k__BackingField:
+    <Style>k__BackingField: 2
+    <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+    <TextureSource>k__BackingField: {fileID: 2800000, guid: af32b338a0d6aae4cbd5c1bafbdf01c2, type: 3}
+    <TextureScale>k__BackingField: {x: 4, y: 8}
+    <TextureOffset>k__BackingField: {x: 2.5, y: 0}
+    <TextureRotation>k__BackingField: 45
+    <TextureAnimationSpeed>k__BackingField: 0
+    <TextureAnimationDirection>k__BackingField: 0
+  <Tab>k__BackingField: 2
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de640fe3d0db1804a85f9fc8f5cadab6, type: 3}
+  m_Name: TextureTest_Renderer
+  m_EditorClassIdentifier: 
+  debugShaders:
+    debugReplacementPS: {fileID: 4800000, guid: cf852408f2e174538bcd9b7fda1c5ae7, type: 3}
+    hdrDebugViewPS: {fileID: 4800000, guid: 573620ae32aec764abd4d728906d2587, type: 3}
+    probeVolumeSamplingDebugComputeShader: {fileID: 7200000, guid: 53626a513ea68ce47b59dc1299fe3959, type: 3}
+  probeVolumeResources:
+    probeVolumeDebugShader: {fileID: 0}
+    probeVolumeFragmentationDebugShader: {fileID: 0}
+    probeVolumeOffsetDebugShader: {fileID: 0}
+    probeVolumeSamplingDebugShader: {fileID: 0}
+    probeSamplingDebugMesh: {fileID: 0}
+    probeSamplingDebugTexture: {fileID: 0}
+    probeVolumeBlendStatesCS: {fileID: 0}
+  m_RendererFeatures:
+  - {fileID: 4630380044169773833}
+  - {fileID: -1793755906058150690}
+  - {fileID: -2199355549956823826}
+  - {fileID: 2363561514726711684}
+  - {fileID: -9062045393885920831}
+  - {fileID: -5384954149207847822}
+  - {fileID: 1427375984616532712}
+  - {fileID: -8583908265613244929}
+  m_RendererFeatureMap: 0903cc0b1e6a4240de1ca5d5814c1be7ee240aaec7517ae184e111caac0ecd20c101f71eba253d82724cb364bbcc44b5e8eafd3be50ecf13ff459573e9d4df88
+  m_UseNativeRenderPass: 0
+  xrSystemData: {fileID: 0}
+  postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
+  m_AssetVersion: 2
+  m_OpaqueLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_TransparentLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_DefaultStencilState:
+    overrideStencilState: 0
+    stencilReference: 0
+    stencilCompareFunction: 8
+    passOperation: 2
+    failOperation: 0
+    zFailOperation: 0
+  m_ShadowTransparentReceive: 1
+  m_RenderingMode: 0
+  m_DepthPrimingMode: 0
+  m_CopyDepthMode: 1
+  m_DepthAttachmentFormat: 0
+  m_DepthTextureFormat: 0
+  m_AccurateGbufferNormals: 0
+  m_IntermediateTextureMode: 1
+--- !u!114 &1427375984616532712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
+  m_Name: OutlineTextureTint
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  <Rendering>k__BackingField:
+    <Targets>k__BackingField:
+      serializedVersion: 0
+      m_Bits: 128
+    <Event>k__BackingField: 0
+    <Occlusion>k__BackingField: 0
+    <Occluders>k__BackingField:
+      serializedVersion: 0
+      m_Bits: 1854
+    <Cutout>k__BackingField: 0
+    <CutoutTexture>k__BackingField: {fileID: 0}
+    <CutoutThreshold>k__BackingField: 0.001
+    <CutoutChannel>k__BackingField: 3
+  <Outline>k__BackingField:
+    <Style>k__BackingField: 2
+    <Width>k__BackingField: 8
+    <Color>k__BackingField: {r: 1, g: 0.3529412, b: 0.8352941, a: 1}
+    <Softness>k__BackingField: 0.05
+    <TextureSource>k__BackingField: {fileID: 2800000, guid: af32b338a0d6aae4cbd5c1bafbdf01c2, type: 3}
+    <TextureScale>k__BackingField: {x: 8, y: 8}
+    <TextureOffset>k__BackingField: {x: 0, y: 0}
+    <TextureRotation>k__BackingField: 0
+    <TextureAnimationSpeed>k__BackingField: 0
+    <TextureAnimationDirection>k__BackingField: 0
+  <Overlay>k__BackingField:
+    <Style>k__BackingField: 0
+    <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+    <TextureSource>k__BackingField: {fileID: 0}
+    <TextureScale>k__BackingField: {x: 1, y: 1}
+    <TextureOffset>k__BackingField: {x: 0, y: 0}
+    <TextureRotation>k__BackingField: 0
+    <TextureAnimationSpeed>k__BackingField: 0
+    <TextureAnimationDirection>k__BackingField: 0
+  <Tab>k__BackingField: 1
+--- !u!114 &2363561514726711684
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
+  m_Name: OverlayTextureNone
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  <Rendering>k__BackingField:
+    <Targets>k__BackingField:
+      serializedVersion: 0
+      m_Bits: 16
+    <Event>k__BackingField: 0
+    <Occlusion>k__BackingField: 0
+    <Occluders>k__BackingField:
+      serializedVersion: 0
+      m_Bits: 2030
+    <Cutout>k__BackingField: 0
+    <CutoutTexture>k__BackingField: {fileID: 0}
+    <CutoutThreshold>k__BackingField: 0.001
+    <CutoutChannel>k__BackingField: 3
+  <Outline>k__BackingField:
+    <Style>k__BackingField: 0
+    <Width>k__BackingField: 1
+    <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+    <Softness>k__BackingField: 0.05
+    <TextureSource>k__BackingField: {fileID: 0}
+    <TextureScale>k__BackingField: {x: 1, y: 1}
+    <TextureOffset>k__BackingField: {x: 0, y: 0}
+    <TextureRotation>k__BackingField: 0
+    <TextureAnimationSpeed>k__BackingField: 0
+    <TextureAnimationDirection>k__BackingField: 0
+  <Overlay>k__BackingField:
+    <Style>k__BackingField: 2
+    <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+    <TextureSource>k__BackingField: {fileID: 0}
+    <TextureScale>k__BackingField: {x: 1, y: 1}
+    <TextureOffset>k__BackingField: {x: 0, y: 0}
+    <TextureRotation>k__BackingField: 0
+    <TextureAnimationSpeed>k__BackingField: 0
+    <TextureAnimationDirection>k__BackingField: 0
+  <Tab>k__BackingField: 2
+--- !u!114 &4630380044169773833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
+  m_Name: OverlayTextureBasic
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  <Rendering>k__BackingField:
+    <Targets>k__BackingField:
+      serializedVersion: 0
+      m_Bits: 2
+    <Event>k__BackingField: 1
+    <Occlusion>k__BackingField: 0
+    <Occluders>k__BackingField:
+      serializedVersion: 0
+      m_Bits: 508
+    <Cutout>k__BackingField: 0
+    <CutoutTexture>k__BackingField: {fileID: 0}
+    <CutoutThreshold>k__BackingField: 0.001
+    <CutoutChannel>k__BackingField: 3
+  <Outline>k__BackingField:
+    <Style>k__BackingField: 0
+    <Width>k__BackingField: 1
+    <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+    <Softness>k__BackingField: 0.05
+    <TextureSource>k__BackingField: {fileID: 0}
+    <TextureScale>k__BackingField: {x: 1, y: 1}
+    <TextureOffset>k__BackingField: {x: 0, y: 0}
+    <TextureRotation>k__BackingField: 0
+    <TextureAnimationSpeed>k__BackingField: 0
+    <TextureAnimationDirection>k__BackingField: 0
+  <Overlay>k__BackingField:
+    <Style>k__BackingField: 2
+    <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+    <TextureSource>k__BackingField: {fileID: 2800000, guid: af32b338a0d6aae4cbd5c1bafbdf01c2, type: 3}
+    <TextureScale>k__BackingField: {x: 8, y: 8}
+    <TextureOffset>k__BackingField: {x: 0, y: 0}
+    <TextureRotation>k__BackingField: 0
+    <TextureAnimationSpeed>k__BackingField: 0
+    <TextureAnimationDirection>k__BackingField: 0
+  <Tab>k__BackingField: 1
