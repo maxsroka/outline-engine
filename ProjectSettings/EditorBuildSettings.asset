@@ -32,6 +32,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Tests/TextureTest/TextureTest.unity
     guid: 9502b767f4aa4554e94d287701d53a26
+  - enabled: 1
+    path: Assets/Tests/CutoutTest/CutoutTest.unity
+    guid: c96a660ae4b91e845aaa60810726a7d1
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
