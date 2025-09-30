@@ -75,7 +75,7 @@ namespace SHADERGEAR.OutlineEngine
             if (UsesOutlinePass)
             {
                 Profiler.BeginSample("JumpPass.JumpPass");
-                jumpPass = new(renderPassEvent, Outline.Width);
+                jumpPass = new(renderPassEvent, Outline.Width, Rendering.Occlusion);
                 Profiler.EndSample();
 
                 Profiler.BeginSample("OutlinePass.OutlinePass");

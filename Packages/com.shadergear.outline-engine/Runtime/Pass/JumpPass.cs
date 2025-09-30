@@ -13,13 +13,21 @@ namespace SHADERGEAR.OutlineEngine
         int width;
         int steps;
 
-        public JumpPass(RenderPassEvent renderPassEvent, int width)
+        public JumpPass(RenderPassEvent renderPassEvent, int width, RenderingOcclusion renderingOcclusion)
         {
             this.renderPassEvent = renderPassEvent;
             this.width = width;
 
             var shader = Resources.Load<Shader>("OutlineEngine/JumpPass");
             material = CoreUtils.CreateEngineMaterial(shader);
+            if (renderingOcclusion == RenderingOcclusion.RenderOccluded)
+            {
+                material.SetKeyword(new LocalKeyword(shader, "RENDER_OCCLUDED"), true);
+            }
+            else if (renderingOcclusion == RenderingOcclusion.RenderNotOccluded)
+            {
+                material.SetKeyword(new LocalKeyword(shader, "RENDER_NOT_OCCLUDED"), true);
+            }
             steps = (int)Mathf.Log(width, 2) + 1;
         }
 
@@ -35,6 +43,7 @@ namespace SHADERGEAR.OutlineEngine
             public Material material;
             public int width;
             public int steps;
+            public TextureHandle depthTexture;
         }
 
         public override void RecordRenderGraph(RenderGraph renderGraph, ContextContainer frameData)
@@ -52,16 +61,22 @@ namespace SHADERGEAR.OutlineEngine
                 textureDescription.clearColor = new Color(-1, -1, 0, 0);
                 var textureB = renderGraph.CreateTexture(textureDescription);
 
+                // prepare the depth texture
+                var resourceData = frameData.Get<UniversalResourceData>();
+                var depthTexture = resourceData.activeDepthTexture;
+
                 // set up the pass data
                 passData.textureA = textureA;
                 passData.textureB = textureB;
                 passData.material = material;
                 passData.width = width;
                 passData.steps = steps;
+                passData.depthTexture = depthTexture;
 
                 // set up textures
                 builder.UseTexture(textureA, AccessFlags.ReadWrite);
                 builder.UseTexture(textureB, AccessFlags.ReadWrite);
+                builder.UseTexture(depthTexture, AccessFlags.Read);
 
                 // set up render function
                 builder.SetRenderFunc<PassData>((passData, context) => ExecutePass(passData, context));
@@ -74,6 +89,7 @@ namespace SHADERGEAR.OutlineEngine
         static void ExecutePass(PassData passData, UnsafeGraphContext context)
         {
             var nativeCmd = CommandBufferHelpers.GetNativeCommandBuffer(context.cmd);
+            context.cmd.SetGlobalTexture("_DepthTexture", passData.depthTexture);
 
             int w = passData.width;
             for (int i = 0; i < passData.steps; i++)
