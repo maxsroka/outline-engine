@@ -5,21 +5,21 @@ using System;
 using UnityEngine.Rendering.RenderGraphModule;
 using UnityEngine.Experimental.Rendering;
 using System.Collections.Generic;
-using NUnit.Framework;
 
 namespace SHADERGEAR.OutlineEngine
 {
     internal class MaskPass : ScriptableRenderPass, IDisposable
     {
-        Material material;
+        Material[] materials;
         RenderingLayerMask renderingLayerMask;
         RenderingOcclusion occlusion;
         Texture2D cutoutTexture;
         RTHandle cutoutHandle;
         bool cutout;
+        HashSet<OutlineRenderer> renderers;
 
         public MaskPass(RenderPassEvent renderPassEvent, RenderingLayerMask renderingLayerMask, RenderingOcclusion occlusion,
-            bool cutout, Texture2D cutoutTexture, float cutoutThreshold, CutoutChannel cutoutChannel)
+            bool cutout, Texture2D cutoutTexture, float cutoutThreshold, CutoutChannel cutoutChannel, HashSet<OutlineRenderer> renderers)
         {
             this.renderPassEvent = renderPassEvent;
             this.renderingLayerMask = renderingLayerMask;
@@ -28,26 +28,45 @@ namespace SHADERGEAR.OutlineEngine
             this.cutoutTexture = cutoutTexture;
 
             var shader = Resources.Load<Shader>("OutlineEngine/MaskPass");
-            material = CoreUtils.CreateEngineMaterial(shader);
-            if (cutout && cutoutTexture != null)
+
+            materials = new Material[renderers.Count];
+            int id = 0;
+            foreach (var renderer in renderers)
             {
-                cutoutHandle = RTHandles.Alloc(cutoutTexture);
-                material.SetKeyword(new LocalKeyword(shader, "USE_CUTOUT"), true);
-                material.SetTexture("_CutoutTexture", cutoutTexture);
-                material.SetFloat("_CutoutThreshold", cutoutThreshold);
-                material.SetInteger("_CutoutChannel", (int)cutoutChannel);
+                var material = CoreUtils.CreateEngineMaterial(shader);
+                if (cutout && cutoutTexture != null)
+                {
+                    cutoutHandle = RTHandles.Alloc(cutoutTexture);
+                    material.SetKeyword(new LocalKeyword(shader, "USE_CUTOUT"), true);
+                    material.SetTexture("_CutoutTexture", cutoutTexture);
+                    material.SetFloat("_CutoutThreshold", cutoutThreshold);
+                    material.SetInteger("_CutoutChannel", (int)cutoutChannel);
+                }
+
+                renderer.Id = id;
+                materials[id] = material;
+                material.SetInteger("_RendererId", id);
+                id += 1;
             }
+
+            this.renderers = renderers;
         }
 
         public void Dispose()
         {
-            CoreUtils.Destroy(material);
+            foreach (var material in materials)
+            {
+                CoreUtils.Destroy(material);
+            }
+
             cutoutHandle?.Release();
         }
 
         class PassData
         {
             public RendererListHandle rendererList;
+            public Material[] materials;
+            public HashSet<OutlineRenderer> renderers;
         }
 
         static readonly List<ShaderTagId> shaderTagIds = new()
@@ -71,7 +90,7 @@ namespace SHADERGEAR.OutlineEngine
                 // create destination texture
                 var textureDescription = renderGraph.GetTextureDesc(resourceData.activeColorTexture);
                 textureDescription.name = "_OutlineEngineTextureA";
-                textureDescription.format = SystemInfo.GetCompatibleFormat(GraphicsFormat.R16G16_SNorm, GraphicsFormatUsage.Render);
+                textureDescription.format = SystemInfo.GetCompatibleFormat(GraphicsFormat.R16G16B16_SNorm, GraphicsFormatUsage.Render);
                 textureDescription.clearColor = new Color(-1, -1, 0, 0);
                 var textureA = renderGraph.CreateTexture(textureDescription);
 
@@ -79,23 +98,8 @@ namespace SHADERGEAR.OutlineEngine
                 var outlineData = frameData.GetOrCreate<OutlineData>();
                 outlineData.texture = textureA;
 
-                // create filtering settings
-                var renderQueueRange = RenderQueueRange.all;
-                var filteringSettings = new FilteringSettings(renderQueueRange: renderQueueRange, renderingLayerMask: renderingLayerMask);
-
-                // create drawing settings
-                var sortFlags = cameraData.defaultOpaqueSortFlags;
-                var drawingSettings = RenderingUtils.CreateDrawingSettings(shaderTagIds, renderingData, cameraData, lightData, sortFlags);
-                drawingSettings.overrideMaterial = material;
-                drawingSettings.overrideMaterialPassIndex = (int)occlusion;
-
-                // create rendering list
-                var rendererListParams = new RendererListParams(renderingData.cullResults, drawingSettings, filteringSettings);
-                var rendererList = renderGraph.CreateRendererList(rendererListParams);
-
-                // set up renderer list
-                builder.UseRendererList(rendererList);
-                passData.rendererList = rendererList;
+                passData.materials = materials;
+                passData.renderers = renderers;
 
                 // set up cutout
                 if (cutout && cutoutTexture != null)
@@ -115,7 +119,10 @@ namespace SHADERGEAR.OutlineEngine
 
         static void ExecutePass(PassData passData, RasterGraphContext context)
         {
-            context.cmd.DrawRendererList(passData.rendererList);
+            foreach (var renderer in passData.renderers)
+            {
+                context.cmd.DrawRenderer(renderer.MeshRenderer, passData.materials[renderer.Id]);
+            }
         }
     }
 }

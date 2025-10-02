@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using System.Runtime.CompilerServices;
 using UnityEngine.Profiling;
+using System.Collections.Generic;
 
 [assembly: InternalsVisibleTo("SHADERGEAR.OutlineEngine.Tests")]
 [assembly: InternalsVisibleTo("SHADERGEAR.OutlineEngine.Editor")]
@@ -18,6 +19,9 @@ namespace SHADERGEAR.OutlineEngine
         
         [field: SerializeField]
         public OverlaySettings Overlay { get; set; } = new();
+
+        [field: SerializeField]
+        public HashSet<OutlineRenderer> Renderers { get; set; } = new();
 
 #if UNITY_EDITOR
         [field: SerializeField]
@@ -44,6 +48,10 @@ namespace SHADERGEAR.OutlineEngine
 
         public override void Create()
         {
+            if (Renderers.Count == 0) return;
+
+            Debug.Log($"Creating with {Renderers.Count} renderers.");
+
             Profiler.BeginSample("OutlineEngine.Create");
 
             Profiler.BeginSample("Validate");
@@ -69,7 +77,7 @@ namespace SHADERGEAR.OutlineEngine
             
             Profiler.BeginSample("MaskPass.MaskPass");
             maskPass = new(renderPassEvent, Rendering.Targets, Rendering.Occlusion, Rendering.Cutout,
-                Rendering.CutoutTexture, Rendering.CutoutThreshold, Rendering.CutoutChannel);
+                Rendering.CutoutTexture, Rendering.CutoutThreshold, Rendering.CutoutChannel, Renderers);
             Profiler.EndSample();
 
             if (UsesOutlinePass)
@@ -79,7 +87,7 @@ namespace SHADERGEAR.OutlineEngine
                 Profiler.EndSample();
 
                 Profiler.BeginSample("OutlinePass.OutlinePass");
-                outlinePass = new(renderPassEvent, Outline);
+                outlinePass = new(renderPassEvent, Outline, Renderers);
                 Profiler.EndSample();
             }
 

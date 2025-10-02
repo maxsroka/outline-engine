@@ -3,14 +3,16 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.RenderGraphModule;
 using UnityEngine.Rendering.Universal;
 using System;
+using System.Runtime.InteropServices;
+using System.Collections.Generic;
 
 namespace SHADERGEAR.OutlineEngine
 {
     internal class OutlinePass : ScriptableRenderPass, IDisposable
     {
         Material material;
-        
-        public OutlinePass(RenderPassEvent renderPassEvent, OutlineSettings outline)
+
+        public OutlinePass(RenderPassEvent renderPassEvent, OutlineSettings outline, HashSet<OutlineRenderer> renderers)
         {
             this.renderPassEvent = renderPassEvent;
 
@@ -32,6 +34,22 @@ namespace SHADERGEAR.OutlineEngine
                 material.SetFloat("_TextureAnimationSpeed", outline.TextureAnimationSpeed);
                 material.SetFloat("_TextureAnimationDirection", outline.TextureAnimationDirection);
             }
+
+            var buffer = new ComputeBuffer(renderers.Count, Marshal.SizeOf<RendererData>());
+            var data = new RendererData[renderers.Count];
+
+            foreach (var renderer in renderers)
+            {
+                data[renderer.Id] = new RendererData() { color = renderer.Color };
+            }
+
+            buffer.SetData(data);
+            material.SetBuffer("_RendererBuffer", buffer);
+        }
+
+        struct RendererData
+        {
+            public Color color;
         }
 
         public void Dispose()

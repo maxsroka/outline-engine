@@ -29,6 +29,7 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/JumpPass"
 
                 float2 minRG = float2(-1, -1);
                 float minDist = INFINITY;
+                float rendererId = 0;
 
                 [unroll]
                 for (int x = -1; x <= 1; x++)
@@ -39,18 +40,19 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/JumpPass"
                         float2 offsetUV = originUV + float2(x, y) * pixelSize * _OutlineWidth;
                         float2 offsetRG = SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_BlitTexture, offsetUV).rg;
                         offsetRG *= _ScreenParams.xy;
-
+                        
                         float dist = distance(originRG, offsetRG);
                         if (dist < minDist)
                         {
                             minDist = dist;
                             minRG = offsetRG;
+                            rendererId = SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_BlitTexture, offsetUV).b;
                         }
                     }
                 }
 
                 minRG /= _ScreenParams.xy;
-                return float4(minRG, 0, 0);
+                return float4(minRG, rendererId, 0);
             }
             ENDHLSL
         }

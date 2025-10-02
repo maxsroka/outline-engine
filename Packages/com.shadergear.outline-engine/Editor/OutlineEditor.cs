@@ -23,6 +23,8 @@ namespace SHADERGEAR.OutlineEngine.Editor
 
         public override void OnInspectorGUI()
         {
+            DrawDefaultInspector();
+            
             DrawToolbar();
 
             switch(Engine.Tab)

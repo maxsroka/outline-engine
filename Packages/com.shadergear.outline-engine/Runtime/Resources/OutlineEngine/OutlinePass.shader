@@ -49,6 +49,12 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/OutlinePass"
             #if USE_TEXTURE
             #include "TextureSource.hlsl"
             #endif
+
+            struct RendererData {
+                float4 color;
+            };
+
+            StructuredBuffer<RendererData> _RendererBuffer;
         
             half4 frag(Varyings IN) : SV_Target
             {
@@ -61,7 +67,9 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/OutlinePass"
                 float dist = distance(pixel, rg);
         
                 #if !USE_TEXTURE
-                half4 color = _Color;
+                float rendererIndexCompressed = SAMPLE_TEXTURE2D_X(_BlitTexture, sampler_BlitTexture, uv).b;
+                int rendererIndex = (int)round(rendererIndexCompressed * 1024.0);
+                half4 color = _RendererBuffer[rendererIndex].color;
                 #else
                 half4 color = sampleTextureSource(uv);
                 #endif

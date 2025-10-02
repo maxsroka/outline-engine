@@ -44,6 +44,11 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/MaskPass"
     float4 _CutoutTexture_ST;
     float _CutoutThreshold;
     int _CutoutChannel;
+    int _RendererId;
+    CBUFFER_END
+    #else
+    CBUFFER_START(UnityPerMaterial)
+    int _RendererId;
     CBUFFER_END
     #endif
     
@@ -81,7 +86,7 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/MaskPass"
         #endif
 
         float2 uv = IN.positionCS.xy / _ScreenParams.xy;
-        return float4(uv, 0, 0);
+        return float4(uv, _RendererId / 1024.0, 0);
     }
     ENDHLSL
     Properties
@@ -89,6 +94,7 @@ Shader "Hidden/SHADERGEAR/OutlineEngine/MaskPass"
         _CutoutTexture("Cutout Texture", 2D) = "" {}
         _CutoutThreshold("Cutout Threshold", float) = 0.001
         _CutoutChannel("Cutout Threshold", Integer) = 3
+        _RendererIndex("RendererIndex", Integer) = 0
     }
     SubShader
     {

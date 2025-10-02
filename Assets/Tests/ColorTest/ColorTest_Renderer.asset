@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
   m_Name: ColorTestHDR
   m_EditorClassIdentifier: 
-  m_Active: 1
+  m_Active: 0
   <Rendering>k__BackingField:
     <Targets>k__BackingField:
       serializedVersion: 0
@@ -46,6 +46,7 @@ MonoBehaviour:
     <TextureRotation>k__BackingField: 0
     <TextureAnimationSpeed>k__BackingField: 0
     <TextureAnimationDirection>k__BackingField: 0
+  <Renderers>k__BackingField: []
   <Tab>k__BackingField: 1
 --- !u!114 &-6434970852105579463
 MonoBehaviour:
@@ -59,7 +60,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
   m_Name: ColorTestBlack
   m_EditorClassIdentifier: 
-  m_Active: 1
+  m_Active: 0
   <Rendering>k__BackingField:
     <Targets>k__BackingField:
       serializedVersion: 0
@@ -93,6 +94,7 @@ MonoBehaviour:
     <TextureRotation>k__BackingField: 0
     <TextureAnimationSpeed>k__BackingField: 0
     <TextureAnimationDirection>k__BackingField: 0
+  <Renderers>k__BackingField: []
   <Tab>k__BackingField: 1
 --- !u!114 &-3172999067378299806
 MonoBehaviour:
@@ -106,7 +108,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
   m_Name: ColotTestTransparencyFull
   m_EditorClassIdentifier: 
-  m_Active: 1
+  m_Active: 0
   <Rendering>k__BackingField:
     <Targets>k__BackingField:
       serializedVersion: 0
@@ -140,7 +142,56 @@ MonoBehaviour:
     <TextureRotation>k__BackingField: 0
     <TextureAnimationSpeed>k__BackingField: 0
     <TextureAnimationDirection>k__BackingField: 0
+  <Renderers>k__BackingField: []
   <Tab>k__BackingField: 1
+--- !u!114 &-3166806903582339136
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
+  m_Name: CompositorTest
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  <Rendering>k__BackingField:
+    <Targets>k__BackingField:
+      serializedVersion: 0
+      m_Bits: 4294967295
+    <Event>k__BackingField: 0
+    <Occlusion>k__BackingField: 0
+    <Occluders>k__BackingField:
+      serializedVersion: 0
+      m_Bits: 0
+    <Cutout>k__BackingField: 0
+    <CutoutTexture>k__BackingField: {fileID: 0}
+    <CutoutThreshold>k__BackingField: 0.001
+    <CutoutChannel>k__BackingField: 3
+  <Outline>k__BackingField:
+    <Style>k__BackingField: 1
+    <Width>k__BackingField: 8
+    <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+    <Softness>k__BackingField: 0.05
+    <TextureSource>k__BackingField: {fileID: 0}
+    <TextureScale>k__BackingField: {x: 1, y: 1}
+    <TextureOffset>k__BackingField: {x: 0, y: 0}
+    <TextureRotation>k__BackingField: 0
+    <TextureAnimationSpeed>k__BackingField: 0
+    <TextureAnimationDirection>k__BackingField: 0
+  <Overlay>k__BackingField:
+    <Style>k__BackingField: 0
+    <Color>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+    <TextureSource>k__BackingField: {fileID: 0}
+    <TextureScale>k__BackingField: {x: 1, y: 1}
+    <TextureOffset>k__BackingField: {x: 0, y: 0}
+    <TextureRotation>k__BackingField: 0
+    <TextureAnimationSpeed>k__BackingField: 0
+    <TextureAnimationDirection>k__BackingField: 0
+  <Renderers>k__BackingField: []
+  <Tab>k__BackingField: 0
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -175,7 +226,8 @@ MonoBehaviour:
   - {fileID: 9064855181794526753}
   - {fileID: -3172999067378299806}
   - {fileID: -6434970852105579463}
-  m_RendererFeatureMap: 0903cc0b1e6a42404a3eac59581ed04fe3edbbba623234767ca7cc21d7a4333ac6d13228fd3dbc9b93260c5d0de7fa2021c6389bc2d5cc7d624c45d4283ef7d33914419c1a64b2a6
+  - {fileID: -3166806903582339136}
+  m_RendererFeatureMap: 0903cc0b1e6a42404a3eac59581ed04fe3edbbba623234767ca7cc21d7a4333ac6d13228fd3dbc9b93260c5d0de7fa2021c6389bc2d5cc7d624c45d4283ef7d33914419c1a64b2a6c04fb84fe63d0dd4
   m_UseNativeRenderPass: 0
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
@@ -213,7 +265,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
   m_Name: ColorTestHDRMinus
   m_EditorClassIdentifier: 
-  m_Active: 1
+  m_Active: 0
   <Rendering>k__BackingField:
     <Targets>k__BackingField:
       serializedVersion: 0
@@ -247,6 +299,7 @@ MonoBehaviour:
     <TextureRotation>k__BackingField: 0
     <TextureAnimationSpeed>k__BackingField: 0
     <TextureAnimationDirection>k__BackingField: 0
+  <Renderers>k__BackingField: []
   <Tab>k__BackingField: 1
 --- !u!114 &4193876921904047996
 MonoBehaviour:
@@ -260,7 +313,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
   m_Name: ColorTestBlue
   m_EditorClassIdentifier: 
-  m_Active: 1
+  m_Active: 0
   <Rendering>k__BackingField:
     <Targets>k__BackingField:
       serializedVersion: 0
@@ -294,6 +347,7 @@ MonoBehaviour:
     <TextureRotation>k__BackingField: 0
     <TextureAnimationSpeed>k__BackingField: 0
     <TextureAnimationDirection>k__BackingField: 0
+  <Renderers>k__BackingField: []
   <Tab>k__BackingField: 1
 --- !u!114 &4630380044169773833
 MonoBehaviour:
@@ -307,7 +361,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
   m_Name: ColorTestWhite
   m_EditorClassIdentifier: 
-  m_Active: 1
+  m_Active: 0
   <Rendering>k__BackingField:
     <Targets>k__BackingField:
       serializedVersion: 0
@@ -341,6 +395,7 @@ MonoBehaviour:
     <TextureRotation>k__BackingField: 0
     <TextureAnimationSpeed>k__BackingField: 0
     <TextureAnimationDirection>k__BackingField: 0
+  <Renderers>k__BackingField: []
   <Tab>k__BackingField: 1
 --- !u!114 &5751130088962539082
 MonoBehaviour:
@@ -354,7 +409,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
   m_Name: ColorTestRed
   m_EditorClassIdentifier: 
-  m_Active: 1
+  m_Active: 0
   <Rendering>k__BackingField:
     <Targets>k__BackingField:
       serializedVersion: 0
@@ -388,6 +443,7 @@ MonoBehaviour:
     <TextureRotation>k__BackingField: 0
     <TextureAnimationSpeed>k__BackingField: 0
     <TextureAnimationDirection>k__BackingField: 0
+  <Renderers>k__BackingField: []
   <Tab>k__BackingField: 1
 --- !u!114 &8517488194885512675
 MonoBehaviour:
@@ -401,7 +457,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
   m_Name: ColorTestGreen
   m_EditorClassIdentifier: 
-  m_Active: 1
+  m_Active: 0
   <Rendering>k__BackingField:
     <Targets>k__BackingField:
       serializedVersion: 0
@@ -435,6 +491,7 @@ MonoBehaviour:
     <TextureRotation>k__BackingField: 0
     <TextureAnimationSpeed>k__BackingField: 0
     <TextureAnimationDirection>k__BackingField: 0
+  <Renderers>k__BackingField: []
   <Tab>k__BackingField: 1
 --- !u!114 &9064855181794526753
 MonoBehaviour:
@@ -448,7 +505,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 502ab268656a13b4a823c0e151e04d5c, type: 3}
   m_Name: ColotTestTransparencyHalf
   m_EditorClassIdentifier: 
-  m_Active: 1
+  m_Active: 0
   <Rendering>k__BackingField:
     <Targets>k__BackingField:
       serializedVersion: 0
@@ -482,4 +539,5 @@ MonoBehaviour:
     <TextureRotation>k__BackingField: 0
     <TextureAnimationSpeed>k__BackingField: 0
     <TextureAnimationDirection>k__BackingField: 0
+  <Renderers>k__BackingField: []
   <Tab>k__BackingField: 1

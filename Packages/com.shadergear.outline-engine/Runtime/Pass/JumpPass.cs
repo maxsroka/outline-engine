@@ -48,7 +48,7 @@ namespace SHADERGEAR.OutlineEngine
                 // create the second texture
                 var textureDescription = renderGraph.GetTextureDesc(textureA);
                 textureDescription.name = "_OutlineEngineTextureB";
-                textureDescription.format = SystemInfo.GetCompatibleFormat(GraphicsFormat.R16G16_SNorm, GraphicsFormatUsage.Render);
+                textureDescription.format = SystemInfo.GetCompatibleFormat(GraphicsFormat.R16G16B16_SNorm, GraphicsFormatUsage.Render);
                 textureDescription.clearColor = new Color(-1, -1, 0, 0);
                 var textureB = renderGraph.CreateTexture(textureDescription);
 
