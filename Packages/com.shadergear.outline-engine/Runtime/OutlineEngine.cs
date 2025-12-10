@@ -69,13 +69,13 @@ namespace SHADERGEAR.OutlineEngine
             
             Profiler.BeginSample("MaskPass.MaskPass");
             maskPass = new(renderPassEvent, Rendering.Targets, Rendering.Occlusion, Rendering.Cutout,
-                Rendering.CutoutTexture, Rendering.CutoutThreshold, Rendering.CutoutChannel);
+                Rendering.CutoutTexture, Rendering.CutoutThreshold, Rendering.CutoutChannel, Outline.InnerLines);
             Profiler.EndSample();
 
             if (UsesOutlinePass)
             {
                 Profiler.BeginSample("JumpPass.JumpPass");
-                jumpPass = new(renderPassEvent, Outline.Width);
+                jumpPass = new(renderPassEvent, Outline.Width, Outline.InnerLines, Rendering.Occlusion);
                 Profiler.EndSample();
 
                 Profiler.BeginSample("OutlinePass.OutlinePass");

@@ -23,6 +23,13 @@ namespace SHADERGEAR.OutlineEngine
         [field: Min(1)]
         [field: Tooltip("The outline's width in pixels.")]
         public int Width { get; set; } = 1;
+
+        /// <summary>
+        /// (Experimental) Whether to draw inner outlines.
+        /// </summary>
+        [field: SerializeField]
+        [field: Tooltip("(Experimental) Whether to draw inner outlines.")]
+        public OutlineInnerLines InnerLines { get; set; } = OutlineInnerLines.Visible;
         
         /// <summary>
         /// The outline's color.

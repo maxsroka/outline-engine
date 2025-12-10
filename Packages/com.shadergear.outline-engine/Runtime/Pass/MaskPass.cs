@@ -17,15 +17,17 @@ namespace SHADERGEAR.OutlineEngine
         Texture2D cutoutTexture;
         RTHandle cutoutHandle;
         bool cutout;
+        OutlineInnerLines innerLines;
 
         public MaskPass(RenderPassEvent renderPassEvent, RenderingLayerMask renderingLayerMask, RenderingOcclusion occlusion,
-            bool cutout, Texture2D cutoutTexture, float cutoutThreshold, CutoutChannel cutoutChannel)
+            bool cutout, Texture2D cutoutTexture, float cutoutThreshold, CutoutChannel cutoutChannel, OutlineInnerLines innerLines)
         {
             this.renderPassEvent = renderPassEvent;
             this.renderingLayerMask = renderingLayerMask;
             this.occlusion = occlusion;
             this.cutout = cutout;
             this.cutoutTexture = cutoutTexture;
+            this.innerLines = innerLines;
 
             var shader = Resources.Load<Shader>("OutlineEngine/MaskPass");
             material = CoreUtils.CreateEngineMaterial(shader);
@@ -88,6 +90,11 @@ namespace SHADERGEAR.OutlineEngine
                 var drawingSettings = RenderingUtils.CreateDrawingSettings(shaderTagIds, renderingData, cameraData, lightData, sortFlags);
                 drawingSettings.overrideMaterial = material;
                 drawingSettings.overrideMaterialPassIndex = (int)occlusion;
+
+                if (innerLines == OutlineInnerLines.Invisible)
+                {
+                    drawingSettings.overrideMaterialPassIndex = 0; // 0 - render everything
+                }
 
                 // create rendering list
                 var rendererListParams = new RendererListParams(renderingData.cullResults, drawingSettings, filteringSettings);

@@ -102,12 +102,16 @@ namespace SHADERGEAR.OutlineEngine.Editor
                     DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.Width));
                     DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.Color));
                     DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.Softness));
+                    EditorGUILayout.LabelField(new GUIContent("Experimental"), EditorStyles.boldLabel);
+                    DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.InnerLines));
                     break;
 
                 case OutlineStyle.Texture:
                     DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.Width));
                     DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.Color));
                     DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.Softness));
+                    EditorGUILayout.LabelField(new GUIContent("Experimental"), EditorStyles.boldLabel);
+                    DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.InnerLines));
 
                     EditorGUILayout.LabelField(new GUIContent("Texture", "Settings that affect how the outline's texture looks like."), EditorStyles.boldLabel);
                     DrawProperty(nameof(Engine.Outline), nameof(Engine.Outline.TextureSource), new("Source"));
