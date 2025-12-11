@@ -6,6 +6,9 @@ For the best experience, please open this file in a text editor that supports Ma
 
 If you have any questions, feel free to reach out at [hello@shadergear.com](mailto:hello@shadergear.com).
 
+## __1.2.0__ — _December 11, 2025_
+Added an experimental option to hide inner outlines.
+
 ## __1.1.0__ — _June 24, 2025_
 Added support for outlining DOTS entities.
 
