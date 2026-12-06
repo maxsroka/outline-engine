@@ -8,12 +8,8 @@
     "displayName": "Outline Engine",
     "description": "Create games that stand out — with beautiful, customizable and performant outlines.",
     "author": {
-        "name": "SHADERGEAR",
-        "email": "hello@shadergear.com",
-        "url": "https://shadergear.com"
+        "name": "SHADERGEAR"
     },
-    "documentationUrl": "https://docs.shadergear.com",
-    "changelogUrl": "https://shadergear.gitbook.io/docs/assets/outline-engine/releases",
     "keywords": ["outline", "shadergear", "outline engine", "shader"],
     "samples": [
         {

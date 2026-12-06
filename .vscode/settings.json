@@ -56,5 +56,5 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "outline-engine.sln"
+    "dotnet.defaultSolution": "outline-engine.slnx"
 }
