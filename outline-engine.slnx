@@ -1,0 +1,6 @@
+﻿<Solution>
+  <Project Path="asset-store-tools-editor.csproj" />
+  <Project Path="SHADERGEAR.OutlineEngine.Tests.csproj" />
+  <Project Path="SHADERGEAR.OutlineEngine.Runtime.csproj" />
+  <Project Path="SHADERGEAR.OutlineEngine.Editor.csproj" />
+</Solution>
